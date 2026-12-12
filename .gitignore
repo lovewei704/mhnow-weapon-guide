@@ -1,0 +1,3 @@
+# Local official data caches (kept locally for future weapon sessions, not needed on GitHub Pages)
+data/
+deploy.ps1
