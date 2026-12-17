@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MH Now 操蟲棍完全配裝攻略｜起始 ➔ 八星 ➔ 十星 ➔ 全屬性畢業</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -113,21 +113,44 @@
     html.light .tone-orange { color: #c2410c; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
-  <!-- Unified Top Site Navbar -->
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen overflow-x-hidden">
+  <!-- Unified Top Site Navbar (RWD: 2 clean rows on mobile, 1 row on desktop) -->
   <div class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition">MHN 攻略首頁</a>
-        <a href="./insect-glaive.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] no-underline whitespace-nowrap"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRugCAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSA8BAAABkGvb1rE965zn+W3btq3YKVPbdtKx0zXY6XIBrmyjcipbT/udoI+ICeCvF/0T/kTR1PGokUSz+QTeRpUxYZYVuvbTrRiRyIlz0Q2Hw9sWlIg7YNTX8LwbxTB64uDJ8KQJR8TVz3gWvoYn1XgiLlqx+vTjn2E8UVjG0f4sXIlzYiHqn76eXoJgGcX+m3kgWHpW3U3GC5aeSY/zcJgq9Y8acZgqWfen4DFVSbi5jihMHf78HjymQsqpN9EqJhJVdzEsxWMpTq6HLfEiFuLo/7wjTrB0yuIPH/JwJui+ELbjsYwe2h1+P04TsZCEtsvh80wcJqz+eGFTsoqFRm850tZXiGCoDM8DQbB1iCJYK/9JAFZQOCCyAQAAcAkAnQEqJAAkAD5RII5FI6GhE5wFtDgFBLMAYx73PRgyQDeCv249I4wAUv3xHagH6hf7frq/sB7Jv6ksiOUyOEfngn9OUn7OAx0n0zmOz9FvE1wAAP7+0B6i9Kw5pVaZ99983lSIOZv+nVZhjk18Avta6qgHrJVFTnPn0OshPfSfyS4P45Zfsfh6vLHBvCFjldLxTQIbs+Ab9W9SEOll5CzTHQVQ9vpw0A8dZixgovNclXk3dh+5EsOlI3z/+Vf7nTJP85jw8hjAPTfkp+dgv4gUsb7/g6PvHMnkgJ7zp+Dcpc058AuSzUR9m//KdytVGe8ELVPn5iBXQDWJ7V5fMEmjIjBOAOg615Xout/zGNBBuJylT6gDbm3YDEf8sio5gCx3+uW5mR+qnXQxuk7S50zyNsxFrYTbBOxhnhlMUirH2IE97kaoLL/+JWor1Zny8qcaGuAgo6ci5O4qJ0l/ib38ezLb/nVFKfO8GPuVyvW/KZK//OcjwnqUS3o8XF7jjT4YzlTSUSm5KIPwP9j///nJDUsZ0/wehzXBgjCbc5LisKX9S0XDBPhpr6XQ0oAAAAA=" alt="操蟲棍" class="w-4 h-4 object-contain" /><span>操蟲棍</span></span></a>
-        <a href="./bow.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRo4EAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSAgCAAABkHVtkyHJ2r+IaK1t27Zt27Z9ZfveNq5s27Ztq12x6Mmq2Y2ICcB/z/wv/IuMAhVAZgQwmRHT7p4QM4gHNgV9z/mIjDzedutWVgIbECV8PgkumLKMuBXRrhADQSedTmLkwnS1flYAx0VIP826kgJk1iP8+n5WUFxIWuuwHk9IRozy9y4fTWdAVGpAQPcJwZCQaMxX/TDUA4pByFNur+pGFhOwe2Ew5J9LjFiJqneLBHU6XEaCperXeZAYjBqZV2pQB0OMXJiiAR0Vi5C7aqYhDzRYDmyjh4a0ZRy+RjmbjvNbH7PbEDRTK1A1BqFqkdoNbli6TQjGjMpR/VzsL0HOioNm7dCQzobLTkG/vs4BAuCu0fOTRqNWqCzYjJDnu77IDIIve7WW5zUcDltPkoHsZP2oj9OBmMe+/6iWqqo1B2InxavI/WQgpKw8X0PhJ6N2PvhyNwnIjNyndbeb2d0mWblINPppaNlkPcKlwUZglNpRBIJaRd0r/VZUb2dEykXpQGYxCcUqoUOfl2qFdAolKgT7zIJMtYsNq3pNo2HdnJIJThKS1iz37NkJDauu9YHAjngqNbynqhH9PpbBcJS5QLvbGoiqdbo8iOAoI2X/OxrVyIkmiSFwlpB0S0Q/31vQ0A0InCV4D4c2j+ycFiAhOMy+zXuyAAALHCck6eoBixDimxD/QohHVlA4IGACAACwCwCdASokACQAPlEij0WjoiETnAUkOAUEoAyWEHbsA3ijygKPVj9NEFi982f/V8lnzR7AH8r/oX+59Y71geiB+ohRGLLvQJsE4hd9rLyqZBCrPC5efYk9n99hOFWZwMeRPDCt5JAA/v1T9s6o5+LzFRLFYlsbt/5A+/j01nj4fT0J9dmrZRi3h9/zF5RjrS4vc6CK/ITKues6ZtSzbFyA98u1wjg0cugg8Pzlpc+HJX9+Zgr+uL9H2TicFhkJSmwCV/doLj/5t3P4wEz/0ejwxpDjZmKQI7db2IjecDzD/aJvgAz9i4LDModRRKyiB9gy//AJ9Vc+MOov3rD2X6XKrtLo82SbxuwmzQf+rk3plftE66cvbLB2Lg67lul8uU6lESD5CX6g5zEFSZAuu6jaElRZrs6K+hHn+Ti+/+Rkt+b/9K8H9ftR8ZHxTj96zMY6SmsxPHLxNZpPEhVpDJaGJMD0+u9ia86Lbl4oVZxGYy/6S3CHq0AcHjbUv8TGGBjM+rwXA4wst+d6JdsPbfhOsQwnFf9XguP9inPIDVU6paT1qDmKmyhjugHCAhimM9/v8538f/mA/zFPP8dn+KsOBkAmorq/t+PrNmSXraTHPM6XT4Bn0F+t4aA7Aa0FhEi4SF6wUd8niALA/YojaU//f8xeW0PpOFvi39DqsPsY7u0OZxH73rY6tsH3qYr4oe3CdawwAJ92a+fvHPlM/oAU+aNea0Uq1+v1dDaZ6AQHQH7OlsVqnpn4qH9vl6lcIuOm/+HJZprdxeMPFOv+3IZjDNL3FvXr8F3//3VhidQAAA==" alt="弓箭" class="w-4 h-4 object-contain" /><span>弓箭</span></span></a>
-        <a href="./light-bowgun.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRo4DAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSGUBAAABkGzbtmk7c629n98rOrZtO0XbtvUDRinFFG3bJdu2beOcPePsc4JyREwA/k9FYyCIoaBgw8hE8g99cLiNmIiKXyQPIyJgr/vAEUj4iXgQSd3BTy783BT2Bwr5PUjiYjII3NNWsFAIkuEDZvR6MiCHIQ0WA3clifwWoEjucJifQ3af1BSZzzkaxgMsYKaSjjuvbK68kA8zoR4gRjD4ceBIXty9/N10WB+Aqt3HMHSfOR0bT0D8CDJanGHIwK2t8vF1fqgXQNE7+EQyePKYLWA8WR3MH3/gequeRLJn33aOzjleTof4+b6u++TIkOeT1JskYD35iS58VR0JvqDIP6ljhUMMebY0jK/vMxNWBKdn8VV7GPGltgDmsi+6vuMYQHyh9KA7KzQRNW5yTirUV8WJLQGxKLyfO5JhvPxQABhkzOOuLIgfMQbfKzCAV2qLePlFMWjwdhlMNIBB4UxIVFDEUiUOcQYAVlA4IAICAAAwCgCdASokACQAPlEijUWjoaETnAW0OAUEsYZY7/YAc1AwC7AN4frjogApqPm85k/nb2AP1I3xv9PBRdO61HRwHx5BESy4TPLPYNKs1rHf1qgU4jrnXe28pKAA/vrq7pa2T03YLb6pI0F/uTMfh87vo9ygqA0jgOAPhzjcBX1UqbWnxahJrJ8WYZk1ThSxknosnrkfUxbYvTaNHPtqPEa0cdG6rf4UOO7DeWpP+pjXtdbFqAv8NT26kvqdE4fzpkitfWCi+O/xCC31eT5//eRpsRTpardj1WdjuPtGI0DVn007Xj6R7B9OeyP76j1NboKmN027wK1+f+f4mx1YS2j6+U38f8f/iAnuJ2f+X9lL5l/59al5Iaxv+zVUXHk7ENzqvauvHy7F6F1pL2ogX+5UHoWpV8dmp870GSkAsQRZ+cnhWTems9Ao8drRQ8KP/Q/uwxKa1PwjE+GM2L6Is6YbfY072wy4Y6DDUVaUTJiIzfPqVNhvNqM0q4wfQWZY6d10nRpZm14WF5QCL/u7LjXezgZqHlt2SKE13Xvr0Rzc03sasCbHxl45WoFcYKRndvcP/gAE+y+7nE4lntb49TLFPoRV6f+l1bEbNfMqn10RQP9Zj9Daf//8SEHtH/Ex+rAa/oB+k3d2/j9FkYfFfu4K//VohB6zUXtfWVsZC//zb0AA" alt="輕弩" class="w-4 h-4 object-contain" /><span>輕弩</span></span></a>
-        <a href="./part-breaks.html" class="nav-pb-highlight px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRooFAABXRUJQVlA4TH4FAAAvH8AHEBXJsa3t2J7rt23bthHbtvHid2zbVcaQSfL9vnAATxdMwOzS/WU6JyOwjY6lbfVWa1dvnM62k9LGV8iWJNu0rdw6tm0/2r62bdu2fZfOv14jJECSZNpW2LZt27Zt237ftm3btm3b/s+239lpRW7bNrLTcdr+BGlPhP885V/wcmiKpwm+DAQHFiTwOLY1AD6QAmmNGgngIYkJKZMFbbAAR3B9Ceagp0RuKC8c4EWPEMhaDcQGrqwCd6VSOVABO8g2tTrIxWRupvY4iXvBTplaA5ngDKr2BIUCYlIsIN1q5ETkR4RsPg8p8pms+KmzBbRWhFrQEBpBfagJZbFcmuK5DCVgrUx2sSD2BKXLDLzWbsp0oT3D5Z7wmEV9QcD6F1K/TzFGGqdQAQpqzeB7Mp8z+ETrqQR1oDrQWi1tg8CLAgahR5Ca5OTP4h8QFhEdg0lY9Ff4b/6u7kGKf6/N0zuhEKIgDCKhwsL6NH6UhRpQyrivUxCqSIHDLxANWTct/fkf2Z/3sQGjQ2Ji0BHomCJDJD3QAMvARa5QTYfYUD2iIAcmi1ydKm64KpQDN8fB3YQw5ypn2AxFZjz5KuIjwmNQEZ08yUSgI4oKkOnkD9WKrA4hi/yEkAz49MlBkL3jpYxXQUWNaJs7IgQ/d4m77uN7cj/ojPmCC/dbeF62S3+0qjNB3rJHiCc88OpQhJB47lWCapDNlw9qpEhL4TmvVq04OMoWb0xypFEUluDtyZNUzDbnut6gUV32yHBKhBDCy9IQV8fqrYqKg46VoFMeL8eWhCRzjkHO2/x+Zz/1gXo5Nu965xbOcb1LvXYGGHs0ihKeeBAFr6QejqsCST0Ct6EcDkESrb56Cj6/Phh2XMp+tX0zk1CXk9dF+e706LfOBiPDFhGedB1hZ29ZVB3yq4dE7vSqtLpI/XVSyJH6CfmqZeXJD71i32Pk9RbO96TXeXgNmOs1iS7mQVPF0uLoY6QhGRUgxwGUlU0vYaQ2pPBSIuuvTm2H58y+/I/7RXTEOr+NiFD45YTX3DawsK8VJ6CmZF4JrDIUxymbAUqEFyCF5+CdgYjWkDiYadVOy3rxZ1QAdhULFlyjXo/7ze0FG48R0f1qFpbFhHC1f5T+2el9gfCvxKRD+L9cYWy8zTeY19y862+vsW/Gg9YdBAfJnLNN+mhFOCc4UScJafm01IFCuqAYFAjpehucHIeX57rVGPMFTERUyAZEvEfo2gtQkzzzrQacy68eEg5xSEzoZQIPr5ZFFrZLsQjBT3j85/FtFQEdpbL0FPseRwZ4UzhibEzRH+Ey997y28OyqfGdSTwE96EcMuADXT0rSqDtGdVDsi6FxYQnHiMCoAievkvb89zu2PyZTlhUAOe1n4x/Pok2bJJex30XnvTomdnX7WUwbxch0Jr8YkLIcY1+iaXq5TXZLtXHfAET0wJRnD3/tQsuSIhXqZAmXPWXZqBhcVHDc4ohaxcOytL0JdKhKZ7YDoFtMmALS12XfrPv2RsqYpvTnPimWFK0qoOAtYjvcnK6PFTFlTIW6iZUDAbj7pM3Dka6OoGr3j8/GPQ8z3qrfzMVM1HWsz+061NBnvvwhL8Iwf7OHK4GlVBhnYk8dHVQ35qFjvYn8ojSWSWF6mnK9qNdu+B+yiM/IgKwqxQVIMf1r/I5mxD8gtFQoAR+VrZSOsbtrAHnyuGK4krCuHFVYVxUutPy/wooClo5WvDlaNgnJNl+WYp5yCI/EbQKGbCB0lCXC2grh6pATZi9vSKUxuXRHM/ldWApV6gGFiZ9NUHLGyT++qBUDv95iBDNBdV+kH0j0KWkbqfxJIn7oU6aW9MiV2f556tA7vZiIlR8COFW5TK2eZaFqhW5bp9EAA==" alt="部位破壞速查" class="w-4 h-4 object-contain" /><span>部位破壞速查</span></span></a>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <!-- Desktop single row -->
+      <div class="hidden sm:flex h-12 items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto no-scrollbar">
+        <a href="./index.html" class="shrink-0 px-3 py-1.5 rounded-lg text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition">MHN 攻略首頁</a>
+        <a href="./insect-glaive.html" class="shrink-0 px-3 py-1.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] no-underline whitespace-nowrap"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRugCAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSA8BAAABkGvb1rE965zn+W3btq3YKVPbdtKx0zXY6XIBrmyjcipbT/udoI+ICeCvF/0T/kTR1PGokUSz+QTeRpUxYZYVuvbTrRiRyIlz0Q2Hw9sWlIg7YNTX8LwbxTB64uDJ8KQJR8TVz3gWvoYn1XgiLlqx+vTjn2E8UVjG0f4sXIlzYiHqn76eXoJgGcX+m3kgWHpW3U3GC5aeSY/zcJgq9Y8acZgqWfen4DFVSbi5jihMHf78HjymQsqpN9EqJhJVdzEsxWMpTq6HLfEiFuLo/7wjTrB0yuIPH/JwJui+ELbjsYwe2h1+P04TsZCEtsvh80wcJqz+eGFTsoqFRm850tZXiGCoDM8DQbB1iCJYK/9JAFZQOCCyAQAAcAkAnQEqJAAkAD5RII5FI6GhE5wFtDgFBLMAYx73PRgyQDeCv249I4wAUv3xHagH6hf7frq/sB7Jv6ksiOUyOEfngn9OUn7OAx0n0zmOz9FvE1wAAP7+0B6i9Kw5pVaZ99983lSIOZv+nVZhjk18Avta6qgHrJVFTnPn0OshPfSfyS4P45Zfsfh6vLHBvCFjldLxTQIbs+Ab9W9SEOll5CzTHQVQ9vpw0A8dZixgovNclXk3dh+5EsOlI3z/+Vf7nTJP85jw8hjAPTfkp+dgv4gUsb7/g6PvHMnkgJ7zp+Dcpc058AuSzUR9m//KdytVGe8ELVPn5iBXQDWJ7V5fMEmjIjBOAOg615Xout/zGNBBuJylT6gDbm3YDEf8sio5gCx3+uW5mR+qnXQxuk7S50zyNsxFrYTbBOxhnhlMUirH2IE97kaoLL/+JWor1Zny8qcaGuAgo6ci5O4qJ0l/ib38ezLb/nVFKfO8GPuVyvW/KZK//OcjwnqUS3o8XF7jjT4YzlTSUSm5KIPwP9j///nJDUsZ0/wehzXBgjCbc5LisKX9S0XDBPhpr6XQ0oAAAAA=" alt="操蟲棍" class="w-4 h-4 object-contain shrink-0" /><span>操蟲棍</span></span></a>
+        <a href="./bow.html" class="shrink-0 px-3 py-1.5 rounded-lg text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRo4EAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSAgCAAABkHVtkyHJ2r+IaK1t27Zt27Z9ZfveNq5s27Ztq12x6Mmq2Y2ICcB/z/wv/IuMAhVAZgQwmRHT7p4QM4gHNgV9z/mIjDzedutWVgIbECV8PgkumLKMuBXRrhADQSedTmLkwnS1flYAx0VIP826kgJk1iP8+n5WUFxIWuuwHk9IRozy9y4fTWdAVGpAQPcJwZCQaMxX/TDUA4pByFNur+pGFhOwe2Ew5J9LjFiJqneLBHU6XEaCperXeZAYjBqZV2pQB0OMXJiiAR0Vi5C7aqYhDzRYDmyjh4a0ZRy+RjmbjvNbH7PbEDRTK1A1BqFqkdoNbli6TQjGjMpR/VzsL0HOioNm7dCQzobLTkG/vs4BAuCu0fOTRqNWqCzYjJDnu77IDIIve7WW5zUcDltPkoHsZP2oj9OBmMe+/6iWqqo1B2InxavI/WQgpKw8X0PhJ6N2PvhyNwnIjNyndbeb2d0mWblINPppaNlkPcKlwUZglNpRBIJaRd0r/VZUb2dEykXpQGYxCcUqoUOfl2qFdAolKgT7zIJMtYsNq3pNo2HdnJIJThKS1iz37NkJDauu9YHAjngqNbynqhH9PpbBcJS5QLvbGoiqdbo8iOAoI2X/OxrVyIkmiSFwlpB0S0Q/31vQ0A0InCV4D4c2j+ycFiAhOMy+zXuyAAALHCck6eoBixDimxD/QohHVlA4IGACAACwCwCdASokACQAPlEij0WjoiETnAUkOAUEoAyWEHbsA3ijygKPVj9NEFi982f/V8lnzR7AH8r/oX+59Y71geiB+ohRGLLvQJsE4hd9rLyqZBCrPC5efYk9n99hOFWZwMeRPDCt5JAA/v1T9s6o5+LzFRLFYlsbt/5A+/j01nj4fT0J9dmrZRi3h9/zF5RjrS4vc6CK/ITKues6ZtSzbFyA98u1wjg0cugg8Pzlpc+HJX9+Zgr+uL9H2TicFhkJSmwCV/doLj/5t3P4wEz/0ejwxpDjZmKQI7db2IjecDzD/aJvgAz9i4LDModRRKyiB9gy//AJ9Vc+MOov3rD2X6XKrtLo82SbxuwmzQf+rk3plftE66cvbLB2Lg67lul8uU6lESD5CX6g5zEFSZAuu6jaElRZrs6K+hHn+Ti+/+Rkt+b/9K8H9ftR8ZHxTj96zMY6SmsxPHLxNZpPEhVpDJaGJMD0+u9ia86Lbl4oVZxGYy/6S3CHq0AcHjbUv8TGGBjM+rwXA4wst+d6JdsPbfhOsQwnFf9XguP9inPIDVU6paT1qDmKmyhjugHCAhimM9/v8538f/mA/zFPP8dn+KsOBkAmorq/t+PrNmSXraTHPM6XT4Bn0F+t4aA7Aa0FhEi4SF6wUd8niALA/YojaU//f8xeW0PpOFvi39DqsPsY7u0OZxH73rY6tsH3qYr4oe3CdawwAJ92a+fvHPlM/oAU+aNea0Uq1+v1dDaZ6AQHQH7OlsVqnpn4qH9vl6lcIuOm/+HJZprdxeMPFOv+3IZjDNL3FvXr8F3//3VhidQAAA==" alt="弓箭" class="w-4 h-4 object-contain shrink-0" /><span>弓箭</span></span></a>
+        <a href="./light-bowgun.html" class="shrink-0 px-3 py-1.5 rounded-lg text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRo4DAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSGUBAAABkGzbtmk7c629n98rOrZtO0XbtvUDRinFFG3bJdu2beOcPePsc4JyREwA/k9FYyCIoaBgw8hE8g99cLiNmIiKXyQPIyJgr/vAEUj4iXgQSd3BTy783BT2Bwr5PUjiYjII3NNWsFAIkuEDZvR6MiCHIQ0WA3clifwWoEjucJifQ3af1BSZzzkaxgMsYKaSjjuvbK68kA8zoR4gRjD4ceBIXty9/N10WB+Aqt3HMHSfOR0bT0D8CDJanGHIwK2t8vF1fqgXQNE7+EQyePKYLWA8WR3MH3/gequeRLJn33aOzjleTof4+b6u++TIkOeT1JskYD35iS58VR0JvqDIP6ljhUMMebY0jK/vMxNWBKdn8VV7GPGltgDmsi+6vuMYQHyh9KA7KzQRNW5yTirUV8WJLQGxKLyfO5JhvPxQABhkzOOuLIgfMQbfKzCAV2qLePlFMWjwdhlMNIBB4UxIVFDEUiUOcQYAVlA4IAICAAAwCgCdASokACQAPlEijUWjoaETnAW0OAUEsYZY7/YAc1AwC7AN4frjogApqPm85k/nb2AP1I3xv9PBRdO61HRwHx5BESy4TPLPYNKs1rHf1qgU4jrnXe28pKAA/vrq7pa2T03YLb6pI0F/uTMfh87vo9ygqA0jgOAPhzjcBX1UqbWnxahJrJ8WYZk1ThSxknosnrkfUxbYvTaNHPtqPEa0cdG6rf4UOO7DeWpP+pjXtdbFqAv8NT26kvqdE4fzpkitfWCi+O/xCC31eT5//eRpsRTpardj1WdjuPtGI0DVn007Xj6R7B9OeyP76j1NboKmN027wK1+f+f4mx1YS2j6+U38f8f/iAnuJ2f+X9lL5l/59al5Iaxv+zVUXHk7ENzqvauvHy7F6F1pL2ogX+5UHoWpV8dmp870GSkAsQRZ+cnhWTems9Ao8drRQ8KP/Q/uwxKa1PwjE+GM2L6Is6YbfY072wy4Y6DDUVaUTJiIzfPqVNhvNqM0q4wfQWZY6d10nRpZm14WF5QCL/u7LjXezgZqHlt2SKE13Xvr0Rzc03sasCbHxl45WoFcYKRndvcP/gAE+y+7nE4lntb49TLFPoRV6f+l1bEbNfMqn10RQP9Zj9Daf//8SEHtH/Ex+rAa/oB+k3d2/j9FkYfFfu4K//VohB6zUXtfWVsZC//zb0AA" alt="輕弩" class="w-4 h-4 object-contain shrink-0" /><span>輕弩</span></span></a>
+        <a href="./part-breaks.html" class="shrink-0 nav-pb-highlight px-3 py-1.5 rounded-lg text-sm font-bold no-underline whitespace-nowrap transition"><span class="inline-flex items-center gap-1.5"><img src="data:image/webp;base64,UklGRooFAABXRUJQVlA4TH4FAAAvH8AHEBXJsa3t2J7rt23bthHbtvHid2zbVcaQSfL9vnAATxdMwOzS/WU6JyOwjY6lbfVWa1dvnM62k9LGV8iWJNu0rdw6tm0/2r62bdu2fZfOv14jJECSZNpW2LZt27Zt237ftm3btm3b/s+239lpRW7bNrLTcdr+BGlPhP885V/wcmiKpwm+DAQHFiTwOLY1AD6QAmmNGgngIYkJKZMFbbAAR3B9Ceagp0RuKC8c4EWPEMhaDcQGrqwCd6VSOVABO8g2tTrIxWRupvY4iXvBTplaA5ngDKr2BIUCYlIsIN1q5ETkR4RsPg8p8pms+KmzBbRWhFrQEBpBfagJZbFcmuK5DCVgrUx2sSD2BKXLDLzWbsp0oT3D5Z7wmEV9QcD6F1K/TzFGGqdQAQpqzeB7Mp8z+ETrqQR1oDrQWi1tg8CLAgahR5Ca5OTP4h8QFhEdg0lY9Ff4b/6u7kGKf6/N0zuhEKIgDCKhwsL6NH6UhRpQyrivUxCqSIHDLxANWTct/fkf2Z/3sQGjQ2Ji0BHomCJDJD3QAMvARa5QTYfYUD2iIAcmi1ydKm64KpQDN8fB3YQw5ypn2AxFZjz5KuIjwmNQEZ08yUSgI4oKkOnkD9WKrA4hi/yEkAz49MlBkL3jpYxXQUWNaJs7IgQ/d4m77uN7cj/ojPmCC/dbeF62S3+0qjNB3rJHiCc88OpQhJB47lWCapDNlw9qpEhL4TmvVq04OMoWb0xypFEUluDtyZNUzDbnut6gUV32yHBKhBDCy9IQV8fqrYqKg46VoFMeL8eWhCRzjkHO2/x+Zz/1gXo5Nu965xbOcb1LvXYGGHs0ihKeeBAFr6QejqsCST0Ct6EcDkESrb56Cj6/Phh2XMp+tX0zk1CXk9dF+e706LfOBiPDFhGedB1hZ29ZVB3yq4dE7vSqtLpI/XVSyJH6CfmqZeXJD71i32Pk9RbO96TXeXgNmOs1iS7mQVPF0uLoY6QhGRUgxwGUlU0vYaQ2pPBSIuuvTm2H58y+/I/7RXTEOr+NiFD45YTX3DawsK8VJ6CmZF4JrDIUxymbAUqEFyCF5+CdgYjWkDiYadVOy3rxZ1QAdhULFlyjXo/7ze0FG48R0f1qFpbFhHC1f5T+2el9gfCvxKRD+L9cYWy8zTeY19y862+vsW/Gg9YdBAfJnLNN+mhFOCc4UScJafm01IFCuqAYFAjpehucHIeX57rVGPMFTERUyAZEvEfo2gtQkzzzrQacy68eEg5xSEzoZQIPr5ZFFrZLsQjBT3j85/FtFQEdpbL0FPseRwZ4UzhibEzRH+Ey997y28OyqfGdSTwE96EcMuADXT0rSqDtGdVDsi6FxYQnHiMCoAievkvb89zu2PyZTlhUAOe1n4x/Pok2bJJex30XnvTomdnX7WUwbxch0Jr8YkLIcY1+iaXq5TXZLtXHfAET0wJRnD3/tQsuSIhXqZAmXPWXZqBhcVHDc4ohaxcOytL0JdKhKZ7YDoFtMmALS12XfrPv2RsqYpvTnPimWFK0qoOAtYjvcnK6PFTFlTIW6iZUDAbj7pM3Dka6OoGr3j8/GPQ8z3qrfzMVM1HWsz+061NBnvvwhL8Iwf7OHK4GlVBhnYk8dHVQ35qFjvYn8ojSWSWF6mnK9qNdu+B+yiM/IgKwqxQVIMf1r/I5mxD8gtFQoAR+VrZSOsbtrAHnyuGK4krCuHFVYVxUutPy/wooClo5WvDlaNgnJNl+WYp5yCI/EbQKGbCB0lCXC2grh6pATZi9vSKUxuXRHM/ldWApV6gGFiZ9NUHLGyT++qBUDv95iBDNBdV+kH0j0KWkbqfxJIn7oU6aW9MiV2f556tA7vZiIlR8COFW5TK2eZaFqhW5bp9EAA==" alt="部位破壞速查" class="w-4 h-4 object-contain shrink-0" /><span>部位破壞速查</span></span></a>
+        </div>
+        <button id="mhn-theme-toggle" type="button" data-theme-toggle
+          class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer transition">
+          淺色模式
+        </button>
       </div>
-      <button id="mhn-theme-toggle" type="button"
-        class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer transition">
-        淺色模式
-      </button>
+
+      <!-- Mobile Row 1: Brand + Quick Part-Break + Theme -->
+      <div class="flex sm:hidden items-center justify-between gap-2 pt-2 pb-1.5">
+        <a href="./index.html" class="font-bold text-sm tracking-tight text-[var(--foreground)] no-underline truncate">MHN 攻略站</a>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a href="./part-breaks.html" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold nav-pb-highlight no-underline shrink-0"><img src="data:image/webp;base64,UklGRooFAABXRUJQVlA4TH4FAAAvH8AHEBXJsa3t2J7rt23bthHbtvHid2zbVcaQSfL9vnAATxdMwOzS/WU6JyOwjY6lbfVWa1dvnM62k9LGV8iWJNu0rdw6tm0/2r62bdu2fZfOv14jJECSZNpW2LZt27Zt237ftm3btm3b/s+239lpRW7bNrLTcdr+BGlPhP885V/wcmiKpwm+DAQHFiTwOLY1AD6QAmmNGgngIYkJKZMFbbAAR3B9Ceagp0RuKC8c4EWPEMhaDcQGrqwCd6VSOVABO8g2tTrIxWRupvY4iXvBTplaA5ngDKr2BIUCYlIsIN1q5ETkR4RsPg8p8pms+KmzBbRWhFrQEBpBfagJZbFcmuK5DCVgrUx2sSD2BKXLDLzWbsp0oT3D5Z7wmEV9QcD6F1K/TzFGGqdQAQpqzeB7Mp8z+ETrqQR1oDrQWi1tg8CLAgahR5Ca5OTP4h8QFhEdg0lY9Ff4b/6u7kGKf6/N0zuhEKIgDCKhwsL6NH6UhRpQyrivUxCqSIHDLxANWTct/fkf2Z/3sQGjQ2Ji0BHomCJDJD3QAMvARa5QTYfYUD2iIAcmi1ydKm64KpQDN8fB3YQw5ypn2AxFZjz5KuIjwmNQEZ08yUSgI4oKkOnkD9WKrA4hi/yEkAz49MlBkL3jpYxXQUWNaJs7IgQ/d4m77uN7cj/ojPmCC/dbeF62S3+0qjNB3rJHiCc88OpQhJB47lWCapDNlw9qpEhL4TmvVq04OMoWb0xypFEUluDtyZNUzDbnut6gUV32yHBKhBDCy9IQV8fqrYqKg46VoFMeL8eWhCRzjkHO2/x+Zz/1gXo5Nu965xbOcb1LvXYGGHs0ihKeeBAFr6QejqsCST0Ct6EcDkESrb56Cj6/Phh2XMp+tX0zk1CXk9dF+e706LfOBiPDFhGedB1hZ29ZVB3yq4dE7vSqtLpI/XVSyJH6CfmqZeXJD71i32Pk9RbO96TXeXgNmOs1iS7mQVPF0uLoY6QhGRUgxwGUlU0vYaQ2pPBSIuuvTm2H58y+/I/7RXTEOr+NiFD45YTX3DawsK8VJ6CmZF4JrDIUxymbAUqEFyCF5+CdgYjWkDiYadVOy3rxZ1QAdhULFlyjXo/7ze0FG48R0f1qFpbFhHC1f5T+2el9gfCvxKRD+L9cYWy8zTeY19y862+vsW/Gg9YdBAfJnLNN+mhFOCc4UScJafm01IFCuqAYFAjpehucHIeX57rVGPMFTERUyAZEvEfo2gtQkzzzrQacy68eEg5xSEzoZQIPr5ZFFrZLsQjBT3j85/FtFQEdpbL0FPseRwZ4UzhibEzRH+Ey997y28OyqfGdSTwE96EcMuADXT0rSqDtGdVDsi6FxYQnHiMCoAievkvb89zu2PyZTlhUAOe1n4x/Pok2bJJex30XnvTomdnX7WUwbxch0Jr8YkLIcY1+iaXq5TXZLtXHfAET0wJRnD3/tQsuSIhXqZAmXPWXZqBhcVHDc4ohaxcOytL0JdKhKZ7YDoFtMmALS12XfrPv2RsqYpvTnPimWFK0qoOAtYjvcnK6PFTFlTIW6iZUDAbj7pM3Dka6OoGr3j8/GPQ8z3qrfzMVM1HWsz+061NBnvvwhL8Iwf7OHK4GlVBhnYk8dHVQ35qFjvYn8ojSWSWF6mnK9qNdu+B+yiM/IgKwqxQVIMf1r/I5mxD8gtFQoAR+VrZSOsbtrAHnyuGK4krCuHFVYVxUutPy/wooClo5WvDlaNgnJNl+WYp5yCI/EbQKGbCB0lCXC2grh6pATZi9vSKUxuXRHM/ldWApV6gGFiZ9NUHLGyT++qBUDv95iBDNBdV+kH0j0KWkbqfxJIn7oU6aW9MiV2f556tA7vZiIlR8COFW5TK2eZaFqhW5bp9EAA==" alt="" class="w-3.5 h-3.5 object-contain shrink-0" /><span>部位速查</span></a>
+          <button type="button" data-theme-toggle
+            class="shrink-0 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] font-semibold text-[var(--foreground)] cursor-pointer">
+            淺色
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Row 2: 4 equal-width tabs (zero overlap, zero clipping) -->
+      <div class="grid grid-cols-4 gap-1.5 sm:hidden pb-2">
+        <a href="./index.html" class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] no-underline min-w-0"><span class="truncate">首頁</span></a>
+        <a href="./insect-glaive.html" class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-bold bg-[var(--primary)] text-[var(--primary-foreground)] no-underline min-w-0"><img src="data:image/webp;base64,UklGRugCAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSA8BAAABkGvb1rE965zn+W3btq3YKVPbdtKx0zXY6XIBrmyjcipbT/udoI+ICeCvF/0T/kTR1PGokUSz+QTeRpUxYZYVuvbTrRiRyIlz0Q2Hw9sWlIg7YNTX8LwbxTB64uDJ8KQJR8TVz3gWvoYn1XgiLlqx+vTjn2E8UVjG0f4sXIlzYiHqn76eXoJgGcX+m3kgWHpW3U3GC5aeSY/zcJgq9Y8acZgqWfen4DFVSbi5jihMHf78HjymQsqpN9EqJhJVdzEsxWMpTq6HLfEiFuLo/7wjTrB0yuIPH/JwJui+ELbjsYwe2h1+P04TsZCEtsvh80wcJqz+eGFTsoqFRm850tZXiGCoDM8DQbB1iCJYK/9JAFZQOCCyAQAAcAkAnQEqJAAkAD5RII5FI6GhE5wFtDgFBLMAYx73PRgyQDeCv249I4wAUv3xHagH6hf7frq/sB7Jv6ksiOUyOEfngn9OUn7OAx0n0zmOz9FvE1wAAP7+0B6i9Kw5pVaZ99983lSIOZv+nVZhjk18Avta6qgHrJVFTnPn0OshPfSfyS4P45Zfsfh6vLHBvCFjldLxTQIbs+Ab9W9SEOll5CzTHQVQ9vpw0A8dZixgovNclXk3dh+5EsOlI3z/+Vf7nTJP85jw8hjAPTfkp+dgv4gUsb7/g6PvHMnkgJ7zp+Dcpc058AuSzUR9m//KdytVGe8ELVPn5iBXQDWJ7V5fMEmjIjBOAOg615Xout/zGNBBuJylT6gDbm3YDEf8sio5gCx3+uW5mR+qnXQxuk7S50zyNsxFrYTbBOxhnhlMUirH2IE97kaoLL/+JWor1Zny8qcaGuAgo6ci5O4qJ0l/ib38ezLb/nVFKfO8GPuVyvW/KZK//OcjwnqUS3o8XF7jjT4YzlTSUSm5KIPwP9j///nJDUsZ0/wehzXBgjCbc5LisKX9S0XDBPhpr6XQ0oAAAAA=" alt="操蟲棍" class="w-3.5 h-3.5 object-contain shrink-0" /><span class="truncate">操蟲棍</span></a>
+        <a href="./bow.html" class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] no-underline min-w-0"><img src="data:image/webp;base64,UklGRo4EAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSAgCAAABkHVtkyHJ2r+IaK1t27Zt27Z9ZfveNq5s27Ztq12x6Mmq2Y2ICcB/z/wv/IuMAhVAZgQwmRHT7p4QM4gHNgV9z/mIjDzedutWVgIbECV8PgkumLKMuBXRrhADQSedTmLkwnS1flYAx0VIP826kgJk1iP8+n5WUFxIWuuwHk9IRozy9y4fTWdAVGpAQPcJwZCQaMxX/TDUA4pByFNur+pGFhOwe2Ew5J9LjFiJqneLBHU6XEaCperXeZAYjBqZV2pQB0OMXJiiAR0Vi5C7aqYhDzRYDmyjh4a0ZRy+RjmbjvNbH7PbEDRTK1A1BqFqkdoNbli6TQjGjMpR/VzsL0HOioNm7dCQzobLTkG/vs4BAuCu0fOTRqNWqCzYjJDnu77IDIIve7WW5zUcDltPkoHsZP2oj9OBmMe+/6iWqqo1B2InxavI/WQgpKw8X0PhJ6N2PvhyNwnIjNyndbeb2d0mWblINPppaNlkPcKlwUZglNpRBIJaRd0r/VZUb2dEykXpQGYxCcUqoUOfl2qFdAolKgT7zIJMtYsNq3pNo2HdnJIJThKS1iz37NkJDauu9YHAjngqNbynqhH9PpbBcJS5QLvbGoiqdbo8iOAoI2X/OxrVyIkmiSFwlpB0S0Q/31vQ0A0InCV4D4c2j+ycFiAhOMy+zXuyAAALHCck6eoBixDimxD/QohHVlA4IGACAACwCwCdASokACQAPlEij0WjoiETnAUkOAUEoAyWEHbsA3ijygKPVj9NEFi982f/V8lnzR7AH8r/oX+59Y71geiB+ohRGLLvQJsE4hd9rLyqZBCrPC5efYk9n99hOFWZwMeRPDCt5JAA/v1T9s6o5+LzFRLFYlsbt/5A+/j01nj4fT0J9dmrZRi3h9/zF5RjrS4vc6CK/ITKues6ZtSzbFyA98u1wjg0cugg8Pzlpc+HJX9+Zgr+uL9H2TicFhkJSmwCV/doLj/5t3P4wEz/0ejwxpDjZmKQI7db2IjecDzD/aJvgAz9i4LDModRRKyiB9gy//AJ9Vc+MOov3rD2X6XKrtLo82SbxuwmzQf+rk3plftE66cvbLB2Lg67lul8uU6lESD5CX6g5zEFSZAuu6jaElRZrs6K+hHn+Ti+/+Rkt+b/9K8H9ftR8ZHxTj96zMY6SmsxPHLxNZpPEhVpDJaGJMD0+u9ia86Lbl4oVZxGYy/6S3CHq0AcHjbUv8TGGBjM+rwXA4wst+d6JdsPbfhOsQwnFf9XguP9inPIDVU6paT1qDmKmyhjugHCAhimM9/v8538f/mA/zFPP8dn+KsOBkAmorq/t+PrNmSXraTHPM6XT4Bn0F+t4aA7Aa0FhEi4SF6wUd8niALA/YojaU//f8xeW0PpOFvi39DqsPsY7u0OZxH73rY6tsH3qYr4oe3CdawwAJ92a+fvHPlM/oAU+aNea0Uq1+v1dDaZ6AQHQH7OlsVqnpn4qH9vl6lcIuOm/+HJZprdxeMPFOv+3IZjDNL3FvXr8F3//3VhidQAAA==" alt="弓箭" class="w-3.5 h-3.5 object-contain shrink-0" /><span class="truncate">弓箭</span></a>
+        <a href="./light-bowgun.html" class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] bg-[var(--background)] border border-[var(--border)] no-underline min-w-0"><img src="data:image/webp;base64,UklGRo4DAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSGUBAAABkGzbtmk7c629n98rOrZtO0XbtvUDRinFFG3bJdu2beOcPePsc4JyREwA/k9FYyCIoaBgw8hE8g99cLiNmIiKXyQPIyJgr/vAEUj4iXgQSd3BTy783BT2Bwr5PUjiYjII3NNWsFAIkuEDZvR6MiCHIQ0WA3clifwWoEjucJifQ3af1BSZzzkaxgMsYKaSjjuvbK68kA8zoR4gRjD4ceBIXty9/N10WB+Aqt3HMHSfOR0bT0D8CDJanGHIwK2t8vF1fqgXQNE7+EQyePKYLWA8WR3MH3/gequeRLJn33aOzjleTof4+b6u++TIkOeT1JskYD35iS58VR0JvqDIP6ljhUMMebY0jK/vMxNWBKdn8VV7GPGltgDmsi+6vuMYQHyh9KA7KzQRNW5yTirUV8WJLQGxKLyfO5JhvPxQABhkzOOuLIgfMQbfKzCAV2qLePlFMWjwdhlMNIBB4UxIVFDEUiUOcQYAVlA4IAICAAAwCgCdASokACQAPlEijUWjoaETnAW0OAUEsYZY7/YAc1AwC7AN4frjogApqPm85k/nb2AP1I3xv9PBRdO61HRwHx5BESy4TPLPYNKs1rHf1qgU4jrnXe28pKAA/vrq7pa2T03YLb6pI0F/uTMfh87vo9ygqA0jgOAPhzjcBX1UqbWnxahJrJ8WYZk1ThSxknosnrkfUxbYvTaNHPtqPEa0cdG6rf4UOO7DeWpP+pjXtdbFqAv8NT26kvqdE4fzpkitfWCi+O/xCC31eT5//eRpsRTpardj1WdjuPtGI0DVn007Xj6R7B9OeyP76j1NboKmN027wK1+f+f4mx1YS2j6+U38f8f/iAnuJ2f+X9lL5l/59al5Iaxv+zVUXHk7ENzqvauvHy7F6F1pL2ogX+5UHoWpV8dmp870GSkAsQRZ+cnhWTems9Ao8drRQ8KP/Q/uwxKa1PwjE+GM2L6Is6YbfY072wy4Y6DDUVaUTJiIzfPqVNhvNqM0q4wfQWZY6d10nRpZm14WF5QCL/u7LjXezgZqHlt2SKE13Xvr0Rzc03sasCbHxl45WoFcYKRndvcP/gAE+y+7nE4lntb49TLFPoRV6f+l1bEbNfMqn10RQP9Zj9Daf//8SEHtH/Ex+rAa/oB+k3d2/j9FkYfFfu4K//VohB6zUXtfWVsZC//zb0AA" alt="輕弩" class="w-3.5 h-3.5 object-contain shrink-0" /><span class="truncate">輕弩</span></a>
+      </div>
     </div>
   </div>
 
@@ -158,24 +181,24 @@
   </header>
 
   <!-- Sticky 3-Tab Navigation (offset below h-12 site navbar) -->
-  <nav class="sticky top-12 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
+  <nav class="static sm:sticky sm:top-12 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div id="stage-tabs" class="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-sm">
+      <div id="stage-tabs" class="grid grid-cols-3 sm:flex items-center gap-1.5 py-2 text-xs sm:text-sm">
         <button data-stage="builds" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
-          配裝速查 <span class="opacity-75 font-normal ml-0.5">6屬×19套</span>
+          配裝速查 <span class="hidden sm:inline opacity-75 font-normal ml-0.5">6屬×19套</span>
         </button>
         <button data-stage="roadmap" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
-          新手成長路線 <span class="opacity-75 font-normal ml-0.5">1★–10★</span>
+          <span class="sm:hidden">成長路線</span><span class="hidden sm:inline">新手成長路線 </span><span class="hidden sm:inline opacity-75 font-normal ml-0.5">1★–10★</span>
         </button>
         <button data-stage="weapons" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
-          武器對比 ＆ 漂流石
+          <span class="sm:hidden">武器／漂流石</span><span class="hidden sm:inline">武器對比 ＆ 漂流石</span>
         </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main id="app-root" class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6"></main>
+  <main id="app-root" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-5 pb-24 sm:pb-10 space-y-5"></main>
 
   <!-- Monster Detail Modal -->
   <div id="monster-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 modal-backdrop">
@@ -472,7 +495,7 @@
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center justify-between gap-1">
-                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.slot}</span>
+                      <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] whitespace-nowrap">${p.slot}</span>
                       <span class="text-[10px] font-mono text-[var(--muted-foreground)] truncate">${p.grade || ""}</span>
                     </div>
                     <div class="font-bold text-xs mt-0.5 truncate text-[var(--foreground)]">${shortArmorName(p.name)}</div>
@@ -511,7 +534,7 @@
         aid: p.armor_id,
         monster: p.monster_id,
         name: p.name_zh,
-        grade: `${p.grade} · ${p.slots}洞`,
+        grade: `${p.slots}洞`,
         skill: p.skills_zh
       }));
       const driftRaw = (b.driftsmelts || []).map(d => typeof d === "string" ? d : `${d.skill_zh || d.skill} ×${d.count}（${d.note || ""}）`);
@@ -610,12 +633,12 @@
     function renderBuildsTab() {
       ensureDefaultExpanded();
       const order = [
-        ["fire", "火屬性", "fire"],
-        ["water", "水屬性", "water"],
-        ["thunder", "雷屬性", "thunder"],
-        ["ice", "冰屬性", "ice"],
-        ["dragon", "龍屬性", "dragon"],
-        ["raw_status", "無屬・異常", "blast"]
+        ["fire", "火", "fire"],
+        ["water", "水", "water"],
+        ["thunder", "雷", "thunder"],
+        ["ice", "冰", "ice"],
+        ["dragon", "龍", "dragon"],
+        ["raw_status", "無屬/異常", "blast"]
       ];
       const pack = ELEM_PACKS[activeElemPack] || ELEM_PACKS.fire;
       const elemKey = activeElemPack === "raw_status" ? "raw" : activeElemPack;
@@ -624,7 +647,7 @@
       return `
         <section class="space-y-4">
           <!-- Element Selector -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 pb-0.5">
             ${order.map(([k, lbl, ic]) => {
               const cnt = ELEM_PACKS[k]?.builds?.length || 0;
               const isAct = activeElemPack === k;
@@ -632,7 +655,7 @@
                 ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm"
                 : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
               return `
-                <button data-elempack="${k}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer shrink-0 transition ${cls}">
+                <button data-elempack="${k}" class="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer shrink-0 transition min-w-0 ${cls}">
                   ${elemIcHtml(ic)}
                   <span>${lbl}</span>
                   <span class="opacity-70 font-mono text-[11px]">${cnt}</span>
@@ -682,7 +705,7 @@
         aid: p.armor_id,
         monster: p.monster_id,
         name: p.name_zh,
-        grade: `${p.grade} · ${p.slots}洞`,
+        grade: `${p.slots}洞`,
         skill: p.skills_zh
       })) : [];
 
@@ -973,7 +996,7 @@
     function updateTabs() {
       document.querySelectorAll("#stage-tabs .tab-btn").forEach(btn => {
         const isAct = btn.dataset.stage === activeStage;
-        btn.className = "tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer " + (
+        btn.className = "tab-btn px-2 sm:px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer text-center truncate " + (
           isAct
             ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm"
             : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
@@ -1064,29 +1087,29 @@
     } else {
       root.classList.remove('light');
     }
-    function syncBtn() {
-      const btn = document.getElementById('mhn-theme-toggle');
-      if (!btn) return;
+    function syncBtns() {
       const isLight = root.classList.contains('light');
-      btn.textContent = isLight ? '深色模式' : '淺色模式';
+      document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        const isCompact = btn.id !== 'mhn-theme-toggle';
+        btn.textContent = isLight ? (isCompact ? '深色' : '深色模式') : (isCompact ? '淺色' : '淺色模式');
+      });
     }
-    syncBtn();
-    const btn = document.getElementById('mhn-theme-toggle');
-    if (btn) {
+    syncBtns();
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextLight = !root.classList.contains('light');
         root.classList.toggle('light', nextLight);
-        localStorage.setItem(KEY, nextLight ? 'light' : 'dark');
-        syncBtn();
+        try { localStorage.setItem(KEY, nextLight ? 'light' : 'dark'); } catch (e) {}
+        syncBtns();
       });
-    }
+    });
   })();
   </script>
 
 
   <!-- Floating Quick Part-Break Button -->
   <button id="mhn-pb-fab" type="button" aria-label="速查魔物部位破壞"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-rose-500/50 bg-[var(--card)]/95 backdrop-blur-md text-[var(--foreground)] hover:border-rose-400 hover:bg-rose-500/15 shadow-xl text-xs sm:text-sm font-bold cursor-pointer transition">
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border border-rose-500/50 bg-[var(--card)]/95 backdrop-blur-md text-[var(--foreground)] hover:border-rose-400 hover:bg-rose-500/15 shadow-xl text-xs sm:text-sm font-bold cursor-pointer transition" style="bottom:max(1rem,env(safe-area-inset-bottom))">
     <img src="data:image/webp;base64,UklGRooFAABXRUJQVlA4TH4FAAAvH8AHEBXJsa3t2J7rt23bthHbtvHid2zbVcaQSfL9vnAATxdMwOzS/WU6JyOwjY6lbfVWa1dvnM62k9LGV8iWJNu0rdw6tm0/2r62bdu2fZfOv14jJECSZNpW2LZt27Zt237ftm3btm3b/s+239lpRW7bNrLTcdr+BGlPhP885V/wcmiKpwm+DAQHFiTwOLY1AD6QAmmNGgngIYkJKZMFbbAAR3B9Ceagp0RuKC8c4EWPEMhaDcQGrqwCd6VSOVABO8g2tTrIxWRupvY4iXvBTplaA5ngDKr2BIUCYlIsIN1q5ETkR4RsPg8p8pms+KmzBbRWhFrQEBpBfagJZbFcmuK5DCVgrUx2sSD2BKXLDLzWbsp0oT3D5Z7wmEV9QcD6F1K/TzFGGqdQAQpqzeB7Mp8z+ETrqQR1oDrQWi1tg8CLAgahR5Ca5OTP4h8QFhEdg0lY9Ff4b/6u7kGKf6/N0zuhEKIgDCKhwsL6NH6UhRpQyrivUxCqSIHDLxANWTct/fkf2Z/3sQGjQ2Ji0BHomCJDJD3QAMvARa5QTYfYUD2iIAcmi1ydKm64KpQDN8fB3YQw5ypn2AxFZjz5KuIjwmNQEZ08yUSgI4oKkOnkD9WKrA4hi/yEkAz49MlBkL3jpYxXQUWNaJs7IgQ/d4m77uN7cj/ojPmCC/dbeF62S3+0qjNB3rJHiCc88OpQhJB47lWCapDNlw9qpEhL4TmvVq04OMoWb0xypFEUluDtyZNUzDbnut6gUV32yHBKhBDCy9IQV8fqrYqKg46VoFMeL8eWhCRzjkHO2/x+Zz/1gXo5Nu965xbOcb1LvXYGGHs0ihKeeBAFr6QejqsCST0Ct6EcDkESrb56Cj6/Phh2XMp+tX0zk1CXk9dF+e706LfOBiPDFhGedB1hZ29ZVB3yq4dE7vSqtLpI/XVSyJH6CfmqZeXJD71i32Pk9RbO96TXeXgNmOs1iS7mQVPF0uLoY6QhGRUgxwGUlU0vYaQ2pPBSIuuvTm2H58y+/I/7RXTEOr+NiFD45YTX3DawsK8VJ6CmZF4JrDIUxymbAUqEFyCF5+CdgYjWkDiYadVOy3rxZ1QAdhULFlyjXo/7ze0FG48R0f1qFpbFhHC1f5T+2el9gfCvxKRD+L9cYWy8zTeY19y862+vsW/Gg9YdBAfJnLNN+mhFOCc4UScJafm01IFCuqAYFAjpehucHIeX57rVGPMFTERUyAZEvEfo2gtQkzzzrQacy68eEg5xSEzoZQIPr5ZFFrZLsQjBT3j85/FtFQEdpbL0FPseRwZ4UzhibEzRH+Ey997y28OyqfGdSTwE96EcMuADXT0rSqDtGdVDsi6FxYQnHiMCoAievkvb89zu2PyZTlhUAOe1n4x/Pok2bJJex30XnvTomdnX7WUwbxch0Jr8YkLIcY1+iaXq5TXZLtXHfAET0wJRnD3/tQsuSIhXqZAmXPWXZqBhcVHDc4ohaxcOytL0JdKhKZ7YDoFtMmALS12XfrPv2RsqYpvTnPimWFK0qoOAtYjvcnK6PFTFlTIW6iZUDAbj7pM3Dka6OoGr3j8/GPQ8z3qrfzMVM1HWsz+061NBnvvwhL8Iwf7OHK4GlVBhnYk8dHVQ35qFjvYn8ojSWSWF6mnK9qNdu+B+yiM/IgKwqxQVIMf1r/I5mxD8gtFQoAR+VrZSOsbtrAHnyuGK4krCuHFVYVxUutPy/wooClo5WvDlaNgnJNl+WYp5yCI/EbQKGbCB0lCXC2grh6pATZi9vSKUxuXRHM/ldWApV6gGFiZ9NUHLGyT++qBUDv95iBDNBdV+kH0j0KWkbqfxJIn7oU6aW9MiV2f556tA7vZiIlR8COFW5TK2eZaFqhW5bp9EAA==" alt="部位破壞" class="w-4 h-4 object-contain" />
     <span>速查部位</span>
   </button>
