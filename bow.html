@@ -278,14 +278,19 @@
     };
 
     const PART_ZH = {
-      HEAD: "頭部", BACK: "背部", TAIL: "尾巴", WINGS: "翅膀",
-      WING_LEFT: "左翼", WING_RIGHT: "右翼",
-      HORN_LEFT: "左角", HORN_RIGHT: "右角", HORNS: "角",
+      HEAD: "頭部", HEAD_1_TIME: "頭部（1段）", HEAD_2_TIME: "頭部（2段）",
+      BACK: "背部", TAIL: "尾巴", TAIL_TIP: "尾端",
+      WINGS: "翅膀", WING_LEFT: "左翼", WING_RIGHT: "右翼",
+      BLADE_WING_LEFT: "左刃翼", BLADE_WING_RIGHT: "右刃翼",
+      HORN: "角", HORNS: "角", HORN_LEFT: "左角", HORN_RIGHT: "右角",
       FORELEGS: "前腳", FORELEG_LEFT: "左前腳", FORELEG_RIGHT: "右前腳",
       HINDLEGS: "後腳", HINDLEG_LEFT: "左後腳", HINDLEG_RIGHT: "右後腳",
-      CHEST: "胸部", BELLY: "腹部", BODY: "身體", ARMS: "腕部",
-      CLAW_LEFT: "左爪", CLAW_RIGHT: "右爪", MANE: "鬃毛",
-      TAIL_TIP: "尾端", NOSE: "鼻部", JAW: "下顎", SHELL: "背殼"
+      ARM_BLADE_LEFT: "左腕刃", ARM_BLADE_RIGHT: "右腕刃",
+      CLAW_LEFT: "左爪", CLAW_RIGHT: "右爪",
+      SPIKE_LEFT: "左棘", SPIKE_RIGHT: "右棘",
+      DORSAL_FIN: "背鰭", NECK_POUCH: "頸袋",
+      CHEST: "胸部", BELLY: "腹部", STOMACH: "腹部", BODY: "身體", ARMS: "腕部",
+      MANE: "鬃毛", NOSE: "鼻部", JAW: "下顎", SHELL: "背殼"
     };
 
     // State
@@ -1123,7 +1128,21 @@
       const icon = IMG["m_icon:" + id];
       const weakHtml = (meta.weakness || []).map(w => elemBadge(w)).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">無特定弱點資料</span>`;
       const habHtml = (meta.habitat || []).map(h => `<span class="px-2 py-0.5 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">${HABITAT_ZH[h] || h}</span>`).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">大連續狩獵／古龍迎擊戰／限定活動</span>`;
-      const partHtml = (meta.breakableParts || []).map(p => `<span class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)]">${PART_ZH[p] || p}</span>`).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
+      const partCounts = new Map();
+      (meta.breakableParts || []).forEach(p => {
+        const key = typeof p === "string" ? p : (p && p.name ? p.name : "");
+        const btype = p && typeof p === "object" ? (p.breakType || "") : "";
+        if (!key) return;
+        const mapKey = key + "|" + btype;
+        if (partCounts.has(mapKey)) partCounts.get(mapKey).count += 1;
+        else partCounts.set(mapKey, { key, btype, count: 1 });
+      });
+      const partHtml = Array.from(partCounts.values()).map(({ key, btype, count }) => {
+        const label = PART_ZH[key] || key;
+        const cntTag = count > 1 ? `<span class="text-[10px] font-bold text-amber-500 ml-0.5">×${count}</span>` : "";
+        const severTag = btype === "SEVER_ONLY" ? `<span class="text-[10px] font-bold text-rose-400 ml-0.5" title="需斬擊傷害切斷">✂️</span>` : "";
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)]">${label}${cntTag}${severTag}</span>`;
+      }).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
 
       document.getElementById("modal-body").innerHTML = `
         <div class="relative bg-[var(--background)] border-b border-[var(--border)] p-5 flex flex-col sm:flex-row items-center gap-4">
