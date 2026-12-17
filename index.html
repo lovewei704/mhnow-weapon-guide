@@ -51,18 +51,36 @@
     .img-frame {
       background: radial-gradient(circle at 50% 35%, rgba(245,158,11,0.16), rgba(120,120,120,0.06));
     }
+    .nav-pb-highlight {
+      background: rgba(244, 63, 94, 0.14);
+      color: #e11d48;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+    .nav-pb-highlight:hover {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: rgba(244, 63, 94, 0.55);
+    }
+    html:not(.light) .nav-pb-highlight {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.42);
+    }
+    html:not(.light) .nav-pb-highlight:hover {
+      background: rgba(244, 63, 94, 0.28);
+      color: #fecdd3;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
 
   <!-- Unified Top Site Navbar -->
-  <div class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm">
+  <div class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <a href="./index.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] no-underline whitespace-nowrap">🏠 MHN 攻略首頁</a>
         <a href="./insect-glaive.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition">🪲 操蟲棍</a>
         <a href="./bow.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition">🏹 弓箭</a>
-        <a href="./part-breaks.html" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] no-underline whitespace-nowrap transition">💥 部位破壞掉落表</a>
+        <a href="./part-breaks.html" class="nav-pb-highlight px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold no-underline whitespace-nowrap transition">💥 部位破壞速查</a>
       </div>
       <button id="mhn-theme-toggle" type="button"
         class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer transition">
@@ -73,24 +91,98 @@
 
 
   <header class="border-b border-[var(--border)] bg-[var(--card)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-2">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-1">
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
         <span>Monster Hunter Now</span>
         <span>·</span>
-        <span>2026 風格強化對應版</span>
+        <span>2026/12 集中 Lv3 改版對應</span>
         <span>·</span>
         <span>純靜態單檔 HTML · 官方實圖內嵌</span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
         MHNow 武器全階段配裝攻略站
       </h1>
-      <p class="text-sm text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
-        完整收錄各武器從 <strong>起始開荒 ➔ 八星農龍玉 ➔ 十星攻堅 ➔ 六大屬性畢業裝</strong>。每件武器與防具均附<strong>官方單件實圖＋魔物頭像</strong>，並支援本地進度勾選與深／淺色模式切換。
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl leading-relaxed">
+        完整收錄 <strong>部位破壞 R1～R6 速查</strong> 與各武器 <strong>起始 ➔ 八星 ➔ 十星 ➔ 畢業裝</strong>，全部官方單件實圖內嵌、支援深／淺色模式切換。
       </p>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- Above-the-Fold Quick Part-Break Search -->
+    <section class="rounded-2xl border border-rose-500/35 bg-[var(--card)] p-4 sm:p-5 space-y-3.5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold">💥 魔物部位破壞 RARE 速查</h2>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500">全 70 隻 · R1～R6</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">輸入魔物、部位或素材名立即跳轉，涵蓋龍玉碎片、28 種專屬 R6 與 9 隻古龍種。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-1.5">
+          <a href="./part-breaks.html?q=滅盡龍" data-pb-quick="滅盡龍" title="滅盡龍（雙角 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,UklGRrAIAABXRUJQVlA4WAoAAAAQAAAANwAANwAAQUxQSIQDAAABoHbbtilJXtE+574b1bZt27Zt27Zt27Zt27ZtpzOrKuLdc/aHeFkRcTsiJgBtlaAAJMYAQIIgVwmQWCsAoIgxQCWPEIFpxwIw4XYHLQAA0wqKoJ0RhQAY/7YvX97zwlVON76/5xkHXvDlPRMDUIi0SwMwNsJhN11M0tg9xAaNTvKQM25aEGNFaGiLCMY56e29tzZav5WeSHfz5Gapy3j3ck89uDgQ2oFJZtvaOPLHMjmbnWOa/M8u8qHp50Drgple/Oqd/uRsq9PJsvHjh5/vCG0lYHuSRre2kHSjk3wX0opisVFlYqdHp7OhLahi3DdYdsrdVkBQGRMViXI6G51K/HpSCdAxwTgFsB6Td6jBayIwMSBVik1/+GhrTP4Jy8546Ztirod/vm5sVArGfo/kNTPf0ynjf6tu8ifJVREqZMQrXicHh5ydHjWSTKUvA22CYovS3JwZunnJe6OiUjTewwbNMzA371oQoQoRi/xDY551noQahh9nqjPLMo/EN+ebHNWCcW/55Ol+ehb09199YxloU8A6zNhJPoLQpFiVo1M29FG8vgoobmXp2ST+Nhu0QnW8R5k8E2P3WlAMu+imn9HycOs+IEIqAjb+888vS2bCP155c2doU4H7SHomlf9NBQUQcAjrzLjBj8aTJpEJXqTl4+xZGYpmxTSvW8rFfXATKKp0yteYj43eVMMwsgdLZpv40dioDlh1IHlGt4+QCsE4u/xEy8V99NYq0hRwMLOu/3ZVTaTiMU85kfU5ECr2dcvJ7KWaSMWRzCrxZgQAKHBpXsbnIAJAsTyzTn4jCgAQTP0PPScejtAExQlM+Rg/nxhSITLhYyxzMe9eBYrqAiewnkvJT6cSqVKpPcQyF7fGQiiGweZD7rkw8doaFIBoOGAUnW30srR20PjgNFCgwD50Y8upTIlkmUpriYkvTqIqQV60Bkkn3ZykuSUnyU/f7SJJS05zJ73KbWAdRAlyF+vJEplIMrHy1jve2X2aKZe6581zvmC1Gd2YkjX8r6VQIGJ/J8mhkfzj865Bjv6v94kLdghhLAAoxsYcp139U+9v/T3kv+RINr82jigEI/a74qxjLlpjw4sXH3v2lS7YZMYFFYAgqCigAGZYZJpl5j/qyDkOOna98844/pILFoGivVoEQFAtRUC7JcYYa0VRCxKKWhGCoNUQNIQYNcYiNoeq/ylWUDggBgUAAJAUAJ0BKjgAOAA+kTaWSCWioiEx+O2wsBIJZADAW+2uc/eNYiswsv9vuxfFy9XT0YbyN6AH6zdZj+6HoxViznBhKYvxkRsstLSg/BvYA/NHoT56Pq72CP1q6yPoT/q0rmwmDQQOxB48AokrzlKEjS7LpfrsbG9bR9DlOnzHQfpWytPcXzWljrOlnvDgsGJRMla5u6ounT31mkRRSuTY7JmwRudsGXARvxX4k338AP71b9TKfdGE/lC3IoVRIsA507obkos4rDvB12kadpScqxVhkY9VRMNuqWvMHgnzCAOklxcOoJInFVt3PGDDocV1st3Fm85rag9XabBy0n61A+MWzzegvy+wvGVZQGCiTOY+T8DYZPHzdMmkRupjU3X+nUwJx6487kOPFKlnYvE9OBK2m4rkWgoJlaogn8ujCJj+Amisah1cJ+1qtGckIA810+qLkxVe3Yb53xbVYlQvxQOGrwUg2gO0lBtpWzod1i3dGQKpZTMX101SmtVIH2KAMQvpE0fta7uFHe7DFQWW0AWjiVtPkRsuYur0gP5kLl73kt15U3ZeWF8MXbDd52ElZRy97ruaP+ib4nlPLUW2QSaNuXkoBYBu8zv6x0gjH5SOQ+NYvOS9gO01f5TIZauqnnWx05rHFnACRdSVri1KlTl33JWTaRPzNWCawQFloiD2qmYUuVeAYWmNw0Gd7R7gg7vN4ogN2hERcd2OBBAe/TfQRNvxWmgrL9CSRvNhZNtSIArtI3lLQBiCHcFyN/XXslwFiAZQZyjmAyn08cwAZx8JAZkQOjobWs+P4O/YvhfNDR6qIwAxCl4JzK+LeEbRqdOeAd2DfbvSsc6KkYXpL4nFwYTG1fdnHqidAptwl5v7wbQPD9Pee1cDMvVn1TBE7dWZjXm5HtQGRegK7ZlbJc/En++Kuwg7kW++rp+dhZUa+4tkS09to6f1PiTQt/mnG/5zEz/0yt1lsZhJdFkKqVjRk+ixhICcx/lnTY3KwCLsYcVO8rrG3MNFHAianoK2M17Fzv/DIplBuaT7h5kFhutKU79u/33UOsXc0j0pTxJkCQbbsD+vXo/ay/HoUSZb81JNTSmf2356PkXeq16qU7itodj8RmiQkRkOdgCDXvbNnKBSPNz4gl8/lGx5Srhl/m3bL0IW5yJaHIpM2vgH2qAUE1xLa7Lc3dFw0lLjwqlaPOaZ6nsfZfNW+vmTx3TTc/3HCDGzKGf21TB6CLDD/xbs/lfQMACCIL0xaewUDJdC1BLB1NEFfVEIESiPdbJcx5grzSzv93wl4oALABXvQxK/SQOEf6ED8mpOYtafjpuzUaTIk+Vflpuf057/3AblVr6+3Whwf9MlBnGb7Er2GrBHfPkgDnh2leaBfkZEMEEid06O82w75dUKkL3M1N6Cz0feTEW7H6lSf0nbKuzTjGRwMVsOeM4kXrcIxpDu7/2cTch5qx6QMcVLTdAoiX5eWjMOXhxMbr2aeEKXp0Kn0fl18BBHQlcYU1625bCWdTcAPHvKavsnepUWr8EWUJv86FCbI9l84JjADCVqTqO4Wec/gcs/+vuOlFatbDCTjmdpXAb9krANbF0w/j4k22Xr3vXgQ06ZvzP9uA+vXsRvU0z0rsQs3XOfWoA1Rkv/Q18FwB1ENiDas6SM+ktX0SSkRrm3qaL8V/pU61NApgsDEIupsNw1rQCu+gdHrMuWuSEbAZgxsAAA" alt="滅盡龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=銀火龍" data-pb-quick="銀火龍" title="銀火龍（頭部 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="銀火龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=雷狼龍" data-pb-quick="雷狼龍" title="雷狼龍（斷尾 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="雷狼龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=金獅子" data-pb-quick="金獅子" title="金獅子（憤怒尾 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="金獅子" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          </div>
+          <a href="./part-breaks.html" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--secondary)] hover:bg-[var(--primary)] text-[var(--secondary-foreground)] hover:text-[var(--primary-foreground)] no-underline transition">完整總表 ➔</a>
+        </div>
+      </div>
+
+      <!-- Mobile monster icon strip -->
+      <div class="flex sm:hidden items-center gap-2 overflow-x-auto no-scrollbar">
+          <a href="./part-breaks.html?q=滅盡龍" data-pb-quick="滅盡龍" title="滅盡龍（雙角 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="滅盡龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=銀火龍" data-pb-quick="銀火龍" title="銀火龍（頭部 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,UklGRuwIAABXRUJQVlA4WAoAAAAQAAAANwAANwAAQUxQSKQDAAABoHVrmyHJXtL7RUT1zLFt27Ztn3vbtm3btm3b1ljdPTPt7syM73svKis7OyJiAlCv86ERnDTOnV6M+fz21eCAba67diuBYKWbPhsT209r1CAOTgCg4U6gGcnflwmjjhokB44IbvnfSRp55rC8AzzaVtl5v3Xgx2mk6RAfw8q9Mcu0ex08yCE1qna1Eue8OACzLoCl3hzTNTDx9kUn0UgyFgdfwpwc4iErDUWWDpW5gNK2Pe794e9XvyZp5FcTymhZZiSjvfkmrcn4T0kAZltmo7UWWPRZlqqaqbG1saKxWfWzJoeFjnxxbH/3F9/SollUllqr4dsgbwTgsNHXJI1kNKZoxp+XBjzWm8Asj6pFZJLKvhuWARwW/pmZMV3j38sAXpy/jwXTmn7qepCAtSdbrik1d53hAtaaQjIrUrJMdVd4d0b76wcv/y41HTKz+wFgXg98lNq9TZAQPkzJMuXeTSKC91Miu84KTQiyx0xaKsaJR60PaZIGHmLBdKfvDHgAfpbGbuNM01HGu5ZG6cKTGZmwRf68HBzWv+iqqEx7iDc7N/tHzJWJq37qscDvWjA5/iMBV2hMjszhsfpMpmkczEqUUWdCpO0zahJkX09B0kjyDMDhScZEaB25Ffxv2n/HNwCPa9Kh9pJTl5ttVqDpCOowjFaXcdq77+4FwAFw2J7DndrF2jQ/CxARlKyntGoDY/7VmljwSsyGcoctqaxs7Hmyv67IV5aFKxMs8A1jpWari8aBM0VK4LDxjEKr5Z1aG43cB64EQc5mUcXYdftMWl2M9uscIiXOzfYhiwqkjvml4Aj2b4ZQgoAtp9OqkJN7abWpnoZGGRo4R7WSciQjr6sgMtvP1Cq0kVCeWwEe5zNWGknjtA3hW4lf/l/GNCIfFYeWEjwOtzyVJ1EFc2x18QAtDb0RvkzEH/B2zsiWNiJm3LFVwAEDjMokzfSuUYJSce5+dmUxDWX7CvBl8Dg0kswtASviP0vDtRCMPuLuZ/+nWQKDvLdNpEX5as8WrUyjajQzI02NphqNpOX8fHk4VJRGw2PWTzQzqqqyZs35xA6LQVBdXBveIhlJ8uOTH/vgzed+b/97+sBQ13+TB9u/+f/po/vI9rUBj2F7OfDXvy846qeJf9wwJyDA3EvNu+rOe689zwp7rzLL/MApf36/I4JDrQsuDSy4zmKAdyIO1Z1giXkgqNcDPgDwDhCB886H4J0PXhzgAY+6vQe894J6xTtUBVZQOCAiBQAAkBQAnQEqOAA4AD6VNJRIJaKhoTH6rJCwEolAFu5wpdD5V/jtIelOWh95rnzXM77oko0w75N0R2H/jvM7goPB9j29Vv/G8e/1T7BX6y75f+qpxWs3980sgVDlDWxzUuofP7TP5CISqM2OQJEoUlFutcAPLt8F8X94ure4W7meaZ1+5XrL5Mn3ZdfXrzx852Pk4sgMWpiseuF90DxOH+WbuGUpiZbc7LRMTWDltwAA/tjt45P9yHLUi9zw/5FOzj5k8vewgF+TgMXlMdUYfUqMwaWwkMZN5Pte9kLM/Gur4qJ0RqWqwPwuuzbq5QdjsBKFb3v46dhZ/Z9E3dlOppuXr9elHUWKP85HdM/EibPHxb/W5J1UiGF6onBsdUy5F8gBg4Thzjeje2KTAWQN5y6bH3iDgwXKkDmgw71Xokr0RsTnjy+iJDgiJGWB3JCal1flaHjIELqWUM1b5iyaNIkJH+tL6HF8vBC9S2gCXj+ZR3IHanYbQYEE9Ew7a694lMoOllVazbWFGUlZqVaTvymAUKPfKiq1km26Nxkog4oH8WNfabp9Cc1n+GBBHqJFkkq0RP74mRvqgBwH7GM5lv9EzT5aquB5gQzNB7GT3Z+UsZjWl36UYuYOSjSnFfmOkm33VOe5wI2FtGhqr/bKQWvgSz/LC+vNcb+jTdgSt7GeUCeavg+rH8b9n36jGiuJFg4a9TBI0YfFcxV25UL3MNcC44Fm6nWJ5oSVUQTVXmAc8msyojaJ0NUaz2/bvGc1/CxL+xfZnW3flTaf4uRUX17Lgz0ZeT9pq57oLnOq/zbZhwN/6CNv6CIwm5odsjgoL6XIaSjIUcOFtMI/2P7drmqQAaE2K30/Jd3ACJRUPr1up9ofgcUMoSkKqTeUe9qUGnCVSzF5W5wR862gk3I2vloZEZLOnO15mPLqpO7w+Ev3mtxZrpnsrHjQQXnb7asrIt3w2C00ts0XGGeoQ2WFVDHtiUyc0rWktuzr/FpoQGbo7btodv8HVLcTkpaVXlxsVCSxtPkY/r0PUn/y0UCPktND+B0O2WrpQovUia5c41vAbzmH35BeMvrUMAAIQB7BW9RsYVAypmuY5M+LAOle2TwJU2JWUOsjDo8Sc/Hh2mvp22En0UBf5bZhHqyrKB04Hrxj6V1esCxY87IcGdxIuytAyCOP3jx0n3oQZ/YuDUS1RderbiJR3Lh/UtflzplxkKa6YDlMjwvxykCYMLd6Z1MQXfGHKRm/zsfDuF5MnKz518twZyN77Di7InXW2ghNbZfAUthkO0YFTsZGfxk038aVPaSS5W3IFfS7Ca3TLHbbxxOymj5oModrMfJtyBxcaRFycxmPNdBqQo4o/lEDxcX1HLpVUILEr148VVXvQorvpbzxeEpw25hbn5mZ5rHM9FVbaP2XwZzkd9lg5ubLQYhlwb5Ng/1d87swnxGOUB2+Hf45V6ncr7B+l6IZNONJmp2GTie0eE0yTZkJc/vPeNaubdQgeOs1EwQvAK14VR9bHVjak3067geKrI7I4yOWXnjpHIVUc6al4dncLtH2hGPTI7FHQXaD09PL1QHNjqMePYkg2Exe5Se/B4P1aWpVyBU2exLm0ca2aR2rHaM8ZBAkfcZ4c2O1+TAL8Pa9tOuumkl5F6YvHmQovmMYDa55W2LCJcLcBtSyiRbBvv5YR7d7+HQVMGXfqanXJ9b17mEMl+Jun80IxldKf8jIVWBs7I62ywMC2m/NK2ywMCz/xICrfgAA" alt="銀火龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=雷狼龍" data-pb-quick="雷狼龍" title="雷狼龍（斷尾 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="雷狼龍" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+          <a href="./part-breaks.html?q=金獅子" data-pb-quick="金獅子" title="金獅子（憤怒尾 R6）" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl img-frame border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center shrink-0 transition">
+            <img src="data:image/webp;base64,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" alt="金獅子" class="w-9 h-9 sm:w-10 sm:h-10 object-contain" />
+          </a>
+      </div>
+
+      <!-- Instant Search Form -->
+      <form id="index-pb-form" action="./part-breaks.html" method="get" class="flex gap-2">
+        <div class="relative flex-1">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] text-sm pointer-events-none">🔍</span>
+          <input id="index-pb-input" name="q" type="search" autocomplete="off"
+            placeholder="輸入魔物（銀火龍、雷狼）、部位（尾巴、雙角）或素材（逆鱗、龍玉）..."
+            class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)] transition" />
+        </div>
+        <button type="submit" class="px-4 sm:px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold cursor-pointer hover:opacity-90 transition shrink-0">搜尋</button>
+      </form>
+
+      <!-- Quick Filter & Common Monster Pills -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <span class="font-bold text-[var(--muted-foreground)] mr-0.5">快捷：</span>
+        <a href="./part-breaks.html?rare=6" class="px-2.5 py-1 rounded-lg border border-rose-500/35 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 font-semibold no-underline transition">⭐ 全 R6 總覽</a>
+        <a href="./part-breaks.html?cat=uniqueR6" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium no-underline transition">💎 專屬 R6</a>
+        <a href="./part-breaks.html?cat=elder" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium no-underline transition">👑 古龍種</a>
+        <a href="./part-breaks.html?cat=severR6" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium no-underline transition">✂️ R6 斷尾</a>
+        <span class="text-[var(--border)] mx-0.5">|</span>
+        <a href="./part-breaks.html?q=銀火龍" data-pb-quick="銀火龍" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)]/70 text-[var(--foreground)] hover:border-[var(--primary)] no-underline transition">銀火龍</a>
+        <a href="./part-breaks.html?q=雷狼龍" data-pb-quick="雷狼龍" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)]/70 text-[var(--foreground)] hover:border-[var(--primary)] no-underline transition">雷狼龍</a>
+        <a href="./part-breaks.html?q=金獅子" data-pb-quick="金獅子" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)]/70 text-[var(--foreground)] hover:border-[var(--primary)] no-underline transition">金獅子</a>
+        <a href="./part-breaks.html?q=恐暴龍" data-pb-quick="恐暴龍" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)]/70 text-[var(--foreground)] hover:border-[var(--primary)] no-underline transition">恐暴龍</a>
+      </div>
+
+      <!-- Frequency-sorted Recent/Frequent History -->
+      <div id="index-pb-history" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]"></div>
+    </section>
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
       <!-- Insect Glaive Entry Card -->
@@ -163,39 +255,6 @@
         </div>
       </a>
 
-      <!-- Part Break RARE Drop Table Entry Card -->
-      <a href="./part-breaks.html" class="hub-card block md:col-span-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 no-underline text-[var(--foreground)] space-y-4">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 mb-2">全 70 隻魔物 · R1～R6 部位破壞互動速查</span>
-            <h2 class="text-xl font-bold">💥 魔物部位破壞 RARE 等級掉落一覽表</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">涵蓋龍玉碎片、28 種專屬 R6 素材與 9 隻古龍種｜支援關鍵字即時搜尋、弱點屬性／攻擊屬性／斷尾條件快速篩選與 3D 圖鑑詳情</p>
-          </div>
-          <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">開啟速查表 ➔</span>
-        </div>
-
-        <div class="flex items-center gap-2.5 py-1 flex-wrap">
-          <div class="relative w-14 h-14 rounded-xl img-frame border border-[var(--border)] flex items-center justify-center" title="滅盡龍（雙角 R6）">
-            <img src="data:image/webp;base64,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" alt="滅盡龍" class="w-12 h-12 object-contain" />
-          </div>
-          <div class="relative w-14 h-14 rounded-xl img-frame border border-[var(--border)] flex items-center justify-center" title="銀火龍（頭部 R6）">
-            <img src="data:image/webp;base64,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" alt="銀火龍" class="w-12 h-12 object-contain" />
-          </div>
-          <div class="relative w-14 h-14 rounded-xl img-frame border border-[var(--border)] flex items-center justify-center" title="雷狼龍（斷尾 R6）">
-            <img src="data:image/webp;base64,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" alt="雷狼龍" class="w-12 h-12 object-contain" />
-          </div>
-          <div class="relative w-14 h-14 rounded-xl img-frame border border-[var(--border)] flex items-center justify-center" title="金獅子（憤怒尾 R6）">
-            <img src="data:image/webp;base64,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" alt="金獅子" class="w-12 h-12 object-contain" />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)]">70 隻官方魔物實圖＋3D 立繪</span>
-          <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)]">即時關鍵字／弱點屬性篩選</span>
-          <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)]">R6 斷尾 ✂️／打擊 🔨／雙破 ×2 標示</span>
-        </div>
-      </a>
-
     </section>
 
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs sm:text-sm text-[var(--muted-foreground)] space-y-2">
@@ -231,6 +290,162 @@
         syncBtn();
       });
     }
+  })();
+  </script>
+
+  <script>
+  (function() {
+    const PB_HIST_KEY = 'mhn_pb_history';
+    const PB_HIST_MAX = 20;
+    const PB_HIST_SHOW = 8;
+    const PB_HIST_COOLDOWN = 2500;
+    let _pbLastRec = { q: '', ts: 0 };
+
+    function loadPbHistory() {
+      try {
+        const raw = localStorage.getItem(PB_HIST_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        const now = Date.now();
+        const map = new Map();
+        parsed.forEach((item, idx) => {
+          let q = '', count = 1, lastUsed = now - idx * 1000;
+          if (typeof item === 'string') {
+            q = item.trim();
+          } else if (item && typeof item.q === 'string') {
+            q = item.q.trim();
+            count = Math.max(1, Number(item.count) || 1);
+            lastUsed = Number(item.lastUsed) || lastUsed;
+          }
+          if (!q) return;
+          const k = q.toLowerCase();
+          if (map.has(k)) {
+            const prev = map.get(k);
+            prev.count += count;
+            prev.lastUsed = Math.max(prev.lastUsed, lastUsed);
+          } else {
+            map.set(k, { q, count, lastUsed });
+          }
+        });
+        return sortPbHistory(Array.from(map.values())).slice(0, PB_HIST_MAX);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function sortPbHistory(list) {
+      return list.sort((a, b) => (b.count - a.count) || (b.lastUsed - a.lastUsed));
+    }
+
+    function savePbHistory(list) {
+      try {
+        localStorage.setItem(PB_HIST_KEY, JSON.stringify(sortPbHistory(list).slice(0, PB_HIST_MAX)));
+      } catch (e) {}
+    }
+
+    function recordPbHistory(query) {
+      const q = (query || '').trim();
+      if (!q) return loadPbHistory();
+      const now = Date.now();
+      const norm = q.toLowerCase();
+      if (_pbLastRec.q === norm && (now - _pbLastRec.ts) < PB_HIST_COOLDOWN) {
+        return loadPbHistory();
+      }
+      _pbLastRec = { q: norm, ts: now };
+      const list = loadPbHistory();
+      const existing = list.find(x => x.q.toLowerCase() === norm);
+      if (existing) {
+        existing.q = q;
+        existing.count += 1;
+        existing.lastUsed = now;
+      } else {
+        list.push({ q, count: 1, lastUsed: now });
+      }
+      savePbHistory(list);
+      return loadPbHistory();
+    }
+
+    function removePbHistory(query) {
+      const norm = (query || '').trim().toLowerCase();
+      const list = loadPbHistory().filter(x => x.q.toLowerCase() !== norm);
+      savePbHistory(list);
+      return list;
+    }
+
+    function clearPbHistory() {
+      try { localStorage.removeItem(PB_HIST_KEY); } catch (e) {}
+      return [];
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderPbHistoryInto(container, opts) {
+      if (!container) return;
+      const list = loadPbHistory().slice(0, PB_HIST_SHOW);
+      if (list.length === 0) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+      container.classList.remove('hidden');
+      const pills = list.map(item => {
+        const badge = item.count > 1 ? `<span class="text-[10px] font-bold text-amber-500">×${item.count}</span>` : '';
+        const qEsc = escHtml(item.q);
+        return `<span class="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)]">
+          <button type="button" data-pb-hist-pick="${qEsc}" class="inline-flex items-center gap-1 hover:text-[var(--primary)] cursor-pointer bg-transparent border-0 p-0 text-inherit font-medium">${qEsc}${badge}</button>
+          <button type="button" data-pb-hist-del="${qEsc}" title="移除紀錄" aria-label="移除 ${qEsc}" class="w-4 h-4 rounded hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer bg-transparent border-0 p-0 flex items-center justify-center text-[11px] leading-none">×</button>
+        </span>`;
+      }).join('');
+      container.innerHTML = `
+        <span class="text-xs font-bold text-[var(--muted-foreground)] shrink-0">🔥 常用查詢：</span>
+        <div class="flex flex-wrap items-center gap-1.5 flex-1">${pills}</div>
+        <button type="button" data-pb-hist-clear="1" class="text-[11px] text-[var(--muted-foreground)] hover:text-rose-400 cursor-pointer bg-transparent border-0 p-0 shrink-0 underline underline-offset-2">清除</button>
+      `;
+    }
+
+    const form = document.getElementById('index-pb-form');
+    const input = document.getElementById('index-pb-input');
+    const histEl = document.getElementById('index-pb-history');
+
+    function refreshHist() { renderPbHistoryInto(histEl); }
+
+    if (form && input) {
+      form.addEventListener('submit', () => {
+        const q = input.value.trim();
+        if (q) recordPbHistory(q);
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const quick = e.target.closest('[data-pb-quick]');
+      if (quick) {
+        recordPbHistory(quick.getAttribute('data-pb-quick'));
+        return;
+      }
+      const pick = e.target.closest('[data-pb-hist-pick]');
+      if (pick && histEl && histEl.contains(pick)) {
+        const q = pick.getAttribute('data-pb-hist-pick');
+        recordPbHistory(q);
+        window.location.href = './part-breaks.html?q=' + encodeURIComponent(q);
+        return;
+      }
+      const del = e.target.closest('[data-pb-hist-del]');
+      if (del && histEl && histEl.contains(del)) {
+        removePbHistory(del.getAttribute('data-pb-hist-del'));
+        refreshHist();
+        return;
+      }
+      const clr = e.target.closest('[data-pb-hist-clear]');
+      if (clr && histEl && histEl.contains(clr)) {
+        clearPbHistory();
+        refreshHist();
+      }
+    });
+
+    refreshHist();
   })();
   </script>
 
