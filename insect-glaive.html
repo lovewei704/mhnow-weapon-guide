@@ -100,6 +100,17 @@
       background: rgba(244, 63, 94, 0.28);
       color: #fecdd3;
     }
+    /* Theme-aware semantic text tones (compatible with html.light, no dark: mismatch) */
+    .tone-amber { color: #fbbf24; }
+    .tone-sky { color: #38bdf8; }
+    .tone-emerald { color: #34d399; }
+    .tone-rose { color: #fb7185; }
+    .tone-orange { color: #fb923c; }
+    html.light .tone-amber { color: #b45309; }
+    html.light .tone-sky { color: #0369a1; }
+    html.light .tone-emerald { color: #047857; }
+    html.light .tone-rose { color: #be123c; }
+    html.light .tone-orange { color: #c2410c; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
@@ -120,71 +131,50 @@
   </div>
 
 
-  <!-- Top Header -->
+  <!-- Compact Top Header -->
   <header class="border-b border-[var(--border)] bg-[var(--card)]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase mb-1">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
             <span>Monster Hunter Now</span>
             <span>·</span>
-            <span>2026 操蟲斬／覺蟲擊版本路線圖</span>
-            <span>·</span>
-            <span>內嵌 240 張官方實圖｜6 大屬性 19 套校驗配裝</span>
+            <span>2026 操蟲斬／覺蟲擊對應 · 240 張官方實圖</span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
-            操蟲棍完整配裝指南：起始 ➔ 八星 ➔ 十星 ➔ 全屬性畢業
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] mt-0.5">
+            操蟲棍配裝攻略
           </h1>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
-            每件武器與防具均附<strong>官方實際圖示＋魔物頭像</strong>，一眼辨認要打哪隻王。點擊任意裝備或魔物可開啟討伐弱點與破部位小卡。
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            每屬性預設展開主推首選，點擊任意裝備可查看魔物 3D 立繪與部位破壞掉落。
           </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <div id="checklist-badge" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium flex items-center gap-1.5">
-            <span class="text-[var(--muted-foreground)]">核心裝備進度</span>
-            <span id="checklist-count" class="font-bold tabular-nums text-[var(--foreground)]">0 / 6</span>
-          </div>
-          <button id="toggle-all-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer">
-            展開全部階段
-          </button>
+        <div id="checklist-badge" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium flex items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)]">保值裝進度</span>
+          <span id="checklist-count" class="font-bold tabular-nums text-[var(--foreground)]">0 / 6</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Sticky Stage Stepper Navigation -->
-  <nav class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
+  <!-- Sticky 3-Tab Navigation (offset below h-12 site navbar) -->
+  <nav class="sticky top-12 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div id="stage-tabs" class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-sm">
-        <button data-stage="elemental" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ★ 全屬性完整配裝 <span class="opacity-75 font-normal ml-0.5">6屬×19套</span>
+      <div id="stage-tabs" class="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-sm">
+        <button data-stage="builds" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
+          配裝速查 <span class="opacity-75 font-normal ml-0.5">6屬×19套</span>
         </button>
-        <span class="text-[var(--muted-foreground)] opacity-40 select-none mx-0.5">|</span>
-        <button data-stage="stage1" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ① 起始開荒 <span class="opacity-70 font-normal ml-0.5">1★–7★</span>
+        <button data-stage="roadmap" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
+          新手成長路線 <span class="opacity-75 font-normal ml-0.5">1★–10★</span>
         </button>
-        <span class="text-[var(--muted-foreground)] opacity-50 select-none">➔</span>
-        <button data-stage="stage2" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ② 八星農龍玉 <span class="opacity-70 font-normal ml-0.5">8★</span>
-        </button>
-        <span class="text-[var(--muted-foreground)] opacity-50 select-none">➔</span>
-        <button data-stage="stage3" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ③ 十星攻堅 <span class="opacity-70 font-normal ml-0.5">9★–10★</span>
-        </button>
-        <span class="text-[var(--muted-foreground)] opacity-50 select-none">➔</span>
-        <button data-stage="stage4" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ④ 最終畢業流派
-        </button>
-        <span class="text-[var(--muted-foreground)] opacity-40 select-none mx-0.5">|</span>
-        <button data-stage="codex" class="tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer">
-          ⑤ 漂流石 ＆ 圖鑑
+        <button data-stage="weapons" class="tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer">
+          武器對比 ＆ 漂流石
         </button>
       </div>
     </div>
   </nav>
 
   <!-- Main Content -->
-  <main id="app-root" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8"></main>
+  <main id="app-root" class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-6"></main>
 
   <!-- Monster Detail Modal -->
   <div id="monster-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 modal-backdrop">
@@ -311,9 +301,10 @@
     };
 
     // State
-    let activeStage = "elemental";
+    let activeStage = "builds";
     let activeElemPack = "fire";
-    let showAllStages = false;
+    let expandedBuilds = new Set();
+    let expandedDetails = new Set();
     let s2Route = "A"; // A: Universal 8★, B: 5-Element 8★
     let s2Elem = "fire";
     let s3ElemFilter = "all";
@@ -438,703 +429,466 @@
       `;
     }
 
-    // ==================== ★ ELEMENTAL SPECIALTY SETS (6 AGENTS × 19 BUILDS) ====================
-    function renderElementalSets() {
-      const order = [
-        ["fire", "火屬性", "3套"],
-        ["water", "水屬性", "3套"],
-        ["thunder", "雷屬性", "3套"],
-        ["ice", "冰屬性", "3套"],
-        ["dragon", "龍屬性", "3套"],
-        ["raw_status", "無屬＆異常", "4套"]
-      ];
-      const pack = ELEM_PACKS[activeElemPack] || ELEM_PACKS.fire;
-      if (!pack) return "";
+
+    const ELEM_IC = {"fire":"data:image/webp;base64,UklGRkYFAABXRUJQVlA4TDoFAAAvH8AHEBXRkf5/kZT9WtZwd3fGB3d3Z9jxGfQ8HICIo1r3DhzhG226EXcgc/h3QdiLR8TuEP0P8L8DVbMRFk4E2Uq4P9xejyd9XaK3qtOtkiXJtmlbtXltW398to01x1x67H8/7mbYtm0YJU2t9JX9/9/k2rZ1bI//P6ls206qjHRsbaeyrgA9K9u2bV+AO9s+z/vMCYAtQSmjQIIyggqCSo+gXAjPEyiQUSd7CgeRGfZKAAjP0awGhhMs1Sa2EJwiOEdwjGBNDczvDoNGQa09UMqFsQACCzTqCjMJjhN81UHnhdJvqw3bbyOOj/EXo//2QaASXgyB9qwszLAqYPDca14Fywneu/3XMfl2rPicVJs2ctnIZdOO/y+t+fT+9lptFXA+Ck3BAMAAAxDYeUTNLrCE4LM77KAsfXtTJm/KV3MmK+WKm7J1TX90w9Wm/+AuqIQAAGYwAx4GDPSvnnjo9ttsS9/cyFVzNishJUwJV8IiVzXr2U2u2bLvCCsAYIABbka3jgna9P8xhzL1/kQ2mbNFxWLSJYuZohUfUxgtDLi+B8qVgo1tM7p1zHZ7rHZe882U/7WcopRSJuJKxJd7rlQm+N5zlpYQXAAEuneMcnuvV6p1i0xZrdIa19pcrhkPT7gVLSvQjEIETxjpaMDnzvOVYyFFJsXf0j6ro/fKn/WGPHakF5oBZrZTqIBL1JbFb256H5ekrZNJWv1ZFT0ICm3ibncYDMGwMjNBBXr2DHNHn5zU/r2s+9q6rzH9weTfv6vuGA+vLgETzhpd5bWfkm4WpXRkKRVVko5MJ+Xripup72Zngug/0B0eMzOgMHaWtgR/Bu+fnCvmopQy45Ix19qoDS6Z8VVyWutjwaiZKzqc2QOlws5D146pBKY/nJSrqyhlablrqiIkBU0hiykWC7VqXSXZ2h69nUzwf8xIVyi2NqMKVmtg1adEvSNL810TXX4paHE8YNHhM0Wl9a60yzm85odhdugGc9BsI6DD+cqxxH6aUmk5V9Yo/BYhu4JaflPIFDb9EQzxJBr1k5SptNFjuRBsJCgRsCoQXOu6UJKWlIxyGhYofBaP/5gvbXLdWeWaLAUkn7TE1RB35YppwHYjOG/DrEBwt/tSSfom6TTMk/zh6phqUS6Xs647EalplkU5ochX0+C9g+AWFFsV3nWeQzIklZx01BKXP+j4JOnpT7OlmNQ4S5po8dop/vp/G4SNh8o7dmh95aXfjfq4r0OxuNo7Pv5yZoK0VmqcKflCRBVxqZSUqesC9DtOQQBgJqhEVduz3BEvE2vLykgJRXm1K2xquj7e4nXC108Ri6+TTd+fXfY+oQEDlsGzURgyQ3uCP90Pu4hk8+qgRlm+s1iaq1iscMozfD1pmmuRMuV+reGHXRBEf+gOwcwAFKphi8ZvxPOJcNWCoDuyMR+VdzWsj5ru8ksB09V1pi2/1+xnCbcKjhwRbMc8Clrq8MkYy9i3E6GikGl6iDeLXA+nmYKS39UUCFrlz7ZfWvgqYQzFhHc+aMnKYhXo3jNIn/ij9xj2cP6HPTmUwqcYbzE+xCVfiFDQnKhUVSZaRK5PaC10+NizZwAEM8NeoCcM1OGp23m9jLw3afKnG7M9aV62WJxSrKimjdFY9yUx+WZ0Wy5uFdweOKYzBOpkZgiMglqdYZk28dqt6NBzrQ3ZKcMPj0E7rcdy0RsQZG367/bqmLYbakDgAAnKgHFL1H9JsOE/gucEj94R7DRhcY+F2wuAQsHMAAsAiF9+Va9gFYwDA5igwmNAiWbFKBQ=","water":"data:image/webp;base64,UklGRoQEAABXRUJQVlA4THgEAAAvH8AHENXI1v7/bKRfNbXbWdu2vWe2bdtjeyZpp+74dG9iL43R3MEvzxp5nv/ambV3/4uerSBGst22OfXflPqw+RMAKucsIThwJMlpdfXdgXO2D3Z2cY7IcrNtW/bk+C2e4O46gLtDRUWVCjqnYwFo3Rdwd1mAgzIVDiO42yvPqcBtGyXdjhk+gSICaFzItUYU3bDKCZtbZQBN7AgLtfBHA7ywhAK0pPW/IOUMNPxwSj8SY0/0cBMlQCkvHgQzAL72fk9i2GMWAD87wzRUpQLQRg/sBDD3tC5r9rtCLI1d+JdekJQ8GuEJQBxZn0rG3GWAMMBjVDhIGaUHTNLAV2crasKCCYWrFrDgWw+Wk1AVhZundsoOMvG2KAl1CZGxt3kh7sYwQEM0S3l5PdwlezeHHDOXENm62eWX5s5llDaoCtDow2IaLPju/xVsKIIuIZOKsLC1TANfesMEKtaZ19sL+8ms8zrXaWDdsC5JDePvi0Icnf34V8JAKq6Ffi281Y8U+bmrEXMBl4CbuLqD61oBwjB4c1NRRQdR8Aw0rYMHZMptWevEsS6y/CVubshrVgBYez6MAB2KSIVvfBT0mcgPibeWUh0m5JKS5VTYXFmcwlVzAWBtHESV8uGM3g1GGwdPibXnnFWquDo2RD4vcjdjPrG3XABYBidQoUgpdwpV7Qy9BnhG7C2nk+Ukqa5N5qgtoS4nVd5fycTSOc+7XcqJjXCNOFpJ2aWqE8eEkXliQhJTKEo9X20SLGCFAwL2Fx2wVQv0pHxwfVKnTsBl+XdSJKPUahip6uBHH5hGVX5sHNwEiJmXVa7XAeNGFtSdBgnTL8sMwNo5ggAdLngKWnp4Sw6ta41pYENq3QhRa/I+buHg+lheGmAkD5rcQMVuZ0Zr4JOhoyB3ETEJhlTYIOByNeCOy9UKOQua3M8tXehItPChNwxx34+KbhgF8NHYk8LcR9hcKEyBXmRMd6EsoZALDcIuEe/l6VWu3PwPmysofaT15Fm3M6O5UMyDtg7eakDG3NWouaCbGnO7/r6O2ktFnLHmPn9mw1X7IFOfdk6jKg/BMK9OzrUC0MGrPGgLdNMPLrzcuD/khA2YkJBLnt1sldE2He3RnwP6ccA+9tjPdh1tkb98vXt2sU7Cxt02A4RxcAX/8nHDNjLgOSn1/+ZiKuSmOF0csZc99rPTRjt1tEe/DvlHsV+ETFIB673o/ZkW4oHtHBCRAjS3QydtMEI2bDepZQryxWA2gSw12VXlUJVCTXI/g2EYl0C4piksP6wz0cPzPGirVOBV+GCRhvRVN5Jlx20KqWpSI+ok1Gm4WK/u+sWLF+s0go2oc06bTHQQTtjE/R68V+WApTp4T/y/YtJtYc55beFpE0uPm7rsuK33lpy2deFpU+ecVjHtuuSvDQBa+GSCYZHfp+AoGGUhHwJ4C1AITwAJ4LmRfKwdzOY75T5bBfH0knZ/Jgs7/FjsoVnRvrLeWdlsrWx9aKNd3e7HsgEfFixj6EVURD8tFX7q9C93BIoI","thunder":"data:image/webp;base64,UklGRqgFAABXRUJQVlA4TJsFAAAvH8AHEBXRjfZ/feR8xSwdMzMzMzMzZczMzMzMfCdY3hUdUxfXjEE07uCTm9nOMPVsqI3vV8BWYPpHhgZ2/vGOC7jc4wiVqYBvZCpjI48bOIYZiJEkx20a4GMAt0fnn6wNQbbttM1V9r8dEjtJmZmZMcy2vuTctm1sz7Btu/pi22bFMqmcyrbt0rbTZqTLP7Bt++xz1gQgUkIiAgkJjNDPIaEuqqqjQw201ELbhlZtmr1lm2bKNk2s2uXm5ja2al9L2bm+RR04IGyuijYGvFMDDYIoCITU4lNJtIMcCSEJhdBBLX8SVefQh/880Ot5oe/7TN/nmV/6vC8MeJ7ocH9IaOT73fRyZTkIczAmpKAMeqrl7wXGMradbd386rhjwx+Nrw2+1njbcLma9L+fTBjJeRCSORDMwRBHSQwk6o9q5Fh2jtzdhrMpcFbAkYijIq4TcW9Lo/vPRD6yBHGEhczMhkhBUWm0EtIN8dX7ILxtyEpIQHJ2JDkexy6izJgYURSVRuEuCAlghPkcEuIoLI1TAP1Ivu7shTcGR0UkyVmR9Fj2nfUwjTJU+FIZjYiCmcNgjsNGJgvjqLTh7IW3NY5EJCnP8xmW7QMpZLTy7cHIuCuHw8xAHNbJ7G/Mo9SWvROeNuRJUp6/NaPfSxNWcgB3w5KZmePILy0UllFq+94OTwxZkpTtjab782qiAJmNeBghGVayVNjGyneeLdxtcFREciUipbWLundPBJVW9cFdABzQFsmVUNINab2QmZ09zkfm/4P9ZN9yl1aI7Cd4wbHwPWeDmCMFkjOR1DjOpPCic46CelnXrIplMBiQ2yK9EHZr8FmNJ+rBcxX1gvCCqBdEPSfqNVH3CSbMo2Lb2SYtjnelvIy27Drb0o+Ehtx6Dom3GTORAQZzDaRqsV8IrUTFa0SJOePVknPKZyWvGWXmhGJzTu2rx/F0SUzgXVci9irwtmHBOjNh/JNdgAmHzFiGuwADFjJHBbRDfMy6Nm90OBPcmRiuhHAl8G5SPM4EHqTEk9yelDhS2pPYniunyej7RqKYcqoBRwVhVQD4LvJjkkr+Kwa/j/JtQ1IFPk+MJ/HzHP+6nKw2z47WGkdqLY6cNR2uNR2sde0/Gzp+ul736YXIUckirAgC3EVBDNTIb0Sn691Sjue/j1I/y/rsYZ0lllFiGhUGFXoJ3Uhoh6AhaEdCPyryz6XP/Dn7Z1JBWBkCd1EdrXTkjmh4/f13rsi351Lgi2bSew4hhJp6qaXOKNVuKNWua3DlDfW/sHNtxtkUpiaEgbsoilKDfFNUnGM7trq4y3I2bc5Xi0HvUxBcTz6VRxcASiy9nZBgh86aaQgBHARRLEe6WTpGoPBcaMfajg/tFXHH0ur5CaEe+YsN7dEWyUStvXeuoh2prgUJTUgErPImYVT5yrXnvta4ypNYjipz5EInvyyNJmj+alvv2RMtEnAU+aXpCgqVzPT3wr1lSOrA0dOl8FhI6KU7bsMCk9oqixWRgQmpKIKxSnwiMPJ9iPQ4MmLZvHbQSy4Idwn3npxJOyKT0dl3Vmblu+qjG/klIXo9b/HthW4xb51Q7Rp69WtA9Tmgwd3DnsjhWrMIuBvSYMQUDR4TXuUQPosf684eJ06HtF9Hahxp7Tw91lNjSWnHwVozLSEsjsKG+ULUu/5pcP9R//qn/v1Po/uP6teQUe89rg7YU5DlSCSW1J79tW5hMWDFDiUoNyfaXNt+7avHlW745W7G5W7y9Go3yP7C3ZY7dzLa4P80J9O2cJiQ2A1pBhxXAMss/004l1p79rRgHWvhPtaidaxF+1iL15F+WroPtXwdaNk+1L/R5ftAq8++Zq2zv2qiP0OwDD0uCJEjIidsCAHAgK6EwYShhGEqDNOphgVX3Qx7+edY7OWYCkN/IDSDQ72EAA==","ice":"data:image/webp;base64,UklGRjoEAABXRUJQVlA4TC0EAAAvH8AHEPXI1f7/sJzffxjbRsXaVm2r8npj27aNs8erORte3cFM7uAbXoGz/Md12uR/AXlSuZxYlbkKBNm20zZ3/yuTZElf+t8pMzODWQzbtg1DZf9/vCZyt207/8WefpPtX9Zu26322O5W1x/gGm275jY32daLcwIQnlAEyJgMCBAKYTGhGIQyhgME8mYHIGAxoRSlUMdwg1cbBc5wglCNTGsIJVAxiPCYD74TfEL3F4FLzcMSaEa+FfnQF5MIH5VG3IVgBFyaQMfwO4GA8FLFCOSbs6FiBSGUWzL/tGjIcFq8GqcmI2X8haA2CN+01WwIM4JQxrCd1x3kjXul9IzH2ClnSTxJGpcSSFl8JFWcIWQJa4SILBMyxrJG0z9xv5VTSjyWbfmM90+Ue2bEc6ji7GOkbO2l2iMMdHRCmNAxmZASLsXDOQ7LukycX3HuGR9WtPtN7tbeyuNjqTzgoUz4X2kywJSOiXzcdcmQ7LeM71asf1bGdaCcGfGM82t+xm0xcrnvI4RYadJvQdR1KSDZZxmfGN8dRyVN2SQZG86CjMsSyOW+j7FqfDwTunOwxqfZJET55yT5NeEy8y3yV8JUmgwAhJlxN6UL+ywT4npxSEeqsqlkbHd+uCyv+z7wsPqgXcFqFUORbyLmalJ6yaPEeGLDWpXO/1lxjQtrfsKtGDkD7yH80pqbnPBOxmRk2hHomPRu8MOkozIcfVaVfInzzyT/RLtnYli7BHfhSKb7K5y3/hAqzZzXV+thi3CECQy0Joy8lQM5PmWjEB+Jcs/07uyr+CzJNf0e4Q9G3EkZko17Uv1B5upmtwChMIQtCJWEvZyQej/KKYnkOrbULIzroJJacNV0eoOXXZh+GkPi0PhLDpjc8rPIGc4TaoUdFCxtNkjA275JLiGlxmmkC7t2af4t8wZD1vekpzj74dK4LN6alEjPp/5JDYYzyAxl54OwUG7+EjT5FXcoJyJrDqgxlfjraeccSbm1K5+pkdWZpN3HXZMqxTpjiXAXIhSQD8JouXnFa43C6BtKbyJXmu+EPP2Me7sq8eHEhRUd1irBq3HpxIYDhBuRIB+ELql5xAn/OcNRdbWETzuTAmVsrcR1535Md5ZkfBq3FhsMEG5GhHwQahguyQ2G/dBWs/j0MzEoJh4LkAlCBWEmCIXaaiGffi6ml3H3clw4UeGsFLwWlxYb/nPKBGyAUIp3hDTzXPjl6Me2mindWZlx2nBp0qRYdywRbpuBnZkJGVNZo/FQ3Glyes5np8Zl8dRkdAy/9U8GhiumAIh8CRsJqkwsOywZMYcsOR5Lj2eBgDUPCV22bQ4C2mo+4ae2MeGicCyxZ09u8StyGcefwIaVhBKUnI0iPON9noR6A1zbbAIErM1HqT91hIuc8EVdLSYUZBIKYXUmMtXNPhljCQX5NkICAA==","dragon":"data:image/webp;base64,UklGRsYEAABXRUJQVlA4TLkEAAAvH8AHEBXRkbZ/lVT9u0+74k437u42Lri7u6ZkNu6yZqT/c4YlfIRUdUpkExG7O/yqSCc66AacyLo6InJi9gBXuwqH33WX6C7g5of0LACCJElSW0k11/YC4rC1gw3Ltu20zXkKM5pdyXKY6YvBduY/pErNtm3ZG2ZUZJMFyMVx2g2YGRQqZibdAVpNGzAzrRBVF3if9zknAOoFNMMPMw6YhoAWqBbQqO4gmsKYAstmWA7AKA5WiiXMBxGEYQX+CUAK8qcFDEJAMzOrYJZBQBN3gW4r8obanLNoedggK/LyZ45CHcAA2JgIbW54TvWnX5L+MwmdqTVGhRzwfAi0GwwAHMKQswEn6pEJ+LO7Hrfe4tdLwnob+HvniuZ6xOHqIQR0MOQSBg4CXsobzSYrAqLLtc+kzsWtp7j1kNK5tp95hhWT/40pzQIHKwAYYAGt6AA9duQ+kYDscu8ldSZuvVxM7q+2nzkBSSb+04nc6QldMDik4qZRWrTAT3JEo9q9ntTlPrh172JyZ9p+FsjljbRbJUlBvjSCeajkNdDYE/qdcJ2o8RaWuO9DjeqjrvdeUn9dPJq8vtqeS9RAnvifq3pyC5ETbnWFgSgDYOboTiu8IG+0ao9zV5PfXNL68GcXdXtOUvonvjPx/ZX6/rQ/V6jucFxL6o9O17a6ohkRu8lTHGRmAAwFvoV7POdI60zc9y5xvXxFbY9U7+ugx7W1pc+103zzUL3h2DPo+5D+5jpd2xK2mnwAAzIF3lO35xL/DuyPuLfgqz6akmMrK7K8Qq9XzNgQjVBdORLewoD+iP8rtL8PQVaT12oU+EDdNh0J59Kgz1zcueLLJppXvhJZ2Uq8KJ2pceWgutmR+FkZdMwknCvtt78gq8kbdYvSiYIRyxiRvIoEvIrmDF+BEqtlvCqc1tgao47WUFix1SNUIG1ajoJs8EbdogqiQFaGEnkzEfAa2lGoRIYMvWha/1NHbyqU9apwS00rLyqzqPx4refJCHpNRZ286fNqabFp5UblMqTlaqKB10Uk42os0iaaNm2AheXH61f5cyIth2j28GzS9WJZo3OMxtTYf89jU8sNdT8JyGUVRL4SmdIyZRTN1MDoml6uIlm6fntUjqRGX6msKr1gWrPKiwc2eCVh5igs8JXG5qiUyXqVJUPLmcYqadkyNO3pSmm5M6Fprzane6eQDfmCKEsPwg2bFKAgdWo6WSIrQ5pW9VTTNO1plfbPy5ExzLAC6YMtOAgwAByEB/ZFzBBnX/6jVai//EFANSNcsBMHEcLMLKAVTtSxyL2zJUq8kukvR+Yww2bggUMwmJkh4RgcqFMRE1KmlpPPMocWkjGNl1cElK/dcBwxlknZgAt1xoQwmcTUdLzeqGmZw/g8MobCXztQpxFjgAGWgQ04UddMwGRSl43Q/Sq9qIz5jP35jxuu4CCkHMIAwAac8IRmDjcKZL16dXK0D4Nc8BgxDmFWg9gaaPTAeYFYoGC9TDZzZfJw+bQ5oZz1Bx7U+Z0GZFBjwA43qL5Xa3OvC3rV7829prZVKtnhOjaQHS4qEAJWqqurqy8rUJxwqXI7sXMn7wzASACmglTHW8HEu3fvgjAegMnvwDuxUwYA","poison":"data:image/webp;base64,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","blast":"data:image/webp;base64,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","paralysis":"data:image/webp;base64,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","sever":"data:image/webp;base64,UklGRl4DAABXRUJQVlA4TFEDAAAvH8AHEEfnKJJtV+nzPzls0YMJ/C8pJMR7bDhqJMmRonr3ex7b8T0IB8dPOY4kyVGy79Diiz04gf9PAhPkNCTbdts2JEioS27pZZqlZbuZZZRZ70VdAvkRsMpUzd3d3dwU7uREq5UjvFojRpyDI3OkiggEfURQRQQXSMFVh8aPqVqMqrWMSShCSXKwaCLzGBUXYDAIKRgMr7hqkaGCR6WAKwNIQfiBQiIWDh4ZGAQHAoHgkMCCQcpiBKBA1aNAghQWHoUSfBtLEkERIVhkKJGpsboqhY+8IohUKBDJkYCRqDyiiOgFY8CkQjXDK1phsVaNCmjUY1UBAIoVChgGAgDYgqud+sYIAIgAegikWuPIooBoUKX5iYyA6tXbGN+2tUtRVL8tv2pUsnSJERLsr//k45cs117u18t6s1pPwJFf3GFBr3wSEzGLxaBN06iHMUBAo0LTiKH6gQFLBJAxCkELVBXR4sQnZLFMNkBtOTZO/V20/UK3znprXI7hvf0v2o3N2c7uFwA80PPwtO/b272+L70+r+FxfxjI37bt/JPez/cds22t5ZZbdstYtpZtm2uZ31zLGrJte3yfeP0fn8/3O/4e0f8JIPtURtIJEE9EW14onfSxKNpysADtmWbrwo5u+CfGGFcqW57lRzxRgZGTFh/p+Skf9qX7PZpVBeUkXO5x/EfTZUPafYiNilx3IHhwtz1jp9RFOyhVoNHzoyUXNavQp/mbmnsP9h5af/T+AXX47ySpLe+1WvFk+ZmwBZtCGi4Z06Fq9ZHtc4hyEIoN3HWoVtfGoaExO8I7JY+r0XZp/yJonK3A4K8ha4O2VYtnQ3dK3J2370ZtDGmpTNSdL7he/BwvojzTWruM0Zam9e2IypR6WA/tmWMgq4cde3d/jX8vd9oYdl/feYHNN682QJOGhpPX3HmpGB4dk4iVBoboqavOBSYMP0yaqt+Um7ksVwGfQRsx2vJMWUoMlJj+vYwfLdpgFGn55/W09XnieNk5XhTeFkopVPb97LlBZ1NZOTkBwUvD9lt9R014e/E8vt/m5ETwVig/4kTpU3FQ6cGCvwjeC00en5ZLV+bP+AxCGioV8HRil7CIV7kRRVoXLF4YcJHWSgP8skhHS4siSwYA"};
+    const elemIcHtml = (k, cls = "w-3.5 h-3.5 inline-block object-contain shrink-0") =>
+      ELEM_IC[k] ? `<img src="${ELEM_IC[k]}" alt="" class="${cls}" />` : "";
+
+    function shortDriftChip(raw) {
+      const s = typeof raw === "string" ? raw : `${raw.skill_zh || raw.skill || ""} ×${raw.count || 1}`;
+      // Extract concise chip before first '（' or '；' or '，'
+      let head = s.split(/[（(；;，,]/)[0].trim();
+      if (head.length > 22) head = head.slice(0, 22) + "…";
+      return head || s.slice(0, 18);
+    }
+
+    function shortSkillLine(skillStr) {
+      if (!skillStr) return "";
+      const s = Array.isArray(skillStr) ? skillStr.join("・") : String(skillStr);
+      // Trim overly long parenthetical notes on the 5-piece tile
+      return s.replace(/（[^）]{8,}）/g, "").trim();
+    }
+
+    function shortArmorName(name) {
+      return String(name || "").replace(/（[^）]+）/, "").trim();
+    }
+
+    function renderCompactGearGrid(pieces, buildKey) {
+      return `
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          ${pieces.map(p => {
+            const cKey = p.aid || (buildKey + "_" + p.slot);
+            const isDone = !!checked[cKey];
+            const mName = (typeof MONSTERS !== "undefined" && MONSTERS[p.monster]?.zh) || META[p.monster]?.zh || p.monster;
+            const aSrc = IMG["armor:" + p.aid];
+            const mSrc = IMG["m_icon:" + p.monster];
+            return `
+              <div class="gear-tile relative rounded-xl border ${isDone ? 'border-emerald-500/60 bg-emerald-500/5' : 'border-[var(--border)] bg-[var(--background)]'} p-2 flex flex-col justify-between gap-1.5 cursor-pointer" data-open-monster="${p.monster}" title="${p.name}（${mName}）— 點擊查看魔物詳情">
+                <div class="flex items-start gap-2">
+                  <div class="relative w-10 h-10 shrink-0 rounded-lg img-frame border border-[var(--border)] flex items-center justify-center">
+                    ${aSrc ? `<img src="${aSrc}" alt="${p.aid}" loading="lazy" class="w-9 h-9 object-contain" />` : `<span class="text-[10px] opacity-50">${p.slot}</span>`}
+                    ${mSrc ? `<img src="${mSrc}" alt="${mName}" loading="lazy" class="w-5 h-5 rounded-full object-cover absolute -bottom-1 -right-1 border-2 border-[var(--card)] bg-[var(--background)]" />` : ""}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.slot}</span>
+                      <span class="text-[10px] font-mono text-[var(--muted-foreground)] truncate">${p.grade || ""}</span>
+                    </div>
+                    <div class="font-bold text-xs mt-0.5 truncate text-[var(--foreground)]">${shortArmorName(p.name)}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] truncate">${mName}</div>
+                  </div>
+                </div>
+                <div class="pt-1 border-t border-[var(--border)] flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-medium text-[var(--foreground)] leading-tight line-clamp-2">${shortSkillLine(p.skill)}</span>
+                  <button type="button" data-check="${cKey}" title="標記已製作" class="shrink-0 w-5 h-5 rounded border flex items-center justify-center text-[10px] font-bold cursor-pointer ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">
+                    ${isDone ? '✓' : '+'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function ensureDefaultExpanded() {
+      const pack = ELEM_PACKS[activeElemPack];
+      if (!pack || !pack.builds || !pack.builds.length) return;
+      const hasAny = pack.builds.some(b => expandedBuilds.has(b.id));
+      if (!hasAny) expandedBuilds.add(pack.builds[0].id);
+    }
+
+    function renderBuildCard(b, idx, elemKey) {
+      const isPrimary = idx === 0;
+      const isOpen = expandedBuilds.has(b.id);
+      const isDetailOpen = expandedDetails.has(b.id);
+      const wSrc = IMG["ig:" + b.weapon_id];
+      const mSrc = IMG["m_icon:" + b.weapon_monster];
+      const mZh = META[b.weapon_monster]?.zh || b.weapon_monster;
+      const piecesMapped = (b.pieces || []).map(p => ({
+        slot: (p.slot_zh || "").replace("部", ""),
+        aid: p.armor_id,
+        monster: p.monster_id,
+        name: p.name_zh,
+        grade: `${p.grade} · ${p.slots}洞`,
+        skill: p.skills_zh
+      }));
+      const driftRaw = (b.driftsmelts || []).map(d => typeof d === "string" ? d : `${d.skill_zh || d.skill} ×${d.count}（${d.note || ""}）`);
+      const driftChips = driftRaw.slice(0, 4).map(shortDriftChip);
+      const wLabel = b.weapon_full || b.weapon_zh;
+      const statLine = [b.kinsect, b.atk ? `攻${b.atk}` : "", b.ele ? `屬${b.ele}` : "", b.crit !== undefined && b.crit !== "" ? `會${b.crit}` : ""].filter(Boolean).join(" · ");
+
+      if (!isOpen) {
+        const piecePreview = piecesMapped.map(p => shortArmorName(p.name)).join(" / ");
+        return `
+          <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer" data-toggle-build="${b.id}">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-10 h-10 shrink-0 rounded-lg img-frame border border-[var(--border)] flex items-center justify-center">
+                  ${wSrc ? `<img src="${wSrc}" alt="${b.weapon_zh}" loading="lazy" class="w-9 h-9 object-contain" />` : `<span class="text-[10px]">棍</span>`}
+                  ${mSrc ? `<img src="${mSrc}" alt="${mZh}" loading="lazy" class="w-4 h-4 rounded-full object-cover absolute -bottom-1 -right-1 border border-[var(--card)] bg-[var(--background)]" />` : ""}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">替代 ${idx}</span>
+                    <span class="text-[10px] font-mono text-[var(--muted-foreground)]">${b.total_slots}洞</span>
+                    <span class="text-xs font-bold text-[var(--foreground)] truncate">${b.title}</span>
+                  </div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${wLabel} · ${piecePreview}</div>
+                </div>
+              </div>
+              <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">展開配裝</span>
+            </div>
+          </article>
+        `;
+      }
 
       return `
-        <section class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">6-ELEMENT COMPLETE BUILDS · 經官方 G8 技能與孔位精確校驗</span>
-              <h2 class="text-xl font-bold mt-0.5">各屬性完整配裝專區（共 6 大屬性 × 19 套）</h2>
+        <article class="rounded-2xl border ${isPrimary ? 'border-amber-500/45 shadow-sm' : 'border-[var(--border)]'} bg-[var(--card)] p-4 space-y-3">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-3 pb-2.5 border-b border-[var(--border)]">
+            <div class="flex items-start gap-3 min-w-0 cursor-pointer" data-open-monster="${b.weapon_monster}">
+              ${igImgHtml(b.weapon_id, b.weapon_monster)}
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${isPrimary
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">主推首選</span>`
+                    : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">替代 ${idx}</span>`}
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] tone-amber">${b.tier_tag}</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">共 ${b.total_slots} 洞</span>
+                </div>
+                <h3 class="font-bold text-base leading-snug text-[var(--foreground)]">${b.title}</h3>
+                <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-x-2">
+                  <span><strong class="text-[var(--foreground)]">${wLabel}</strong>（${mZh}）</span>
+                  ${statLine ? `<span>·</span><span class="font-mono text-[11px]">${statLine}</span>` : ""}
+                </div>
+              </div>
             </div>
-            <span class="text-xs text-[var(--muted-foreground)]">每屬性均含 8★過渡 ➔ 10★主力 ➔ G10-5 終局頂配｜點擊裝備看魔物弱點</span>
+            ${!isPrimary ? `<button type="button" data-toggle-build="${b.id}" class="shrink-0 text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">收合</button>` : ""}
           </div>
 
-          <!-- Element Switcher Pills -->
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${order.map(([k, lbl, cnt]) => {
-              const active = activeElemPack === k;
-              const styleCls = active
-                ? (ELEM_LABEL[k] ? ELEM_LABEL[k][1] + " ring-2 ring-current shadow-sm" : "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]")
-                : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]";
+          <!-- 5-Piece Armor Grid -->
+          ${renderCompactGearGrid(piecesMapped, b.id)}
+
+          <!-- Compact Driftsmelt Strip + Detail Toggle -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="font-bold tone-amber shrink-0">漂移鍊成：</span>
+              ${driftChips.map(c => `<span class="px-2 py-0.5 rounded-md border border-amber-500/35 bg-amber-500/10 text-[var(--foreground)] text-[11px] font-medium">${c}</span>`).join("")}
+            </div>
+            <button type="button" data-toggle-detail="${b.id}" class="self-start sm:self-center shrink-0 text-xs font-semibold px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)] cursor-pointer transition">
+              ${isDetailOpen ? "收合技能與手法" : "展開技能與手法"}
+            </button>
+          </div>
+
+          ${isDetailOpen ? `
+            <div class="pt-3 border-t border-[var(--border)] space-y-3 text-xs">
+              ${b.style_tip ? `<div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">風格強化：</strong>${b.style_tip}</div>` : ""}
+              ${b.targets ? `<div class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">適用魔物：</strong>${Array.isArray(b.targets) ? b.targets.join("、") : b.targets}</div>` : ""}
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+                  <div class="font-bold text-[var(--muted-foreground)]">原生裝備技能（G8 基準）</div>
+                  <div class="flex flex-wrap gap-1">
+                    ${(b.base_skills || []).map(sk => `<span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[11px] font-medium text-[var(--foreground)]">${sk}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 space-y-1">
+                  <div class="font-bold tone-amber">漂移鍊成明細（${b.total_slots} 洞）</div>
+                  <ul class="space-y-1 text-[var(--foreground)] list-disc list-inside leading-relaxed">
+                    ${driftRaw.map(item => `<li>${item}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+              ${b.playstyle_tip ? `<div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 leading-relaxed"><strong class="tone-emerald">實戰手法：</strong><span class="text-[var(--muted-foreground)]">${b.playstyle_tip}</span></div>` : ""}
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }
+
+    function renderBuildsTab() {
+      ensureDefaultExpanded();
+      const order = [
+        ["fire", "火屬性", "fire"],
+        ["water", "水屬性", "water"],
+        ["thunder", "雷屬性", "thunder"],
+        ["ice", "冰屬性", "ice"],
+        ["dragon", "龍屬性", "dragon"],
+        ["raw_status", "無屬・異常", "blast"]
+      ];
+      const pack = ELEM_PACKS[activeElemPack] || ELEM_PACKS.fire;
+      const elemKey = activeElemPack === "raw_status" ? "raw" : activeElemPack;
+      const builds = pack?.builds || [];
+
+      return `
+        <section class="space-y-4">
+          <!-- Element Selector -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${order.map(([k, lbl, ic]) => {
+              const cnt = ELEM_PACKS[k]?.builds?.length || 0;
+              const isAct = activeElemPack === k;
+              const cls = isAct
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm"
+                : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]";
               return `
-                <button data-elempack="${k}" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer shrink-0 flex items-center gap-1.5 ${styleCls}">
+                <button data-elempack="${k}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer shrink-0 transition ${cls}">
+                  ${elemIcHtml(ic)}
                   <span>${lbl}</span>
-                  <span class="opacity-75 text-xs font-normal">${cnt}</span>
+                  <span class="opacity-70 font-mono text-[11px]">${cnt}</span>
                 </button>
               `;
             }).join("")}
           </div>
 
-          <!-- Pack Summary + Weak Targets Bar -->
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 space-y-2 text-xs">
-            <div class="text-[var(--foreground)] leading-relaxed">
-              <strong>${pack.element_zh}環境重點：</strong>${pack.summary}
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-bold text-[var(--muted-foreground)] mr-1">主要剋制目標：</span>
-              ${(pack.weak_targets || []).map(t => `<span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">${t}</span>`).join("")}
-            </div>
-          </div>
-
-          <!-- Weapon Ranking Strip -->
-          ${(pack.ranking && pack.ranking.length) ? `
-            <div class="space-y-2">
-              <div class="text-xs font-bold text-[var(--muted-foreground)]">${pack.element_zh}推薦武器強度排行（點擊查魔物）</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${pack.ranking.slice(0, 6).map((w, idx) => `
-                  <div class="gear-tile rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex items-start gap-3 cursor-pointer" data-open-monster="${w.monster}">
-                    ${igImgHtml(w.weapon_id, w.monster)}
-                    <div class="min-w-0 flex-1 space-y-0.5">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">#${idx + 1}</span>
-                        <span class="font-bold text-sm truncate">${w.monster_zh}棍</span>
-                        ${w.tag ? `<span class="text-xs font-semibold text-amber-700 dark:text-amber-300">${w.tag}</span>` : ""}
-                      </div>
-                      <div class="text-xs font-mono text-[var(--muted-foreground)]">
-                        ${w.atk ? `攻 ${w.atk}` : ""}${w.ele ? ` · 屬 ${w.ele}` : ""}${w.crit ? ` · 會心 ${w.crit}%` : ""}
-                      </div>
-                      <div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${w.desc}</div>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          ` : ""}
-
-          <!-- Build Cards -->
-          <div class="space-y-5">
-            ${(pack.builds || []).map((b, idx) => {
-              const elemKey = ELEM_ZH_TO_KEY[b.element_zh] || pack.element;
-              const piecesMapped = b.pieces.map(p => ({
-                slot: p.slot_zh.replace("部", ""),
-                aid: p.armor_id,
-                monster: p.monster_id,
-                name: p.name_zh,
-                grade: `${p.grade} · ${p.slots}洞`,
-                skill: Array.isArray(p.skills_zh) ? p.skills_zh.join("・") : p.skills_zh,
-                alt: p.alt || ""
-              }));
-              const driftList = (b.driftsmelts || []).map(d => typeof d === "string" ? d : `${d.skill_zh || d.skill} ×${d.count}`);
-
-              return `
-                <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-                  <!-- Weapon Header -->
-                  <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3.5 border-b border-[var(--border)]">
-                    <div class="flex items-start gap-3.5 cursor-pointer" data-open-monster="${b.weapon_monster}">
-                      ${igImgHtml(b.weapon_id, b.weapon_monster)}
-                      <div class="min-w-0 space-y-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                          <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">套裝 ${idx + 1} · ${b.tier_tag}</span>
-                          ${elemBadge(elemKey)}
-                          <span class="text-xs font-mono px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">鍊成共 ${b.total_slots} 洞</span>
-                          <span class="text-xs text-[var(--muted-foreground)]">${b.target_grade}</span>
-                        </div>
-                        <h3 class="font-bold text-base sm:text-lg leading-snug">${b.title}</h3>
-                        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span>武器：<strong class="text-[var(--foreground)]">${b.weapon_full}</strong></span>
-                          <span>·</span>
-                          <span>獵蟲：<strong class="text-[var(--foreground)]">${b.kinsect}</strong></span>
-                          ${b.atk ? `<span>·</span><span class="font-mono">G10-5 攻${b.atk}${b.ele ? ` / 屬${b.ele}` : ""} / 會心${b.crit}%</span>` : ""}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Style Recommendation -->
-                  <div class="text-xs text-[var(--muted-foreground)]">
-                    <strong class="text-[var(--foreground)]">風格強化建議：</strong>${b.style_tip}
-                  </div>
-
-                  <!-- 5-Piece Armor Grid -->
-                  ${renderGearGrid(piecesMapped, b.id)}
-
-                  <!-- Base Skills + Driftsmelts -->
-                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
-                    <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
-                      <div class="text-xs font-bold text-[var(--muted-foreground)]">成型核心技能（官方 G8 精確核校）</div>
-                      <div class="flex flex-wrap gap-1.5">
-                        ${(b.base_skills || []).map(sk => `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${sk}</span>`).join("")}
-                      </div>
-                    </div>
-                    <div class="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 space-y-1.5">
-                      <div class="text-xs font-bold text-amber-700 dark:text-amber-300">漂移鍊成推薦（共 ${b.total_slots} 洞配置）</div>
-                      <ul class="text-xs space-y-1 text-[var(--foreground)] list-disc list-inside">
-                        ${driftList.map(item => `<li>${item}</li>`).join("")}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-xs leading-relaxed">
-                    <strong class="text-emerald-700 dark:text-emerald-400">實戰手法：</strong>
-                    <span class="text-[var(--muted-foreground)]">${b.playstyle_tip}</span>
-                  </div>
-                </article>
-              `;
-            }).join("")}
+          <!-- Build List -->
+          <div class="space-y-2.5">
+            ${builds.map((b, idx) => renderBuildCard(b, idx, elemKey)).join("")}
           </div>
         </section>
       `;
     }
 
-    // ==================== STAGE 1: STARTER 1★–7★ ====================
-    function renderStage1() {
+    function renderRoadmapTab() {
+      const doneCount = CORE_PIECES.filter(p => checked[p.id]).length;
+      const pct = Math.round((doneCount / CORE_PIECES.length) * 100);
+
       const s1Pieces = [
-        { slot: "頭", aid: "GREATWROGGI_HEAD", monster: "greatwroggi", name: "毒狗龍王頭", grade: "G6→G8(2洞)", skill: "強化持續 Lv2（前期不斷燈、後期2洞神頭）" },
-        { slot: "身", aid: "RATHALOS_CHEST", monster: "rathalos", name: "火龍身", grade: "G6", skill: "弱點特效 Lv2（過渡可用毒妖／浮空）" },
-        { slot: "手", aid: "RATHIAN_ARMS", monster: "rathian", name: "雌火龍手", grade: "必升 G6", skill: "鎖定 Lv1・連擊 Lv2（用到 8★）" },
-        { slot: "腰", aid: "RATHIAN_WAIST", monster: "rathian", name: "雌火龍腰", grade: "G5", skill: "連擊 Lv1・毒耐性 3（或角龍破壞王腰）" },
-        { slot: "腳", aid: "KULUYAKU_LEGS", monster: "kuluyaku", name: "搔鳥腳", grade: "G4–G6", skill: "看破 Lv2（便宜高 CP 過渡）" }
+        { slot: "頭", aid: "GREATWROGGI_HEAD", monster: "greatwroggi", name: "毒狗龍王頭", grade: "G6→G8(2洞)", skill: "強化持續 Lv2" },
+        { slot: "身", aid: "RATHALOS_CHEST", monster: "rathalos", name: "火龍身", grade: "G6", skill: "弱點特效 Lv2" },
+        { slot: "手", aid: "RATHIAN_ARMS", monster: "rathian", name: "雌火龍手", grade: "G6", skill: "鎖定 1・連擊 Lv2" },
+        { slot: "腰", aid: "RATHIAN_WAIST", monster: "rathian", name: "雌火龍腰", grade: "G5", skill: "連擊 1・毒耐 3" },
+        { slot: "腳", aid: "KULUYAKU_LEGS", monster: "kuluyaku", name: "搔鳥腳", grade: "G4–G6", skill: "看破 Lv2" }
+      ];
+      const s2APieces = [
+        { slot: "頭", aid: "GARANGOLM_HEAD", monster: "garangolm", name: "剛纏獸頭", grade: "G8", skill: "凶會心 Lv2" },
+        { slot: "身", aid: "BAZELGEUSE_CHEST", monster: "bazelgeuse", name: "爆鱗龍身", grade: "G8", skill: "勇猛 Lv3" },
+        { slot: "手", aid: "AURORA_SOMNACANTH_ARMS", monster: "aurorasomnacanth", name: "冰人魚龍手", grade: "G8", skill: "鎖定 1・凶會 1・蠻力 1" },
+        { slot: "腰", aid: "TIGREX_WAIST", monster: "tigrex", name: "轟龍腰", grade: "G8", skill: "凶會心 Lv2" },
+        { slot: "腳", aid: "BAZELGEUSE_LEGS", monster: "bazelgeuse", name: "爆鱗龍腳", grade: "G8", skill: "勇猛 Lv2・爆破 1" }
+      ];
+      const s3Pieces = [
+        { slot: "頭", aid: "SHOGUNCEANATAUR_HEAD", monster: "shogunceanataur", name: "將軍蟹頭", grade: "G8 · 1洞", skill: "高能【水】1・追擊 1" },
+        { slot: "身", aid: "ESPINAS_CHEST", monster: "espinas", name: "棘龍身", grade: "G8 · 1洞", skill: "追擊 Lv3" },
+        { slot: "手", aid: "SHOGUNCEANATAUR_ARMS", monster: "shogunceanataur", name: "將軍蟹手", grade: "G8 · 1洞", skill: "水強境界 1・鎖定 1・水強 1" },
+        { slot: "腰", aid: "NAMIELLE_WAIST", monster: "namielle", name: "溟波龍腰", grade: "G8 · 1洞", skill: "雷浪 1・水強 Lv2" },
+        { slot: "腳", aid: "STYGIAN_ZINOGRE_LEGS", monster: "stygianzinogre", name: "獄狼龍腳", grade: "G8 · 1洞", skill: "屬性攻擊強化【SP】Lv3" }
       ];
 
-      return `
-        <section class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">STAGE 01 · 1★～7★ 主線開荒</span>
-              <h2 class="text-xl font-bold mt-0.5">起始開荒期：先湊「鎖定＋強化持續 2＋連擊」直衝 8★</h2>
-            </div>
-            <span class="text-xs px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium self-start sm:self-auto">
-              階段目標：主力棍升至 G7-5 敲開 8★ 龍玉大門
-            </span>
-          </div>
-
-          <!-- 6 Core Future-Proof Armor Strip -->
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
-            <div>
-              <h3 class="font-bold text-base">必記！升了絕對不虧的 6 件「操蟲棍保值神裝」</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">在地圖上看到這些魔物請直接追蹤或加入最愛，會從開荒一路陪你打到 10★（點右側按鈕可勾選進度）。</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${CORE_PIECES.map(p => {
-                const isDone = !!checked[p.id];
-                return `
-                  <div class="gear-tile rounded-xl border ${isDone ? 'border-emerald-500/60 bg-emerald-500/5' : 'border-[var(--border)] bg-[var(--background)]'} p-3 flex items-center gap-3 cursor-pointer" data-open-monster="${p.monster}">
-                    ${gearImgHtml(p.id, p.monster)}
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center justify-between gap-1">
-                        <span class="font-bold text-sm">${p.name}</span>
-                        <span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300">${p.grade}</span>
-                      </div>
-                      <div class="text-xs font-semibold text-[var(--foreground)] mt-0.5">${p.skill}</div>
-                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${p.note}</div>
-                    </div>
-                    <button type="button" data-check="${p.id}" class="shrink-0 w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold cursor-pointer ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)]'}">
-                      ${isDone ? '✓' : '+'}
-                    </button>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          <!-- Starter Weapon + 5-Piece Build -->
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pb-3 border-b border-[var(--border)]">
-              ${[
-                { wid: "PUKEIPUKEI_INSECTGLAIVE", m: "pukeipukei", el: "poison", name: "毒妖鳥棍（曼陀羅長刀）", tag: "平民開荒首推", desc: "耐力粉塵（強化最大耐力UP），素材隨處可見，後期開操蟲斬一路打進 10★！" },
-                { wid: "CHATACABRA_INSECTGLAIVE", m: "chatacabra", el: "raw", name: "纏蛙棍", tag: "免強持手感王", desc: "飛翔・迅速・解除採集限制，完全不吃強化持續，前期操作流暢無壓力。" },
-                { wid: "KULUYAKU_INSECTGLAIVE", m: "kuluyaku", el: "raw", name: "搔鳥棍", tag: "純物理會心過渡", desc: "高會心好取得，若有當期素材減免的次元突變武器可直接替代起手。" }
-              ].map(w => `
-                <div class="gear-tile rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-start gap-3 cursor-pointer" data-open-monster="${w.m}">
-                  ${igImgHtml(w.wid, w.m)}
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="font-bold text-sm">${w.name}</span>
-                      ${elemBadge(w.el)}
-                    </div>
-                    <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">${w.tag}</div>
-                    <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-snug">${w.desc}</p>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-
-            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-              <span class="font-semibold text-[var(--foreground)]">開荒「強化持續 Lv2 ＋ 鎖定 ＋ 連擊 Lv3」五件配裝（過渡件 G5～G6 即可停手）</span>
-              <span>點擊單件查看該魔物立繪與弱點</span>
-            </div>
-            ${renderGearGrid(s1Pieces, "s1")}
-          </div>
-        </section>
-      `;
-    }
-
-    // ==================== STAGE 2: 8★ FARMING ====================
-    function renderStage2() {
-      const bblosPieces = [
-        { slot: "頭", aid: "GARANGOLM_HEAD", monster: "garangolm", name: "剛纏獸頭", grade: "G8（G6凶會2）", skill: "凶會心 Lv2（核心）" },
-        { slot: "身", aid: "BAZELGEUSE_CHEST", monster: "bazelgeuse", name: "爆鱗龍身", grade: "必升 G8", skill: "勇猛 Lv3（吼叫回SP+增傷）" },
-        { slot: "手", aid: "AURORA_SOMNACANTH_ARMS", monster: "aurorasomnacanth", name: "冰人魚龍手", grade: "必升 G8", skill: "鎖定 1・凶會心 1・蠻力 1" },
-        { slot: "腰", aid: "TIGREX_WAIST", monster: "tigrex", name: "轟龍腰", grade: "必升 G8", skill: "凶會心 Lv2（核心）" },
-        { slot: "腳", aid: "BAZELGEUSE_LEGS", monster: "bazelgeuse", name: "爆鱗龍腳", grade: "G8", skill: "勇猛 Lv2・爆破強化 1" }
-      ];
-
-      // Pull the 8★ transition build directly from our verified 6-agent packs!
       const pack = ELEM_PACKS[s2Elem] || ELEM_PACKS.fire;
-      const b8 = (pack && pack.builds && pack.builds[0]) ? pack.builds[0] : null;
+      const b8 = pack?.builds?.[0];
       const b8Pieces = b8 ? b8.pieces.map(p => ({
-        slot: p.slot_zh.replace("部", ""),
+        slot: (p.slot_zh || "").replace("部", ""),
         aid: p.armor_id,
         monster: p.monster_id,
         name: p.name_zh,
         grade: `${p.grade} · ${p.slots}洞`,
-        skill: Array.isArray(p.skills_zh) ? p.skills_zh.join("・") : p.skills_zh,
-        alt: p.alt || ""
+        skill: p.skills_zh
       })) : [];
 
       return `
-        <section class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">STAGE 02 · 8★ 農龍玉碎片 ＆ 解鎖操蟲斬風格</span>
-              <h2 class="text-xl font-bold mt-0.5">八星穩刷期：零洗石成型泛用王，同步布局五屬性</h2>
-            </div>
-            <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs font-semibold self-start">
-              <button data-s2route="A" class="px-3 py-1.5 rounded-lg cursor-pointer ${s2Route === 'A' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                路線 A：一把通用刷 8★
-              </button>
-              <button data-s2route="B" class="px-3 py-1.5 rounded-lg cursor-pointer ${s2Route === 'B' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">
-                路線 B：五屬性 8★ 起步裝
-              </button>
-            </div>
-          </div>
-
-          ${s2Route === "A" ? `
-            <div class="space-y-5">
-              <!-- Top 3 Universal 8★ IGs -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                ${[
-                  { wid: "BLACK_DIABLOS_INSECTGLAIVE", m: "blackdiablos", el: "raw", name: "黑角龍棍（命運長刀）", tag: "2026 最省心泛用王", desc: "開「操蟲斬」後空舞追蹤門檻低，零洗石即滿凶會心5＋勇猛5，破位農 R6 龍玉速度全武器前段班。" },
-                  { wid: "SEREGIOS_INSECTGLAIVE", m: "seregios", el: "raw", name: "千刃龍棍（蟲棍河鼓二改）", tag: "免強持飛翔神棍", desc: "迅速＋解除採集限制，完全免配強化持續，30% 會心搭攻擊活化手感極佳。" },
-                  { wid: "MAGNAMALO_INSECTGLAIVE", m: "magnamalo", el: "blast", name: "怨虎龍棍（禍鉾幽鬼）", tag: "爆破一把打遍原野", desc: "飛翔追擊型爆破棍，異常補正 1.0，百分比炸血完全不怕屬性相剋。" }
-                ].map(w => `
-                  <div class="gear-tile rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col gap-3 cursor-pointer" data-open-monster="${w.m}">
-                    <div class="flex items-center gap-3">
-                      ${igImgHtml(w.wid, w.m)}
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="font-bold text-base">${w.name}</span>
-                          ${elemBadge(w.el)}
-                        </div>
-                        <span class="inline-block mt-1 text-xs font-semibold text-amber-700 dark:text-amber-300">${w.tag}</span>
-                      </div>
-                    </div>
-                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${w.desc}</p>
-                  </div>
-                `).join("")}
-              </div>
-
-              <!-- Universal No-Driftsmelt Build Card -->
-              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div>
-                    <h3 class="font-bold text-base">免漂移鍊成・8★ 通用凶會心勇猛神裝（黑角龍／恐暴龍共用）</h3>
-                    <p class="text-xs text-[var(--muted-foreground)] mt-0.5">0 顆漂流石直接發動 <strong>凶會心 Lv5 ＋ 勇猛 Lv5 ＋ 鎖定 Lv1 ＋ 蠻力 Lv1</strong>，升上 10★ 後只需補洗蠻力與輕巧 1，完全不用換防具！</p>
-                  </div>
-                  <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] shrink-0">8★ ➔ 10★ 無縫沿用</span>
-                </div>
-                ${renderGearGrid(bblosPieces, "s2a")}
-              </div>
-            </div>
-          ` : `
-            <div class="space-y-4">
-              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                ${[
-                  ["fire", "火屬性"],
-                  ["water", "水屬性"],
-                  ["thunder", "雷屬性"],
-                  ["ice", "冰屬性"],
-                  ["dragon", "龍屬性"]
-                ].map(([k, lbl]) => `
-                  <button data-s2elem="${k}" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer shrink-0 ${s2Elem === k ? ELEM_LABEL[k][1] + ' ring-1 ring-current' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'}">
-                    ${lbl}
-                  </button>
-                `).join("")}
-                <span class="text-xs text-[var(--muted-foreground)] ml-auto hidden sm:inline">全部為免古龍、低漂流門檻 8★ 校驗起步裝</span>
-              </div>
-
-              ${b8 ? `
-                <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-                    <div class="flex items-center gap-3.5 cursor-pointer" data-open-monster="${b8.weapon_monster}">
-                      ${igImgHtml(b8.weapon_id, b8.weapon_monster)}
-                      <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                          <h3 class="font-bold text-base">${b8.title}</h3>
-                          ${elemBadge(s2Elem)}
-                        </div>
-                        <div class="text-xs text-[var(--muted-foreground)] mt-1">武器：${b8.weapon_full}｜獵蟲：${b8.kinsect}</div>
-                      </div>
-                    </div>
-                  </div>
-                  ${renderGearGrid(b8Pieces, "s2b_" + s2Elem)}
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${(b8.base_skills || []).map(sk => `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--background)] border border-[var(--border)]">${sk}</span>`).join("")}
-                  </div>
-                </div>
-              ` : ""}
-            </div>
-          `}
-        </section>
-      `;
-    }
-
-    // ==================== STAGE 3: 10★ PROGRESSION ====================
-    function renderStage3() {
-      const filteredWeapons = s3ElemFilter === "all"
-        ? S3_WEAPONS
-        : S3_WEAPONS.filter(w => s3ElemFilter === "raw_status" ? ["raw","blast","poison","paralysis"].includes(w.elem) : w.elem === s3ElemFilter);
-
-      const core10Pieces = [
-        { slot: "頭", aid: "SHOGUNCEANATAUR_HEAD", monster: "shogunceanataur", name: "將軍蟹頭", grade: "G8 · 1洞", skill: "高能強化【水】1・追擊 1" },
-        { slot: "身", aid: "ESPINAS_CHEST", monster: "espinas", name: "棘龍身", grade: "G8 · 1洞", skill: "追擊 Lv3（破位後巨額增傷）" },
-        { slot: "手", aid: "SHOGUNCEANATAUR_ARMS", monster: "shogunceanataur", name: "將軍蟹手", grade: "G8 · 1洞", skill: "水強境界 1・鎖定 1・水強 1" },
-        { slot: "腰", aid: "NAMIELLE_WAIST", monster: "namielle", name: "溟波龍腰", grade: "G8 · 1洞", skill: "溟波龍的雷浪 1・水強 Lv2" },
-        { slot: "腳", aid: "STYGIAN_ZINOGRE_LEGS", monster: "stygianzinogre", name: "獄狼龍腳", grade: "G8 · 1洞", skill: "屬性攻擊強化【SP】Lv3" }
-      ];
-
-      return `
-        <section class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">STAGE 03 · 9★～10★ 武器 G10-5 成型</span>
-              <h2 class="text-xl font-bold mt-0.5">十星攻堅期：掌握獵蟲規則 × 轉向「境界／高能／追擊／SP」</h2>
-            </div>
-            <span class="text-xs px-3 py-1 rounded-full bg-rose-500/12 text-rose-700 dark:text-rose-300 font-semibold self-start">
-              核心轉折：防具全 G8-1 開漂流洞＋解禁操蟲斬風格
-            </span>
-          </div>
-
-          <!-- 3 Iron Rules of Insect Glaive -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-              <div class="font-bold text-sm text-orange-600 dark:text-orange-400">① 粉塵型不吃會心、不吃輕巧</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">水妖鳥、雷狼、冰呪、獄狼等<strong>強爆粉塵棍</strong>爆炸無視肉質但完全不吃會心，請全力疊「屬性境界、高能強化、追擊、屬性 SP」。</p>
-            </div>
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-              <div class="font-bold text-sm text-sky-600 dark:text-sky-400">② 共鬥／飛翔吃會心＆凶會心</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">麒麟、棘龍、恐暴龍的<strong>全力共鬥</strong>吃百爆屬會與凶會心；空戰流補<strong>輕巧 Lv1</strong>最划算，且必配<strong>耳塞或勇猛</strong>防空中被吼落地斷連段。</p>
-            </div>
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-              <div class="font-bold text-sm text-emerald-600 dark:text-emerald-400">③ 強化持續 Lv2 遠勝集中</div>
-              <p class="text-[var(--muted-foreground)] leading-relaxed">75 秒高星狩獵靠<strong>強化持續 Lv2</strong>一次強化打全程（僅千刃／黑轟／纏蛙等「解除採集限制」可免配）。單刷首選<strong>操蟲斬</strong>，多人迎擊可選<strong>覺蟲擊</strong>。</p>
-            </div>
-          </div>
-
-          <!-- 10★ Benchmark Build Showcase -->
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+        <section class="space-y-5">
+          <!-- 6 Core Future-Proof Armor -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
-                <h3 class="font-bold text-base">10★ 標竿示範：水妖鳥「操蟲斬・強爆粉塵追擊耳塞套」</h3>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                  漂流補 <strong>水強×2 ＋ 耳塞×2 ＋ 追擊×1</strong>，發動 <strong>水強 5・水強境界 2・追擊 5・耳塞 3・屬性 SP 3</strong>，是目前全遊戲出場率最高的 10★ 操蟲棍模板！
-                </p>
+                <h2 class="font-bold text-base">6 件最保值核心防具（看到優先追蹤）</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">點擊右側按鈕可記錄製作進度，點擊裝備可看對應魔物弱點。</p>
               </div>
-              <button type="button" data-jump-elem="water" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer shrink-0">查看六屬性全部 19 套 ➔</button>
+              <span class="text-xs font-mono font-bold tone-emerald">${doneCount} / ${CORE_PIECES.length}（${pct}%）</span>
             </div>
-            ${renderGearGrid(core10Pieces, "s3_coral")}
-          </div>
-
-          <!-- 10★ Weapon Tier & Official G10-5 Stats Matrix -->
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-base">10★ 主力操蟲棍推薦圖鑑（官方 G10-5 實測數據）</h3>
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                ${[
-                  ["all", "全部"],
-                  ["fire", "火"],
-                  ["water", "水"],
-                  ["thunder", "雷"],
-                  ["ice", "冰"],
-                  ["dragon", "龍"],
-                  ["raw_status", "無屬・異常"]
-                ].map(([k, lbl]) => `
-                  <button data-s3filter="${k}" class="px-3 py-1 rounded-lg border text-xs font-semibold cursor-pointer shrink-0 ${s3ElemFilter === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">
-                    ${lbl}
-                  </button>
-                `).join("")}
-              </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div class="h-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              ${filteredWeapons.map(w => `
-                <div class="gear-tile rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex items-start gap-3.5 cursor-pointer" data-open-monster="${w.monster}">
-                  ${igImgHtml(w.wid, w.monster)}
-                  <div class="min-w-0 flex-1 space-y-1.5">
-                    <div class="flex items-center justify-between gap-2 flex-wrap">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="font-bold text-sm sm:text-base">${w.name}</span>
-                        ${elemBadge(w.elem)}
-                        <span class="text-xs font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${w.tier}</span>
-                      </div>
-                      ${w.style ? `<span class="text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold">可風格強化</span>` : ""}
-                    </div>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--foreground)]">
-                      <span>物攻 <strong>${w.atk}</strong></span>
-                      ${w.ele ? `<span>屬性 <strong>${w.ele}</strong></span>` : ""}
-                      <span>會心 <strong>${w.crit}</strong></span>
-                      <span class="font-sans text-[var(--muted-foreground)]">技能：${w.skill}</span>
-                    </div>
-                    <div class="text-xs text-[var(--muted-foreground)]">
-                      <span class="font-semibold text-[var(--foreground)]">${w.kinsect}</span> — ${w.tip}
-                    </div>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    // ==================== STAGE 4: 5 ENDGAME ARCHETYPES ====================
-    function renderStage4() {
-      const endgameBuilds = [
-        {
-          id: "eg1",
-          badge: "流派 ① · 強爆粉塵極致屬性流（水屬天花板）",
-          title: "水妖鳥棍「操蟲斬・嵐龍高能滿血追擊流」",
-          weapon: { wid: "CORAL_PUKEIPUKEI_INSECTGLAIVE", monster: "coralpukeipukei", name: "水妖鳥棍・潟湖長刀（操蟲斬・風格 Lv10 水強境界）", elem: "water" },
-          desc: "徹底拋棄會心與輕巧，靠水強 5＋水強境界 2＋高能強化【水】3＋溟波雷浪＋嵐龍驟天將粉塵無視肉質爆發推到遊戲頂點；搭配追擊 5 破部位後直接秒殺 10★ 與炎王／斬龍。",
-          drift: "漂流 5 洞目標：水強 ×2 ＋ 追擊 ×1 ＋ 破壞王 ×1 ＋ 鬥氣活性 ×1（或補耳塞）。",
-          pieces: [
-            { slot: "頭", aid: "SHOGUNCEANATAUR_HEAD", monster: "shogunceanataur", name: "將軍蟹頭", grade: "G8 · 1洞", skill: "高能強化【水】1・追擊 1" },
-            { slot: "身", aid: "ESPINAS_CHEST", monster: "espinas", name: "棘龍身", grade: "G8 · 1洞", skill: "追擊 Lv3" },
-            { slot: "手", aid: "SHOGUNCEANATAUR_ARMS", monster: "shogunceanataur", name: "將軍蟹手", grade: "G8 · 1洞", skill: "水強境界 1・鎖定 1・水強 1" },
-            { slot: "腰", aid: "NAMIELLE_WAIST", monster: "namielle", name: "溟波龍腰", grade: "G8 · 1洞", skill: "溟波龍的雷浪 1・水強 Lv2" },
-            { slot: "腳", aid: "AMATSU_LEGS", monster: "amatsu", name: "嵐龍腳", grade: "G8 · 1洞", skill: "嵐龍驟天 1・力解境界 1・高能【水】2" }
-          ]
-        },
-        {
-          id: "eg2",
-          badge: "流派 ② · 無屬凶會心泛用王者（據點迎擊／全原野）",
-          title: "黑角龍棍「操蟲斬・凶會心 5 勇猛 5 蠻力 5」",
-          weapon: { wid: "BLACK_DIABLOS_INSECTGLAIVE", monster: "blackdiablos", name: "黑角龍棍・命運長刀（操蟲斬・破壞王境界）", elem: "raw" },
-          desc: "8★ 同一套防具直接洗石畢業！操蟲斬空中追蹤連段集中打弱點與破位，觸發勇猛 Lv5 瞬間回 SP＋大幅加攻，單挑 10★、冰呪龍、爵銀龍與據點迎擊戰皆能勝任。",
-          drift: "漂流 5 洞目標：蠻力 ×4（湊滿 Lv5）＋ 輕巧 ×1（15% 空中本體倍率）。不吼怪可換斬龍身＋雷顎腳。",
-          pieces: [
-            { slot: "頭", aid: "GARANGOLM_HEAD", monster: "garangolm", name: "剛纏獸頭", grade: "G8 · 1洞", skill: "凶會心 Lv2" },
-            { slot: "身", aid: "BAZELGEUSE_CHEST", monster: "bazelgeuse", name: "爆鱗龍身", grade: "G8 · 1洞", skill: "勇猛 Lv3" },
-            { slot: "手", aid: "AURORA_SOMNACANTH_ARMS", monster: "aurorasomnacanth", name: "冰人魚龍手", grade: "G8 · 1洞", skill: "鎖定 1・凶會心 1・蠻力 1" },
-            { slot: "腰", aid: "TIGREX_WAIST", monster: "tigrex", name: "轟龍腰", grade: "G8 · 1洞", skill: "凶會心 Lv2" },
-            { slot: "腳", aid: "BAZELGEUSE_LEGS", monster: "bazelgeuse", name: "爆鱗龍腳", grade: "G8 · 1洞", skill: "勇猛 Lv2・爆破強化 1" }
-          ]
-        },
-        {
-          id: "eg3",
-          badge: "流派 ③ · 全力共鬥百爆屬會（地面壓制天花板）",
-          title: "麒麟棍「幻獸疾雷 3・力解 5 百爆超會屬會流」",
-          weapon: { wid: "KIRIN_INSECTGLAIVE", monster: "kirin", name: "麒麟棍・深藍電光（全力共鬥 2.2 倍・雷 1622）", elem: "thunder" },
-          desc: "共鬥型獵蟲完整吃會心與屬性會心！麒麟三件套＋嵐龍腰＋銀火腳觸發力量解放 Lv5＋看破＋弱特近百爆，地面連擊滿耐觸發 2.2 倍全力共鬥，同時兼顧打擊系獵蟲打頭暈怪。",
-          drift: "漂流 5 洞目標：力量解放 ×2（湊滿 Lv5）＋ 強化持續 ×2 ＋ 超會心 ×1。",
-          pieces: [
-            { slot: "頭", aid: "KIRIN_HEAD", monster: "kirin", name: "麒麟頭", grade: "G8 · 1洞", skill: "幻獸疾雷 1・鎖定 1・超會心 1" },
-            { slot: "身", aid: "KIRIN_CHEST", monster: "kirin", name: "麒麟身", grade: "G8 · 1洞", skill: "幻獸疾雷 1・超會心 2" },
-            { slot: "手", aid: "KIRIN_ARMS", monster: "kirin", name: "麒麟手", grade: "G8 · 1洞", skill: "幻獸疾雷 1・看破 2" },
-            { slot: "腰", aid: "AMATSU_WAIST", monster: "amatsu", name: "嵐龍腰", grade: "G8 · 1洞", skill: "嵐龍驟天 1・力解境界 1・力解 2" },
-            { slot: "腳", aid: "SILVER_RATHALOS_LEGS", monster: "silverrathalos", name: "銀火龍腳", grade: "G8 · 1洞", skill: "會心擊【屬性】1・弱點特效 1" }
-          ]
-        },
-        {
-          id: "eg4",
-          badge: "流派 ④ · 古龍冰纏 × 高能 × SP 過載核彈",
-          title: "冰呪龍棍「冰纏 3・高能冰 3・屬性 SP 3 核爆流」",
-          weapon: { wid: "VELKHANA_INSECTGLAIVE", monster: "velkhana", name: "冰呪龍棍・冰賢友愛（強爆粉塵・冰 1622・冰強境界）", elem: "ice" },
-          desc: "冰呪三件套解鎖滿級冰纏 3 與心無雜念 4，與獄狼腳「屬性攻擊強化【SP】Lv3」三重聯動，開 SP 急襲突刺後接強爆粉塵輸出毀天滅地（龍屬獄狼棍亦可比照爵銀頭＋獄狼四件走同款 SP 核爆）。",
-          drift: "漂流 5 洞目標：冰屬性攻擊強化 ×4（湊滿 Lv5 開境界 2）＋ 強化持續 ×1。",
-          pieces: [
-            { slot: "頭", aid: "AURORA_SOMNACANTH_HEAD", monster: "aurorasomnacanth", name: "冰人魚龍頭", grade: "G8 · 1洞", skill: "冰強境界 1・高能強化【冰】2" },
-            { slot: "身", aid: "VELKHANA_CHEST", monster: "velkhana", name: "冰呪龍身", grade: "G8 · 1洞", skill: "冰呪龍的冰纏 1・心無雜念 2" },
-            { slot: "手", aid: "VELKHANA_ARMS", monster: "velkhana", name: "冰呪龍手", grade: "G8 · 1洞", skill: "冰纏 1・鎖定 1・心無雜念 1" },
-            { slot: "腰", aid: "VELKHANA_WAIST", monster: "velkhana", name: "冰呪龍腰", grade: "G8 · 1洞", skill: "冰纏 1・高能【冰】1・心無雜念 1" },
-            { slot: "腳", aid: "STYGIAN_ZINOGRE_LEGS", monster: "stygianzinogre", name: "獄狼龍腳", grade: "G8 · 1洞", skill: "屬性攻擊強化【SP】Lv3" }
-          ]
-        },
-        {
-          id: "eg5",
-          badge: "流派 ⑤ · 異常蓄積爆破／毒（不看屬性通刷 10★）",
-          title: "怨虎龍爆破蓄積流（附毒妖／霞龍追擊毒 5 體系）",
-          weapon: { wid: "MAGNAMALO_INSECTGLAIVE", monster: "magnamalo", name: "怨虎龍棍・禍鉾幽鬼（飛翔追擊・爆破補正 1.0）", elem: "blast" },
-          desc: "利用蟲棍高達 1.0 的異常補正，疊滿「累積狀態異常時威力 UP Lv5 ＋ 追擊【爆破】Lv4 ＋ 炎王爆塵 1」，空舞追擊瘋狂觸發爆破與全段增傷，一把直接吃穿原野全 10★！",
-          drift: "漂流 5 洞目標：強化持續 ×2 ＋ 輕巧 ×1 ＋ 追擊【爆破】×1（湊 Lv5）＋ 耳塞 ×1。",
-          pieces: [
-            { slot: "頭", aid: "BRACHYDIOS_HEAD", monster: "brachydios", name: "碎龍頭", grade: "G8 · 1洞", skill: "追擊【爆破】Lv2・爆破強化 1" },
-            { slot: "身", aid: "TEOSTRA_CHEST", monster: "teostra", name: "炎王龍身", grade: "G8 · 1洞", skill: "炎王龍爆塵 1・看破 2・完迴強化 1" },
-            { slot: "手", aid: "NARGACUGA_ARMS", monster: "nargacuga", name: "迅龍手", grade: "G8 · 1洞", skill: "累積狀態異常時威力 UP Lv3" },
-            { slot: "腰", aid: "BRACHYDIOS_WAIST", monster: "brachydios", name: "碎龍腰", grade: "G8 · 1洞", skill: "追擊【爆破】Lv2・鎖定 1" },
-            { slot: "腳", aid: "NARGACUGA_LEGS", monster: "nargacuga", name: "迅龍腳", grade: "G8 · 1洞", skill: "累積狀態異常時威力 UP Lv2・完迴 1" }
-          ]
-        }
-      ];
-
-      return `
-        <section class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">STAGE 04 · 終極畢業體系</span>
-              <h2 class="text-xl font-bold mt-0.5">最終畢業裝：操蟲斬滿風格 ＋ 滿漂移鍊成五大流派</h2>
-            </div>
-            <span class="text-xs text-[var(--muted-foreground)]">點擊任一裝備即可查看對應魔物立繪與破部位資訊</span>
-          </div>
-
-          <div class="space-y-5">
-            ${endgameBuilds.map(b => `
-              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-                  <div class="flex items-start sm:items-center gap-3.5 cursor-pointer" data-open-monster="${b.weapon.monster}">
-                    ${igImgHtml(b.weapon.wid, b.weapon.monster)}
-                    <div>
-                      <div class="text-xs font-bold text-amber-700 dark:text-amber-300">${b.badge}</div>
-                      <div class="flex items-center gap-2 flex-wrap mt-0.5">
-                        <h3 class="font-bold text-base sm:text-lg">${b.title}</h3>
-                        ${elemBadge(b.weapon.elem)}
-                      </div>
-                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">武器：${b.weapon.name}</div>
-                    </div>
-                  </div>
-                </div>
-                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${b.desc}</p>
-                ${renderGearGrid(b.pieces, b.id)}
-                <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] px-3.5 py-2.5 text-xs flex items-start gap-2">
-                  <span class="font-bold text-amber-600 dark:text-amber-400 shrink-0">漂移鍊成：</span>
-                  <span class="text-[var(--foreground)]">${b.drift}</span>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `;
-    }
-
-    // ==================== STAGE 5: DRIFTSTONE & CODEX ====================
-    function renderCodex() {
-      const allIds = Object.keys(META).filter(id => {
-        const meta = META[id] || {};
-        const zh = meta.zh || id;
-        const role = MONSTER_ROLES[id] || "";
-        if (codexHabitat !== "all") {
-          const habs = (meta.habitat || []).map(h => HABITAT_ZH[h] || h);
-          if (!habs.includes(codexHabitat)) return false;
-        }
-        if (codexWeak !== "all" && !(meta.weakness || []).includes(codexWeak)) return false;
-        if (codexSearch && !zh.includes(codexSearch) && !role.includes(codexSearch) && !(meta.en || "").toLowerCase().includes(codexSearch.toLowerCase())) return false;
-        return true;
-      });
-
-      return `
-        <section class="space-y-6">
-          <!-- Driftstone Priority -->
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
-            <div class="border-b border-[var(--border)] pb-2.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">DRIFTSMELT PRIORITY</span>
-              <h2 class="text-lg font-bold mt-0.5">操蟲棍漂移鍊成（漂流石）優先順序總整理</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
-                <div class="text-xs font-bold text-amber-700 dark:text-amber-300">T0 活動石／終局核心增傷</div>
-                <ul class="text-xs space-y-2 text-[var(--foreground)]">
-                  <li><strong>蠻力 / 勇往直前</strong>：黑角龍、恐暴龍、斬龍等凶會心體系必洗，直接放大負會心爆傷。</li>
-                  <li><strong>追擊 / 鬥氣活性</strong>：水妖鳥、泡狐龍與高週轉 SP 流的頂級乘算增傷。</li>
-                  <li><strong>超會心 / 力量解放</strong>：麒麟、棘龍、迅龍等百爆會心流終局首選（粉塵流別洗！）。</li>
-                </ul>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
-                <div class="text-xs font-bold text-sky-700 dark:text-sky-300">操蟲棍專屬功能神石</div>
-                <ul class="text-xs space-y-2 text-[var(--foreground)]">
-                  <li><strong>強化持續（必備 Lv1～2）</strong>：遠勝集中！洗在核心防具上即可解放毒狗龍王頭。</li>
-                  <li><strong>耳塞（Lv1～3）</strong>：飛翔型＆操蟲斬怕空中被吼落地斷最高倍率收尾，實戰通關率質變。</li>
-                  <li><strong>輕巧（僅需 Lv1）</strong>：1 點即給本體空中傷害 +15% CP 值爆表（但獵蟲不吃輕巧，無需硬堆 5）。</li>
-                </ul>
-              </div>
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
-                <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300">8★ 過渡＆境界常駐彩石</div>
-                <ul class="text-xs space-y-2 text-[var(--foreground)]">
-                  <li><strong>五屬性強化（火/水/雷/冰/龍）</strong>：啟動「屬性攻擊強化・境界」必須先湊滿該屬 Lv5，終局依然必洗！</li>
-                  <li><strong>連擊 / 弱點特效 / 看破</strong>：千刃、痺毒、棘龍與毒妖連擊境界流最穩的常駐白石。</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Monster Codex -->
-          <div class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-3">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">MONSTER CODEX</span>
-                <h2 class="text-xl font-bold mt-0.5">本攻略登場魔物對照圖鑑（共 ${Object.keys(META).length} 隻）</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">記不住哪件裝是哪隻王？直接用生態或弱點篩選，點擊卡片看官方高清 3D 立繪與可破壞部位。</p>
-              </div>
-              <input id="codex-search" type="search" value="${codexSearch}" placeholder="搜尋魔物或裝備用途（如：粉塵、強化持續、嵐龍）" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs w-full sm:w-72 focus:outline-none focus:border-[var(--primary)]" />
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-[var(--muted-foreground)] font-semibold">生態：</span>
-              ${[
-                ["all", "全部"],
-                ["森林", "森林"],
-                ["沙漠", "沙漠"],
-                ["沼澤", "沼澤"],
-                ["雪原", "雪原"],
-                ["火山", "火山"]
-              ].map(([k, lbl]) => `
-                <button data-hab="${k}" class="px-2.5 py-1 rounded-lg border cursor-pointer ${codexHabitat === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
-              `).join("")}
-              <span class="text-[var(--muted-foreground)] font-semibold ml-2">弱點：</span>
-              ${[
-                ["all", "不限"],
-                ["fire", "火"],
-                ["water", "水"],
-                ["thunder", "雷"],
-                ["ice", "冰"],
-                ["dragon", "龍"]
-              ].map(([k, lbl]) => `
-                <button data-weak="${k}" class="px-2.5 py-1 rounded-lg border cursor-pointer ${codexWeak === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-bold' : 'bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
-              `).join("")}
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              ${allIds.map(id => {
-                const meta = META[id] || {};
-                const zh = meta.zh || id;
-                const role = MONSTER_ROLES[id] || "高星推薦迎擊對象／屬性對策素材來源";
-                const icon = IMG["m_icon:" + id];
-                const weakBadges = (meta.weakness || []).slice(0, 3).map(w => elemBadge(w)).join(" ");
-                const habs = [...new Set((meta.habitat || []).map(h => HABITAT_ZH[h] || h))].join("・");
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${CORE_PIECES.map(p => {
+                const isDone = !!checked[p.id];
                 return `
-                  <div class="gear-tile rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex items-center gap-3 cursor-pointer" data-open-monster="${id}">
-                    <div class="w-14 h-14 shrink-0 rounded-xl img-frame border border-[var(--border)] flex items-center justify-center overflow-hidden">
-                      ${icon ? `<img src="${icon}" alt="${zh}" loading="lazy" class="w-12 h-12 object-contain" />` : `<span class="text-xs">${zh[0]}</span>`}
-                    </div>
+                  <div class="gear-tile rounded-xl border ${isDone ? 'border-emerald-500/60 bg-emerald-500/5' : 'border-[var(--border)] bg-[var(--background)]'} p-2.5 flex items-center gap-2.5 cursor-pointer" data-open-monster="${p.monster}">
+                    ${gearImgHtml(p.id, p.monster)}
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center justify-between gap-1">
-                        <span class="font-bold text-sm truncate">${zh}</span>
-                        <div class="flex items-center gap-1 shrink-0">${weakBadges}</div>
+                        <span class="font-bold text-xs truncate">${p.name}</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 tone-amber shrink-0">${p.grade}</span>
                       </div>
-                      <div class="text-xs text-[var(--foreground)] mt-0.5 line-clamp-2">${role}</div>
-                      ${habs ? `<div class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">出沒：${habs}</div>` : ""}
+                      <div class="text-[11px] font-medium text-[var(--foreground)] truncate mt-0.5">${p.skill}</div>
+                      <div class="text-[10px] text-[var(--muted-foreground)] truncate">${p.note}</div>
                     </div>
+                    <button type="button" data-check="${p.id}" class="shrink-0 w-6 h-6 rounded-md border flex items-center justify-center text-xs font-bold cursor-pointer ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">${isDone ? '✓' : '+'}</button>
                   </div>
                 `;
               }).join("")}
             </div>
           </div>
+
+          <!-- Stage 1 -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 tone-amber text-xs font-bold flex items-center justify-center">1</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base">起始開荒（1★～7★）：鎖定＋強化持續 2＋連擊</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">推薦武器：<strong>毒妖鳥棍</strong>（或大凶豺／搔鳥棍）升至 G7-5 敲開 8★。</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">目標 G7-5</span>
+            </div>
+            ${renderCompactGearGrid(s1Pieces, "s1")}
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-sky-500/20 tone-sky text-xs font-bold flex items-center justify-center">2</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base">八星穩刷（8★）：零洗石凶會心勇猛通用裝</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">通用首選：<strong>黑角龍棍／恐暴龍棍</strong>共用（凶會心 5＋勇猛 5＋鎖定 1）。</p>
+                </div>
+              </div>
+              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px] font-semibold">
+                <button data-s2route="A" class="px-2.5 py-1 rounded cursor-pointer ${s2Route === 'A' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">通用凶會心</button>
+                <button data-s2route="B" class="px-2.5 py-1 rounded cursor-pointer ${s2Route === 'B' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}">五屬主推</button>
+              </div>
+            </div>
+            ${s2Route === "A" ? renderCompactGearGrid(s2APieces, "s2a") : `
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                    ${[["fire","火"],["water","水"],["thunder","雷"],["ice","冰"],["dragon","龍"]].map(([k, lbl]) => `
+                      <button data-s2elem="${k}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold cursor-pointer ${s2Elem === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${elemIcHtml(k)}${lbl}</button>
+                    `).join("")}
+                  </div>
+                  ${b8 ? `<span class="text-xs text-[var(--muted-foreground)]">主推：<strong class="text-[var(--foreground)]">${b8.title}</strong></span>` : ""}
+                </div>
+                ${renderCompactGearGrid(b8Pieces, "s2b_" + s2Elem)}
+              </div>
+            `}
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-rose-500/20 tone-rose text-xs font-bold flex items-center justify-center">3</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base">十星攻堅（9★～10★）：水妖鳥標竿強爆粉塵套</h3>
+                  <p class="text-xs text-[var(--muted-foreground)]">防具全上 G8-1 開漂流洞並解禁「操蟲斬」風格，轉向屬性境界／高能／追擊／SP。</p>
+                </div>
+              </div>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-500/15 tone-rose font-semibold">標竿示範</span>
+            </div>
+            ${renderCompactGearGrid(s3Pieces, "s3")}
+            <details class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-xs">
+              <summary class="cursor-pointer font-bold tone-orange select-none">展開操蟲棍 3 大核心規則（配裝必看）</summary>
+              <ul class="mt-2 space-y-1.5 text-[var(--muted-foreground)] list-disc list-inside leading-relaxed">
+                <li><strong class="text-[var(--foreground)]">粉塵型不吃會心、不吃輕巧</strong>：水妖／雷狼／冰呪／獄狼等強爆粉塵棍爆炸無視肉質，請撐境界、高能、追擊與屬性 SP。</li>
+                <li><strong class="text-[var(--foreground)]">全力共鬥／飛翔型吃會心</strong>：麒麟、棘龍、千刃、迅龍等應搭超會心、弱特、看破或凶會心。</li>
+                <li><strong class="text-[var(--foreground)]">強化持續遠勝集中</strong>：優先靠毒狗龍王頭（2洞）或 1～2 顆漂流石維持三燈不斷。</li>
+              </ul>
+            </details>
+          </div>
         </section>
       `;
     }
 
-    // ==================== MONSTER DETAIL MODAL ====================
+    function renderWeaponsTab() {
+      const filtered = s3ElemFilter === "all"
+        ? S3_WEAPONS
+        : S3_WEAPONS.filter(w => s3ElemFilter === "raw_status" ? ["raw","blast","poison","paralysis"].includes(w.elem) : w.elem === s3ElemFilter);
+
+      return `
+        <section class="space-y-5">
+          <!-- Weapon Comparison Table -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-base">10★ 主力操蟲棍 G10-5 數據對比（點擊看魔物）</h2>
+              <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                ${[["all","全部"],["fire","火"],["water","水"],["thunder","雷"],["ice","冰"],["dragon","龍"],["raw_status","無屬/異常"]].map(([k, lbl]) => `
+                  <button data-s3filter="${k}" class="px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer shrink-0 ${s3ElemFilter === k ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}">${lbl}</button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-left border-collapse text-xs min-w-[720px]">
+                <thead class="bg-[var(--secondary)]/60 text-[var(--muted-foreground)]">
+                  <tr>
+                    <th class="py-2 px-3">武器</th>
+                    <th class="py-2 px-2">定位</th>
+                    <th class="py-2 px-2 text-right">物攻</th>
+                    <th class="py-2 px-2 text-right">屬性</th>
+                    <th class="py-2 px-2 text-right">會心</th>
+                    <th class="py-2 px-3">獵蟲類型</th>
+                    <th class="py-2 px-3">固有技能</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${filtered.map(w => {
+                    const wSrc = IMG["ig:" + w.wid];
+                    return `
+                      <tr class="hover:bg-amber-500/5 cursor-pointer" data-open-monster="${w.monster}">
+                        <td class="py-2 px-3">
+                          <div class="flex items-center gap-2">
+                            ${wSrc ? `<img src="${wSrc}" alt="${w.name}" loading="lazy" class="w-7 h-7 object-contain shrink-0" />` : ""}
+                            <div class="font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                              <span>${w.name}</span>
+                              ${elemBadge(w.elem)}
+                              ${w.style ? `<span class="text-[10px] px-1 rounded bg-amber-500/15 tone-amber">風格</span>` : ""}
+                            </div>
+                          </div>
+                        </td>
+                        <td class="py-2 px-2 font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${w.tier}</td>
+                        <td class="py-2 px-2 text-right font-mono font-bold">${w.atk}</td>
+                        <td class="py-2 px-2 text-right font-mono">${w.ele || "—"}</td>
+                        <td class="py-2 px-2 text-right font-mono">${w.crit}</td>
+                        <td class="py-2 px-3 text-[11px] text-[var(--muted-foreground)]">${w.kinsect || "—"}</td>
+                        <td class="py-2 px-3 text-[var(--muted-foreground)]">${w.skill}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Driftsmelt Priority -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="font-bold text-base">漂移鍊成（漂流石）優先順序</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+                <div class="font-bold tone-amber">T0 活動石／終局增傷</div>
+                <ul class="space-y-1.5 text-[var(--foreground)] list-disc list-inside leading-relaxed">
+                  <li><strong>蠻力 / 勇往直前</strong>：黑角、恐暴、斬龍等凶會心體系必洗。</li>
+                  <li><strong>追擊 / 鬥氣活性</strong>：水妖、泡狐與高週轉 SP 流頂級乘算。</li>
+                  <li><strong>超會心 / 力量解放</strong>：麒麟、棘龍、迅龍百爆流首選（粉塵流別洗）。</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+                <div class="font-bold tone-sky">操蟲棍專屬功能神石</div>
+                <ul class="space-y-1.5 text-[var(--foreground)] list-disc list-inside leading-relaxed">
+                  <li><strong>強化持續（Lv1～2）</strong>：遠勝集中！洗出即可解放毒狗龍王頭。</li>
+                  <li><strong>耳塞（Lv1～3）</strong>：防止空戰與操蟲斬被吼落地斷招。</li>
+                  <li><strong>輕巧（僅需 Lv1）</strong>：1 點即給本體空中傷害 +15%（獵蟲不吃）。</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+                <div class="font-bold tone-emerald">8★ 過渡＆境界常駐石</div>
+                <ul class="space-y-1.5 text-[var(--foreground)] list-disc list-inside leading-relaxed">
+                  <li><strong>五屬性強化</strong>：啟動「屬性攻擊強化・境界」必先湊滿 Lv5。</li>
+                  <li><strong>連擊 / 弱特 / 看破</strong>：千刃、痺毒、棘龍與毒妖流最穩白石。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Link to full 70-monster codex -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">需要查詢全部 70 隻魔物弱點、生態與部位破壞 R1～R6 掉落？</span>
+            <a href="./part-breaks.html" class="font-bold tone-rose hover:underline no-underline">前往部位破壞速查表 ➔</a>
+          </div>
+        </section>
+      `;
+    }
+
     function openMonsterModal(id) {
       const meta = META[id];
       if (!meta) return;
@@ -1144,7 +898,7 @@
       const icon = IMG["m_icon:" + id];
       const weakHtml = (meta.weakness || []).map(w => elemBadge(w)).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">無特定弱點資料</span>`;
       const uniqueHabs = [...new Set((meta.habitat || []).map(h => HABITAT_ZH[h] || h))];
-      const habHtml = uniqueHabs.map(h => `<span class="px-2 py-0.5 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">${h}</span>`).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">大連續狩獵／古龍迎擊戰／限定活動</span>`;
+      const habHtml = uniqueHabs.map(h => `<span class="px-2 py-0.5 rounded-md text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">${h}</span>`).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">大連續／古龍／限定活動</span>`;
       const partCounts = new Map();
       (meta.breakableParts || []).forEach(p => {
         const key = typeof p === "string" ? p : (p && p.name ? p.name : "");
@@ -1156,47 +910,44 @@
       });
       const partHtml = Array.from(partCounts.values()).map(({ key, btype, count }) => {
         const label = PART_ZH[key] || key;
-        const cntTag = count > 1 ? `<span class="text-[10px] font-bold text-amber-500 ml-0.5">×${count}</span>` : "";
-        const severTag = btype === "SEVER_ONLY" ? `<span class="text-[10px] font-bold text-rose-400 ml-0.5" title="需斬擊傷害切斷"><img src="data:image/webp;base64,UklGRl4DAABXRUJQVlA4TFEDAAAvH8AHEEfnKJJtV+nzPzls0YMJ/C8pJMR7bDhqJMmRonr3ex7b8T0IB8dPOY4kyVGy79Diiz04gf9PAhPkNCTbdts2JEioS27pZZqlZbuZZZRZ70VdAvkRsMpUzd3d3dwU7uREq5UjvFojRpyDI3OkiggEfURQRQQXSMFVh8aPqVqMqrWMSShCSXKwaCLzGBUXYDAIKRgMr7hqkaGCR6WAKwNIQfiBQiIWDh4ZGAQHAoHgkMCCQcpiBKBA1aNAghQWHoUSfBtLEkERIVhkKJGpsboqhY+8IohUKBDJkYCRqDyiiOgFY8CkQjXDK1phsVaNCmjUY1UBAIoVChgGAgDYgqud+sYIAIgAegikWuPIooBoUKX5iYyA6tXbGN+2tUtRVL8tv2pUsnSJERLsr//k45cs117u18t6s1pPwJFf3GFBr3wSEzGLxaBN06iHMUBAo0LTiKH6gQFLBJAxCkELVBXR4sQnZLFMNkBtOTZO/V20/UK3znprXI7hvf0v2o3N2c7uFwA80PPwtO/b272+L70+r+FxfxjI37bt/JPez/cds22t5ZZbdstYtpZtm2uZ31zLGrJte3yfeP0fn8/3O/4e0f8JIPtURtIJEE9EW14onfSxKNpysADtmWbrwo5u+CfGGFcqW57lRzxRgZGTFh/p+Skf9qX7PZpVBeUkXO5x/EfTZUPafYiNilx3IHhwtz1jp9RFOyhVoNHzoyUXNavQp/mbmnsP9h5af/T+AXX47ySpLe+1WvFk+ZmwBZtCGi4Z06Fq9ZHtc4hyEIoN3HWoVtfGoaExO8I7JY+r0XZp/yJonK3A4K8ha4O2VYtnQ3dK3J2370ZtDGmpTNSdL7he/BwvojzTWruM0Zam9e2IypR6WA/tmWMgq4cde3d/jX8vd9oYdl/feYHNN682QJOGhpPX3HmpGB4dk4iVBoboqavOBSYMP0yaqt+Um7ksVwGfQRsx2vJMWUoMlJj+vYwfLdpgFGn55/W09XnieNk5XhTeFkopVPb97LlBZ1NZOTkBwUvD9lt9R014e/E8vt/m5ETwVig/4kTpU3FQ6cGCvwjeC00en5ZLV+bP+AxCGioV8HRil7CIV7kRRVoXLF4YcJHWSgP8skhHS4siSwYA" alt="斬擊切斷" class="w-3 h-3 inline-block object-contain" /></span>` : "";
+        const cntTag = count > 1 ? `<span class="text-[10px] font-bold tone-amber ml-0.5">×${count}</span>` : "";
+        const severTag = btype === "SEVER_ONLY" ? `<span class="ml-0.5" title="需斬擊傷害切斷">${elemIcHtml("sever", "w-3 h-3 inline-block object-contain")}</span>` : "";
         return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)]">${label}${cntTag}${severTag}</span>`;
       }).join(" ") || `<span class="text-xs text-[var(--muted-foreground)]">—</span>`;
 
       document.getElementById("modal-body").innerHTML = `
-        <div class="relative bg-[var(--background)] border-b border-[var(--border)] p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div class="relative bg-[var(--background)] border-b border-[var(--border)] p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
           <button id="close-modal-btn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
-          <div class="w-36 h-36 sm:w-40 sm:h-40 shrink-0 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] flex items-center justify-center shadow-sm">
-            ${cover ? `<img src="${cover}" alt="${zh}官方立繪" class="w-full h-full object-cover" />` : (icon ? `<img src="${icon}" class="w-24 h-24 object-contain" />` : "")}
+          <div class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] flex items-center justify-center">
+            ${cover ? `<img src="${cover}" alt="${zh}官方立繪" class="w-full h-full object-cover" />` : (icon ? `<img src="${icon}" class="w-20 h-20 object-contain" />` : "")}
           </div>
           <div class="text-center sm:text-left space-y-1.5 min-w-0">
             <div class="flex items-center justify-center sm:justify-start gap-2">
-              ${icon ? `<img src="${icon}" class="w-7 h-7 object-contain" />` : ""}
-              <h3 class="text-xl font-bold">${zh}</h3>
+              ${icon ? `<img src="${icon}" class="w-6 h-6 object-contain" />` : ""}
+              <h3 class="text-lg font-bold">${zh}</h3>
             </div>
-            <div class="text-xs text-[var(--muted-foreground)] font-mono">
-              ${meta.en || ""}${meta.minGrade ? ` · 最低星數 ★${meta.minGrade}` : ""}${meta.driftMinGrade ? ` · 次元突變 ★${meta.driftMinGrade}` : ""}
-            </div>
-            <div class="pt-1">
-              <div class="text-xs text-[var(--muted-foreground)] mb-1">弱點屬性</div>
-              <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">${weakHtml}</div>
-            </div>
+            <div class="text-xs text-[var(--muted-foreground)] font-mono">${meta.en || ""}${meta.minGrade ? ` · 最低 ★${meta.minGrade}` : ""}</div>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-1 pt-1">${weakHtml}</div>
           </div>
         </div>
-        <div class="p-5 space-y-4 text-xs sm:text-sm">
-          <div class="rounded-xl border border-amber-500/30 bg-amber-500/8 p-3">
-            <div class="text-xs font-bold text-amber-700 dark:text-amber-300 mb-0.5">本攻略推薦製作裝備</div>
-            <div class="font-medium text-[var(--foreground)]">${role}</div>
+        <div class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+          <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+            <div class="text-[11px] font-bold tone-amber mb-0.5">推薦製作裝備</div>
+            <div class="font-medium text-[var(--foreground)] text-xs">${role}</div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">出沒生態區域</div>
-            <div class="flex flex-wrap gap-1.5">${habHtml}</div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">出沒區域</div>
+            <div class="flex flex-wrap gap-1">${habHtml}</div>
           </div>
           <div>
-            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">可破壞部位（農 R6 龍玉／固有素材重點瞄準）</div>
-            <div class="flex flex-wrap gap-1.5">${partHtml}</div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1">可破壞部位</div>
+            <div class="flex flex-wrap gap-1">${partHtml}</div>
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex justify-end">
+            <a href="./part-breaks.html?q=${encodeURIComponent(zh)}" class="text-xs font-bold tone-rose hover:underline no-underline">查看完整部位破壞 R1～R6 掉落 ➔</a>
           </div>
         </div>
       `;
-
       const modal = document.getElementById("monster-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1208,13 +959,8 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
-
-    document.getElementById("monster-modal").addEventListener("click", (e) => {
-      if (e.target.id === "monster-modal") closeMonsterModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMonsterModal();
-    });
+    document.getElementById("monster-modal").addEventListener("click", (e) => { if (e.target.id === "monster-modal") closeMonsterModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMonsterModal(); });
 
     function updateChecklistCount() {
       const total = CORE_PIECES.length;
@@ -1225,45 +971,22 @@
 
     function updateTabs() {
       document.querySelectorAll("#stage-tabs .tab-btn").forEach(btn => {
-        const isAct = !showAllStages && btn.dataset.stage === activeStage;
-        btn.className = "tab-btn px-3.5 py-2 rounded-lg font-semibold border cursor-pointer " + (
+        const isAct = btn.dataset.stage === activeStage;
+        btn.className = "tab-btn px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer " + (
           isAct
             ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] shadow-sm"
             : "bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
         );
       });
-      const toggleBtn = document.getElementById("toggle-all-btn");
-      if (toggleBtn) {
-        toggleBtn.textContent = showAllStages ? "切回分階段檢視" : "展開全部階段";
-      }
     }
 
     function render() {
       updateTabs();
       updateChecklistCount();
       const root = document.getElementById("app-root");
-      if (showAllStages) {
-        root.innerHTML = [
-          renderElementalSets(),
-          `<hr class="border-[var(--border)]" />`,
-          renderStage1(),
-          `<hr class="border-[var(--border)]" />`,
-          renderStage2(),
-          `<hr class="border-[var(--border)]" />`,
-          renderStage3(),
-          `<hr class="border-[var(--border)]" />`,
-          renderStage4(),
-          `<hr class="border-[var(--border)]" />`,
-          renderCodex()
-        ].join("");
-      } else {
-        if (activeStage === "elemental") root.innerHTML = renderElementalSets();
-        else if (activeStage === "stage1") root.innerHTML = renderStage1();
-        else if (activeStage === "stage2") root.innerHTML = renderStage2();
-        else if (activeStage === "stage3") root.innerHTML = renderStage3();
-        else if (activeStage === "stage4") root.innerHTML = renderStage4();
-        else root.innerHTML = renderCodex();
-      }
+      if (activeStage === "builds") root.innerHTML = renderBuildsTab();
+      else if (activeStage === "roadmap") root.innerHTML = renderRoadmapTab();
+      else root.innerHTML = renderWeaponsTab();
       bindEvents();
     }
 
@@ -1271,75 +994,60 @@
       document.querySelectorAll("[data-check]").forEach(btn => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
-          const k = btn.dataset.check;
-          checked[k] = !checked[k];
+          checked[btn.dataset.check] = !checked[btn.dataset.check];
           saveChecked();
           render();
         });
       });
-
       document.querySelectorAll("[data-open-monster]").forEach(el => {
-        el.addEventListener("click", () => openMonsterModal(el.dataset.openMonster));
-      });
-
-      document.querySelectorAll("[data-elempack]").forEach(btn => {
-        btn.addEventListener("click", () => { activeElemPack = btn.dataset.elempack; render(); });
-      });
-
-      document.querySelectorAll("[data-jump-elem]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          showAllStages = false;
-          activeStage = "elemental";
-          activeElemPack = btn.dataset.jumpElem;
-          render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openMonsterModal(el.dataset.openMonster);
         });
       });
-
+      document.querySelectorAll("[data-elempack]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeElemPack = btn.dataset.elempack;
+          expandedBuilds.clear();
+          expandedDetails.clear();
+          render();
+        });
+      });
+      document.querySelectorAll("[data-toggle-build]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = el.dataset.toggleBuild;
+          if (expandedBuilds.has(id)) expandedBuilds.delete(id);
+          else expandedBuilds.add(id);
+          render();
+        });
+      });
+      document.querySelectorAll("[data-toggle-detail]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.toggleDetail;
+          if (expandedDetails.has(id)) expandedDetails.delete(id);
+          else expandedDetails.add(id);
+          render();
+        });
+      });
       document.querySelectorAll("[data-s2route]").forEach(btn => {
         btn.addEventListener("click", () => { s2Route = btn.dataset.s2route; render(); });
       });
-
       document.querySelectorAll("[data-s2elem]").forEach(btn => {
         btn.addEventListener("click", () => { s2Elem = btn.dataset.s2elem; render(); });
       });
-
       document.querySelectorAll("[data-s3filter]").forEach(btn => {
         btn.addEventListener("click", () => { s3ElemFilter = btn.dataset.s3filter; render(); });
       });
-
-      document.querySelectorAll("[data-hab]").forEach(btn => {
-        btn.addEventListener("click", () => { codexHabitat = btn.dataset.hab; render(); });
-      });
-
-      document.querySelectorAll("[data-weak]").forEach(btn => {
-        btn.addEventListener("click", () => { codexWeak = btn.dataset.weak; render(); });
-      });
-
-      const searchEl = document.getElementById("codex-search");
-      if (searchEl) {
-        searchEl.addEventListener("input", (e) => {
-          codexSearch = e.target.value.trim();
-          const pos = e.target.selectionStart;
-          render();
-          const next = document.getElementById("codex-search");
-          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
-        });
-      }
     }
 
     document.querySelectorAll("#stage-tabs .tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        showAllStages = false;
         activeStage = btn.dataset.stage;
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    });
-
-    document.getElementById("toggle-all-btn").addEventListener("click", () => {
-      showAllStages = !showAllStages;
-      render();
     });
 
     render();
