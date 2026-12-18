@@ -169,7 +169,7 @@
             操蟲棍配裝攻略
           </h1>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            每屬性預設展開主推首選，點擊任意裝備可查看魔物 3D 立繪與部位破壞掉落。
+            可於各屬性自由「釘選」套裝置頂並自動記住；點擊任意裝備可查看魔物 3D 立繪與部位破壞掉落。
           </p>
         </div>
         <div id="checklist-badge" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium flex items-center gap-1.5">
@@ -329,6 +329,19 @@
     let activeElemPack = "fire";
     let expandedBuilds = new Set();
     let expandedDetails = new Set();
+    let initializedElemPacks = new Set();
+    const PIN_STORAGE_KEY = "mhn_pinned_builds_ig_v1";
+    let pinnedBuilds = {};
+    try { pinnedBuilds = JSON.parse(localStorage.getItem(PIN_STORAGE_KEY) || "{}") || {}; } catch {}
+    function savePinnedBuilds() { try { localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(pinnedBuilds)); } catch {} }
+    function getOrderedBuilds(packKey) {
+      const list = (ELEM_PACKS[packKey]?.builds || []).slice();
+      const pid = pinnedBuilds[packKey];
+      if (!pid) return list;
+      const i = list.findIndex(b => b.id === pid);
+      if (i > 0) { const [pinned] = list.splice(i, 1); list.unshift(pinned); }
+      return list;
+    }
     let s2Route = "A"; // A: Universal 8★, B: 5-Element 8★
     let s2Elem = "fire";
     let s3ElemFilter = "all";
@@ -516,14 +529,19 @@
     }
 
     function ensureDefaultExpanded() {
+      if (initializedElemPacks.has(activeElemPack)) return;
+      initializedElemPacks.add(activeElemPack);
       const pack = ELEM_PACKS[activeElemPack];
       if (!pack || !pack.builds || !pack.builds.length) return;
-      const hasAny = pack.builds.some(b => expandedBuilds.has(b.id));
-      if (!hasAny) expandedBuilds.add(pack.builds[0].id);
+      const pid = pinnedBuilds[activeElemPack];
+      if (pid && pack.builds.some(b => b.id === pid)) {
+        expandedBuilds.add(pid);
+      }
     }
 
     function renderBuildCard(b, idx, elemKey) {
-      const isPrimary = idx === 0;
+      const isPinned = pinnedBuilds[activeElemPack] === b.id;
+      const isPrimary = isPinned;
       const isOpen = expandedBuilds.has(b.id);
       const isDetailOpen = expandedDetails.has(b.id);
       const wSrc = IMG["ig:" + b.weapon_id];
@@ -545,7 +563,7 @@
       if (!isOpen) {
         const piecePreview = piecesMapped.map(p => shortArmorName(p.name)).join(" / ");
         return `
-          <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer" data-toggle-build="${b.id}">
+          <article class="rounded-xl border ${isPinned ? 'border-amber-500/45 shadow-sm' : 'border-[var(--border)]'} bg-[var(--card)] hover:border-[var(--primary)] transition cursor-pointer" data-toggle-build="${b.id}">
             <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="relative w-10 h-10 shrink-0 rounded-lg img-frame border border-[var(--border)] flex items-center justify-center">
@@ -554,14 +572,17 @@
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">替代 ${idx}</span>
+                    ${isPinned ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">已釘選</span>` : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">配裝 ${idx + 1}</span>`}
                     <span class="text-[10px] font-mono text-[var(--muted-foreground)]">${b.total_slots}洞</span>
                     <span class="text-xs font-bold text-[var(--foreground)] truncate">${b.title}</span>
                   </div>
                   <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${wLabel} · ${piecePreview}</div>
                 </div>
               </div>
-              <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">展開配裝</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-pin-build="${b.id}" class="text-[11px] sm:text-xs font-semibold px-2 py-1 rounded-lg border cursor-pointer transition ${isPinned ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--foreground)]'}">${isPinned ? '取消釘選' : '釘選'}</button>
+                <span class="text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">展開配裝</span>
+              </div>
             </div>
           </article>
         `;
@@ -575,9 +596,9 @@
               ${igImgHtml(b.weapon_id, b.weapon_monster)}
               <div class="min-w-0 space-y-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  ${isPrimary
-                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">主推首選</span>`
-                    : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">替代 ${idx}</span>`}
+                  ${isPinned
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">已釘選</span>`
+                    : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)]">配裝 ${idx + 1}</span>`}
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] tone-amber">${b.tier_tag}</span>
                   <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">共 ${b.total_slots} 洞</span>
                 </div>
@@ -588,7 +609,10 @@
                 </div>
               </div>
             </div>
-            ${!isPrimary ? `<button type="button" data-toggle-build="${b.id}" class="shrink-0 text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">收合</button>` : ""}
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+              <button type="button" data-pin-build="${b.id}" class="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer transition ${isPinned ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--foreground)]'}">${isPinned ? '取消釘選' : '釘選置頂'}</button>
+              <button type="button" data-toggle-build="${b.id}" class="text-[11px] sm:text-xs px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">收合</button>
+            </div>
           </div>
 
           <!-- 5-Piece Armor Grid -->
@@ -642,7 +666,7 @@
       ];
       const pack = ELEM_PACKS[activeElemPack] || ELEM_PACKS.fire;
       const elemKey = activeElemPack === "raw_status" ? "raw" : activeElemPack;
-      const builds = pack?.builds || [];
+      const builds = getOrderedBuilds(activeElemPack);
 
       return `
         <section class="space-y-4">
@@ -1034,6 +1058,20 @@
           activeElemPack = btn.dataset.elempack;
           expandedBuilds.clear();
           expandedDetails.clear();
+          render();
+        });
+      });
+      document.querySelectorAll("[data-pin-build]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = el.dataset.pinBuild;
+          if (pinnedBuilds[activeElemPack] === id) {
+            delete pinnedBuilds[activeElemPack];
+          } else {
+            pinnedBuilds[activeElemPack] = id;
+            expandedBuilds.add(id);
+          }
+          savePinnedBuilds();
           render();
         });
       });
