@@ -1058,6 +1058,7 @@
           activeElemPack = btn.dataset.elempack;
           expandedBuilds.clear();
           expandedDetails.clear();
+          initializedElemPacks.delete(activeElemPack);
           render();
         });
       });

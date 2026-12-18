@@ -791,7 +791,7 @@ window.__ELEMENTAL_BUILDS__ = {"fire": {"element": "fire", "element_zh": "火屬
         el.addEventListener("click", (e) => { e.stopPropagation(); openMonsterModal(el.dataset.openMonster); });
       });
       document.querySelectorAll("[data-elempack]").forEach(btn => {
-        btn.addEventListener("click", () => { activeElemPack = btn.dataset.elempack; expandedBuilds.clear(); expandedDetails.clear(); render(); });
+        btn.addEventListener("click", () => { activeElemPack = btn.dataset.elempack; expandedBuilds.clear(); expandedDetails.clear(); initializedElemPacks.delete(activeElemPack); render(); });
       });
       document.querySelectorAll("[data-pin-build]").forEach(el => {
         el.addEventListener("click", (e) => {
