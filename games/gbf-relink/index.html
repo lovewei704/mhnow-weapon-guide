@@ -252,9 +252,9 @@
             <div class="text-xs font-bold text-[var(--foreground)]">巴哈姆特精華討論串</div>
             <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">台灣玩家補充與避坑心得</div>
           </a>
-          <a href="https://www.youtube.com/watch?v=0EydwWffiEo" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+          <a href="https://www.youtube.com/watch?v=xrjm1K6wwHQ" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
             <div class="text-xs font-bold text-[var(--foreground)]">YouTube 全 45 隻時間軸</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">英文全流程帶跑影片</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">本頁各卡片秒數跳轉來源</div>
           </a>
           <a href="https://www.youtube.com/results?search_query=%E7%A2%A7%E8%97%8D%E5%B9%BB%E6%83%B3+Relink+45%E9%9A%BB+%E5%B0%8F%E9%89%97%E8%9F%B9" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
             <div class="text-xs font-bold text-[var(--foreground)]">YouTube 中文全收集影片</div>
@@ -282,6 +282,19 @@
       class="fixed top-4 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold cursor-pointer border-0">×</button>
     <img id="lightboxImg" src="" alt="位置截圖放大" />
     <div id="lightboxCaption" class="text-white text-xs sm:text-sm max-w-3xl text-center"></div>
+  </div>
+
+  <!-- Video Timestamp Modal -->
+  <div class="lightbox" id="videoModal" role="dialog" aria-modal="true">
+    <button type="button" id="videoClose" aria-label="關閉"
+      class="fixed top-4 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold cursor-pointer border-0">×</button>
+    <div class="w-full max-w-4xl aspect-video rounded-xl overflow-hidden border border-[var(--border)] bg-black">
+      <iframe id="videoFrame" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-white">
+      <span id="videoCaption"></span>
+      <a id="videoExternal" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-300 font-bold no-underline hover:bg-sky-500/30">在 YouTube 開啟</a>
+    </div>
   </div>
 
   <script>
@@ -359,6 +372,23 @@
         { n: 44, ch: "ch0", zh: "巴約伊之柱（Pillar of Vayoi）一開始的出生點附近。", en: "At the start of the Pillar of Vayoi where you spawn in.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3.jpg" },
         { n: 45, ch: "ch0", zh: "繼續往柱子上方推進時，位於靠近岩壁的邊緣平台上。", en: "On a ledge near the rock wall as you move further up toward the pillar.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4.jpg" }
       ];
+
+      const YT_VIDEO_ID = 'xrjm1K6wwHQ';
+      const YT_TIMESTAMPS = [
+        41, 58, 76, 88, 107, 130, 147, 160,
+        171, 188, 201, 219,
+        240, 256, 270, 284, 300, 318,
+        337, 363, 379, 408, 420, 440, 460, 484, 502,
+        530, 560, 577,
+        600, 614, 625, 637, 651,
+        662, 684, 705, 720, 743, 756,
+        771, 798, 810, 827
+      ];
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
 
       const GAME8_NORMAL_MAPS = [
         "https://img.game8.jp/9424566/35ce47299460a931aeb0f7e1b030a672.png/show",
@@ -521,14 +551,25 @@
                         <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] pointer-events-none">點擊放大</span>
                       </div>
                       ${(showGame8Map && g8img) ? `
-                        <div class="border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]/50 flex items-center justify-between gap-2">
-                          <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Game8.jp 紅圈圖</span>
+                        <div class="border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]/50 flex items-center justify-between gap-2 flex-wrap">
+                          <button type="button" class="video-btn px-2 py-0.5 rounded-md border border-amber-500/45 bg-amber-500/10 tone-amber text-[11px] font-bold cursor-pointer hover:bg-amber-500/20"
+                            data-sec="${YT_TIMESTAMPS[c.n - 1] || 0}" data-cap="小鉗蟹 #${c.n}（${formatTime(YT_TIMESTAMPS[c.n - 1] || 0)}）｜${escapeHtml(c.zh)}">
+                            影片 ${formatTime(YT_TIMESTAMPS[c.n - 1] || 0)}
+                          </button>
                           <button type="button" class="img-zoom px-2 py-0.5 rounded-md border border-sky-500/40 bg-sky-500/10 tone-sky text-[11px] font-bold cursor-pointer hover:bg-sky-500/20"
                             data-img="${g8img}" data-cap="小鉗蟹 #${c.n}（Game8.jp 紅圈實機截圖）｜${escapeHtml(c.zh)}">
-                            查看紅圈對照圖
+                            紅圈對照圖
                           </button>
                         </div>
-                      ` : ''}
+                      ` : `
+                        <div class="border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]/50 flex items-center justify-between gap-2">
+                          <span class="text-[11px] text-[var(--muted-foreground)]">跳轉該隻影片位置</span>
+                          <button type="button" class="video-btn px-2 py-0.5 rounded-md border border-amber-500/45 bg-amber-500/10 tone-amber text-[11px] font-bold cursor-pointer hover:bg-amber-500/20"
+                            data-sec="${YT_TIMESTAMPS[c.n - 1] || 0}" data-cap="小鉗蟹 #${c.n}（${formatTime(YT_TIMESTAMPS[c.n - 1] || 0)}）｜${escapeHtml(c.zh)}">
+                            影片 ${formatTime(YT_TIMESTAMPS[c.n - 1] || 0)}
+                          </button>
+                        </div>
+                      `}
                       <div class="p-3.5 flex flex-col flex-1 gap-2">
                         <div class="flex items-start justify-between gap-2">
                           <div class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">小鉗蟹 #${c.n}</div>
@@ -569,6 +610,12 @@
           el.addEventListener('click', e => {
             if (e.target.tagName === 'A') return;
             openLightbox(el.dataset.img, el.dataset.cap);
+          });
+        });
+
+        wrap.querySelectorAll('.video-btn').forEach(el => {
+          el.addEventListener('click', () => {
+            openVideo(Number(el.dataset.sec || 0), el.dataset.cap);
           });
         });
       }
@@ -688,7 +735,27 @@
       }
       document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Video Modal
+      const videoModal = document.getElementById('videoModal');
+      const videoFrame = document.getElementById('videoFrame');
+      const videoCaption = document.getElementById('videoCaption');
+      const videoExternal = document.getElementById('videoExternal');
+      function openVideo(sec, cap) {
+        videoFrame.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}?start=${sec}&autoplay=1&rel=0`;
+        videoCaption.textContent = cap || '';
+        videoExternal.href = `https://www.youtube.com/watch?v=${YT_VIDEO_ID}&t=${sec}s`;
+        videoModal.classList.add('open');
+      }
+      function closeVideo() {
+        videoModal.classList.remove('open');
+        videoFrame.src = '';
+      }
+      document.getElementById('videoClose').addEventListener('click', closeVideo);
+      videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideo(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLightbox(); closeVideo(); }
+      });
 
       // Search & Filters
       document.getElementById('baseSearch').addEventListener('input', renderBaseList);
