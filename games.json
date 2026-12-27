@@ -57,6 +57,41 @@
           "highlight": true
         }
       ]
+    },
+    {
+      "id": "gbf-relink",
+      "title": "Granblue Fantasy: Relink",
+      "subtitle": "碧藍幻想 Relink｜全螃蟹（小鉗蟹）位置圖文攻略",
+      "category": "動作 RPG",
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "entry": "./games/gbf-relink/index.html",
+      "accent": "sky",
+      "icon": "",
+      "description": "收錄本體全 45 隻「小型巨鉗追跡者」（含 PowerPyx 實機截圖放大檢視）、DLC《無盡黃昏》20 隻「漆黑小鉗蟹」避坑指引、15 階段支線獎勵表與本地勾選進度追蹤。",
+      "tags": [
+        "全 45 隻截圖",
+        "漆黑小鉗蟹 20 隻",
+        "即時搜尋",
+        "進度勾選"
+      ],
+      "quickLinks": [
+        {
+          "label": "本體 45 隻圖文",
+          "href": "./games/gbf-relink/index.html",
+          "highlight": true
+        },
+        {
+          "label": "DLC 漆黑 20 隻",
+          "href": "./games/gbf-relink/index.html#dlc",
+          "highlight": false
+        },
+        {
+          "label": "獎勵與避坑",
+          "href": "./games/gbf-relink/index.html#rewards",
+          "highlight": false
+        }
+      ]
     }
   ]
 }

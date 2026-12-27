@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Granblue Fantasy: Relink｜全螃蟹（小鉗蟹）位置圖文攻略</title>
+  <meta name="description" content="碧藍幻想 Relink 本體全 45 隻小鉗蟹（Wee Pincer）實機截圖與詳細位置、DLC《無盡黃昏》20 隻漆黑小鉗蟹位置與獎勵速查，支援即時搜尋與進度勾選。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('mhn_guide_theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #0b0e14; --foreground: #f1f5f9; --card: #131823; --card-foreground: #f1f5f9;
+      --primary: #38bdf8; --primary-foreground: #0b0e14; --secondary: #1e2636; --secondary-foreground: #cbd5e1;
+      --muted: #181f2e; --muted-foreground: #94a3b8; --border: #263147;
+      --tone-amber: #fbbf24; --tone-emerald: #34d399; --tone-rose: #fb7185; --tone-sky: #38bdf8; --tone-violet: #a78bfa;
+    }
+    html.light {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff; --card-foreground: #0f172a;
+      --primary: #0284c7; --primary-foreground: #ffffff; --secondary: #f1f5f9; --secondary-foreground: #334155;
+      --muted: #f1f5f9; --muted-foreground: #475569; --border: #cbd5e1;
+      --tone-amber: #b45309; --tone-emerald: #047857; --tone-rose: #be123c; --tone-sky: #0369a1; --tone-violet: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    .tone-amber { color: var(--tone-amber); }
+    .tone-emerald { color: var(--tone-emerald); }
+    .tone-rose { color: var(--tone-rose); }
+    .tone-sky { color: var(--tone-sky); }
+    .tone-violet { color: var(--tone-violet); }
+    .crab-card { transition: border-color 150ms ease, transform 150ms ease, opacity 150ms ease; }
+    .crab-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .crab-card.checked { border-color: var(--tone-emerald); opacity: 0.82; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .chapter-section { scroll-margin-top: 120px; }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(5, 8, 15, 0.92);
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      gap: 12px; z-index: 999; padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 80vh; border-radius: 12px; border: 1px solid var(--border); }
+    .img-zoom { cursor: zoom-in; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen overflow-x-hidden">
+  <!-- Sticky Top Navbar (Mobile-friendly two-row safe) -->
+  <nav class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../../index.html" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] no-underline transition">← 總站</a>
+        <span class="font-bold text-sm sm:text-base tracking-tight truncate">GBF Relink 螃蟹攻略</span>
+        <span class="hidden md:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">45 + 20 隻全收錄</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="theme-toggle" type="button"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer transition">
+          淺色模式
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-3">
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+        <span class="px-2 py-0.5 rounded-md border border-sky-500/40 bg-sky-500/10 tone-sky">Granblue Fantasy: Relink</span>
+        <span>·</span>
+        <span>小型巨鉗追跡者（Wee Pincer）</span>
+        <span>·</span>
+        <span>更新：2026-12-27</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">碧藍幻想 Relink｜全螃蟹（小鉗蟹）位置圖文攻略</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+        完整收錄本體 <strong class="text-[var(--foreground)]">45 隻「小型巨鉗追跡者」（Wee Pincer）</strong> PowerPyx 實機位置截圖與中英詳細說明，以及 DLC《無盡黃昏》新增 <strong class="text-[var(--foreground)]">20 隻「漆黑小鉗蟹」</strong> 位置、15 階段獎勵表與社群避坑提醒。
+      </p>
+
+      <!-- Progress Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">本體小鉗蟹進度</div>
+          <div id="baseCountText" class="text-lg font-bold tone-sky mt-0.5">0 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 45</span></div>
+          <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden mt-2">
+            <div id="baseProgressFill" class="h-full bg-[var(--tone-sky)] transition-all duration-200" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">DLC 漆黑小鉗蟹</div>
+          <div id="dlcCountText" class="text-lg font-bold tone-violet mt-0.5">0 <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 20</span></div>
+          <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden mt-2">
+            <div id="dlcProgressFill" class="h-full bg-[var(--tone-violet)] transition-all duration-200" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">本體核心獎勵</div>
+          <div class="text-sm font-bold tone-amber mt-1">蟹之共鳴 +1000 ATK</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">另贈蟹之報恩與黃金蟹雕像</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="text-[11px] text-[var(--muted-foreground)]">回報 NPC 地點</div>
+          <div class="text-sm font-bold text-[var(--foreground)] mt-1">弗爾卡（Folca）水車旁</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">巨鉗追跡者男孩 Lil Pince</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Section Tabs -->
+    <div class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3" role="tablist">
+      <button type="button" data-tab="base" class="tab-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">
+        本體全 45 隻（含截圖）
+      </button>
+      <button type="button" data-tab="dlc" class="tab-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">
+        DLC 漆黑小鉗蟹 20 隻
+      </button>
+      <button type="button" data-tab="rewards" class="tab-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">
+        獎勵表與避坑重點
+      </button>
+    </div>
+
+    <!-- TAB 1: BASE 45 -->
+    <section id="tab-base" class="tab-panel active space-y-4">
+      <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs leading-relaxed">
+        <span class="font-bold tone-amber">收集提示：</span>
+        本體 45 隻螃蟹皆<strong>不會永久錯過</strong>。建議通關解鎖第 Ø 章「章節選擇」後切回 <strong>Story（簡單）</strong> 快速補抓。重玩章節時撿到當下就會自動存檔，無須打完該章即可離開；點擊任一截圖可放大檢視。
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col sm:flex-row gap-2 sm:items-center">
+        <input id="baseSearch" type="search" placeholder="搜尋編號、章節、地標或關鍵字（如：冰塊、岩漿、寶箱、塔頂）..."
+          class="flex-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="baseFilters" class="flex gap-1.5">
+            <button type="button" data-filter="all" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">全部 (45)</button>
+            <button type="button" data-filter="todo" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">未收集</button>
+            <button type="button" data-filter="done" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">已收集</button>
+          </div>
+          <button type="button" id="resetBaseBtn" class="px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 tone-rose text-xs font-bold cursor-pointer hover:bg-rose-500/20">清除勾選</button>
+        </div>
+      </div>
+
+      <div id="baseChapterNav" class="flex flex-wrap gap-1.5"></div>
+      <div id="baseList" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 2: DLC 20 -->
+    <section id="tab-dlc" class="tab-panel space-y-4">
+      <div class="rounded-xl border border-violet-500/35 bg-violet-500/10 p-3.5 text-xs leading-relaxed">
+        <span class="font-bold tone-violet">前置與避坑：</span>
+        欲收集 DLC《無盡黃昏》新增的 <strong>20 隻「漆黑小鉗蟹」</strong>，必須<strong>先集齊本體 45 隻普通小鉗蟹</strong>。集滿並通關第 Ø 章後回花都找黑衣 NPC 回報，可獲得強力因子<strong>「令人畏懼的漆黑蟹因子」</strong>。
+        特別注意 <strong>第 7 章（關卡 24）</strong> 必須在首次與 BOSS 交戰時破壞其<strong>「右手」結晶</strong>才會掉落。
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col sm:flex-row gap-2 sm:items-center">
+        <input id="dlcSearch" type="search" placeholder="搜尋關卡、風車、哥布靈、右手結晶..."
+          class="flex-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="dlcFilters" class="flex gap-1.5">
+            <button type="button" data-filter="all" class="dlc-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]">全部 (20)</button>
+            <button type="button" data-filter="todo" class="dlc-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">未收集</button>
+            <button type="button" data-filter="done" class="dlc-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">已收集</button>
+          </div>
+          <button type="button" id="resetDlcBtn" class="px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 tone-rose text-xs font-bold cursor-pointer hover:bg-rose-500/20">清除勾選</button>
+        </div>
+      </div>
+
+      <div id="dlcList" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 3: REWARDS & TIPS -->
+    <section id="tab-rewards" class="tab-panel space-y-5">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 overflow-x-auto">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">本體支線《蟹和少年和寶物》（Save the Crustaceans）獎勵表</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">前往弗爾卡（Folca）左側水車後方池塘邊，找「巨鉗追跡者男孩」（Lil Pince）回報：</p>
+        </div>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--secondary)]/50">
+              <th class="py-2.5 px-3 font-bold w-24">收集數量</th>
+              <th class="py-2.5 px-3 font-bold">獎勵內容（中文／英文）</th>
+              <th class="py-2.5 px-3 font-bold">說明</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr><td class="py-2 px-3 font-bold tone-sky">1 隻</td><td class="py-2 px-3">蟹之共鳴（Crabby Resonance）</td><td class="py-2 px-3">隨收集數提高攻擊力，集齊 45 隻達 <strong class="tone-amber">+1000 ATK</strong></td></tr>
+            <tr><td class="py-2 px-3 font-bold">3 隻</td><td class="py-2 px-3">拉法爾硬幣 ×10（Rafale Coin）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">貨幣獎勵</td></tr>
+            <tr><td class="py-2 px-3 font-bold">5 隻</td><td class="py-2 px-3">強化碎片 ×10（Fortitude Shard）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">強化材料</td></tr>
+            <tr><td class="py-2 px-3 font-bold">7 隻</td><td class="py-2 px-3">昏厥力 I（Stun Power I）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">因子</td></tr>
+            <tr><td class="py-2 px-3 font-bold">9 隻</td><td class="py-2 px-3">強化水晶（小）×2（Fortitude Crystal S）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">強化材料</td></tr>
+            <tr><td class="py-2 px-3 font-bold">12 隻</td><td class="py-2 px-3">稜鏡晶片 ×5（Prism Chip）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">素材</td></tr>
+            <tr><td class="py-2 px-3 font-bold">15 隻</td><td class="py-2 px-3">強化水晶（小）×5（Fortitude Crystal S）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">強化材料</td></tr>
+            <tr><td class="py-2 px-3 font-bold">18 隻</td><td class="py-2 px-3">標準精煉材 ×1（Standard Refinium）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">武器上限解放素材</td></tr>
+            <tr><td class="py-2 px-3 font-bold tone-emerald">21 隻</td><td class="py-2 px-3">暴擊傷害 III（Critical Damage III）</td><td class="py-2 px-3">集滿 20 隻解鎖獎盃「Crabs Are Neat」</td></tr>
+            <tr><td class="py-2 px-3 font-bold">25 隻</td><td class="py-2 px-3">強化水晶（中）×1（Fortitude Crystal M）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">強化材料</td></tr>
+            <tr><td class="py-2 px-3 font-bold">29 隻</td><td class="py-2 px-3">背水／守備 III（Garrison III）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">因子</td></tr>
+            <tr><td class="py-2 px-3 font-bold">33 隻</td><td class="py-2 px-3">強化水晶（中）×1（Fortitude Crystal M）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">強化材料</td></tr>
+            <tr><td class="py-2 px-3 font-bold">37 隻</td><td class="py-2 px-3">銅之魔法書 ×1（Copper Spellbook）</td><td class="py-2 px-3 text-[var(--muted-foreground)]">經驗書</td></tr>
+            <tr><td class="py-2 px-3 font-bold tone-amber">41 隻</td><td class="py-2 px-3">蟹之報恩（Crabvestment Returns）</td><td class="py-2 px-3">防禦因子：<strong>HP +20% ＆ 減傷 10%</strong></td></tr>
+            <tr><td class="py-2 px-3 font-bold tone-amber">45 隻</td><td class="py-2 px-3">黃金蟹雕像（Golden Crab Statue）</td><td class="py-2 px-3">完成全支線，解鎖「Nothing Is Impossible!」進度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2.5">
+        <h2 class="text-base sm:text-lg font-bold">社群討論避坑重點</h2>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          <li><strong class="text-[var(--foreground)]">善用章節地圖顯示：</strong>通關進入第 Ø 章後，打開章節選擇或地圖介面，會顯示各章節的已收集／總共小鉗蟹數量，方便抓漏。</li>
+          <li><strong class="text-[var(--foreground)]">限時推進點位（#30、#39）：</strong>第 7 章岩漿追逐戰終點前左側低平台（#30）與第 9 章漲水路段左側（#39），動作須快，建議先放大截圖記住位置。</li>
+          <li><strong class="text-[var(--foreground)]">第 5 章 #18 冰塊隱藏：</strong>擊敗 Scarmiglione 後，在有很多寶箱的房間需擊破左側角落的冰塊才會出現。</li>
+          <li><strong class="text-[var(--foreground)]">DLC 第 7 章（關卡 24）：</strong>首次遭遇火山 BOSS 時必須鎖定並打爆<strong>右手晶體</strong>（藍條）觸發掉落，錯過後重打也不會掉，需重開章節。</li>
+          <li><strong class="text-[var(--foreground)]">DLC 第 2 章（關卡 6）：</strong>有一隻位於旋轉中的<strong>風車葉片</strong>上，站定葉片下方對準時機連按互動鍵即可抓取。</li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+        <h2 class="text-base sm:text-lg font-bold">參考來源與影片攻略</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <a href="https://www.powerpyx.com/granblue-fantasy-relink-all-wee-pincer-locations/" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">PowerPyx 全 45 隻圖文</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">本頁實機截圖來源</div>
+          </a>
+          <a href="https://www.ign.com/wikis/granblue-fantasy-relink/All_Wee_Pincer_Locations" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">IGN Wiki 螃蟹攻略</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">任務與成就說明整理</div>
+          </a>
+          <a href="https://forum.gamer.com.tw/C.php?bsn=25204&snA=1198" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">巴哈姆特精華討論串</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">台灣玩家補充與避坑心得</div>
+          </a>
+          <a href="https://www.youtube.com/watch?v=0EydwWffiEo" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">YouTube 全 45 隻時間軸</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">英文全流程帶跑影片</div>
+          </a>
+          <a href="https://www.youtube.com/results?search_query=%E7%A2%A7%E8%97%8D%E5%B9%BB%E6%83%B3+Relink+45%E9%9A%BB+%E5%B0%8F%E9%89%97%E8%9F%B9" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">YouTube 中文全收集影片</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">搜尋中文實況帶跑攻略</div>
+          </a>
+          <a href="https://www.youtube.com/results?search_query=%E7%A2%A7%E8%97%8D%E5%B9%BB%E6%83%B3+Relink+%E6%BC%86%E9%BB%91%E5%B0%8F%E9%89%97%E8%9F%B9+20%E9%9A%BB" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">YouTube 漆黑小鉗蟹 20 隻</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">DLC《無盡黃昏》黑螃蟹影片</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[var(--border)] bg-[var(--card)]/60 py-5 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+      資料整理自 PowerPyx、IGN、GameSpot、巴哈姆特、遊民星空與 YouTube 玩家社群｜截圖版權歸原網站與 Cygames 所有。<br />
+      勾選進度自動儲存於本機瀏覽器（localStorage）。<a href="../../index.html" class="tone-sky hover:underline">返回遊戲攻略總站</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" id="lightboxClose" aria-label="關閉"
+      class="fixed top-4 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-xl font-bold cursor-pointer border-0">×</button>
+    <img id="lightboxImg" src="" alt="位置截圖放大" />
+    <div id="lightboxCaption" class="text-white text-xs sm:text-sm max-w-3xl text-center"></div>
+  </div>
+
+  <script>
+    (function() {
+      const THEME_KEY = 'mhn_guide_theme';
+      const themeBtn = document.getElementById('theme-toggle');
+      function syncThemeBtn() {
+        const isLight = document.documentElement.classList.contains('light');
+        themeBtn.textContent = isLight ? '深色模式' : '淺色模式';
+      }
+      syncThemeBtn();
+      themeBtn.addEventListener('click', () => {
+        const isLight = document.documentElement.classList.toggle('light');
+        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+        syncThemeBtn();
+      });
+
+      const BASE_CHAPTERS = [
+        { id: "ch1", title: "第 1 章（Chapter 1）", sub: "起始懸崖區域", total: 1 },
+        { id: "ch2", title: "第 2 章（Chapter 2）", sub: "小島與澤加德要塞（Zeghard Fortress）", total: 7 },
+        { id: "ch3", title: "第 3 章（Chapter 3）", sub: "天培爾礦坑（Mines of Tempeal）", total: 3 },
+        { id: "ch4", title: "第 4 章（Chapter 4）", sub: "隆塔涅大空戰・敵方飛艇", total: 1 },
+        { id: "ch5", title: "第 5 章（Chapter 5）", sub: "雪山與修道院（Mt. Neigelith）", total: 6 },
+        { id: "ch6", title: "第 6 章（Chapter 6）", sub: "大沙漠遺跡與廢城（Dahli Relicbelt）", total: 9 },
+        { id: "ch7", title: "第 7 章（Chapter 7）", sub: "楓達慕火山島（Phondam Isles）", total: 3 },
+        { id: "ch8", title: "第 8 章（Chapter 8）", sub: "希德霍姆城（Seedhollow Castle）", total: 5 },
+        { id: "ch9", title: "第 9 章（Chapter 9）", sub: "虛無神殿與巨柱攀爬", total: 6 },
+        { id: "ch0", title: "第 Ø 章（Chapter Ø）", sub: "終章・失竊貨物與巴約伊之柱", total: 4 }
+      ];
+
+      const BASE_CRABS = [
+        { n: 1, ch: "ch1", zh: "在第一個區域、任務目標為「尋找露莉亞（Search for Lyria）」時，位於懸崖上方。", en: "Atop a cliff in the first area when the objective is ‘Search for Lyria’.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-9.jpg" },
+        { n: 2, ch: "ch2", zh: "剛下船準備搜尋島民時，就位於洞穴入口處。", en: "It’s at the entrance to the cave, right after you get off the ship to search for the islanders.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-8.jpg" },
+        { n: 3, ch: "ch2", zh: "離上一隻不遠，在島嶼邊緣平台的一塊木板上。", en: "Not too far after the last one on the ledge of the island on a slab of wood.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-7.jpg" },
+        { n: 4, ch: "ch2", zh: "救出第一組島民後，位於柵欄旁的懸崖邊緣平台上。", en: "After rescuing the first set of islanders on the ledge next to a fence.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-6.jpg" },
+        { n: 5, ch: "ch2", zh: "位於拯救島民時周圍正在燃燒的房屋附近。", en: "Near the burning houses where you save the islanders.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-5.jpg" },
+        { n: 6, ch: "ch2", zh: "位於需要拯救的兩組島民之間的岩石平台上。", en: "On the rock ledge in between both sets of islanders that you need to save.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5-4.jpg" },
+        { n: 7, ch: "ch2", zh: "剛進入澤加德要塞（Zeghard Fortress）時，就在榭洛卡爾特（Siero）對面的破推車後方。", en: "Behind a broken cart opposite Siero as soon as you enter Zeghard Fortress.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-6-1.jpg" },
+        { n: 8, ch: "ch2", zh: "在與 Greatshield Madbeat 戰鬥前的左側區域。", en: "In the left area right before the Greatshield Madbeat fight.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-7.jpg" },
+        { n: 9, ch: "ch3", zh: "目標轉為「阻止星晶獸暴走（Stop the primal beast’s rampage）」的第一段無法跳過動畫後，就在橋樑的最角落。", en: "At the very corner of the bridge after the first unskippable cutscene when the objective is to ‘Stop the primal beast’s rampage’.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-7.jpg" },
+        { n: 10, ch: "ch3", zh: "打完敵人後，在準備往下跳的小島區域盡頭處。", en: "At the end of the little island area, after fighting the enemies, when jumping down.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-6.jpg" },
+        { n: 11, ch: "ch3", zh: "進入洞穴後，位於平台上「封閉寶箱（Shrouded Chest）」的旁邊。", en: "Will be next to the Shrouded Chest on the ledge when you enter the cave.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-5.jpg" },
+        { n: 12, ch: "ch4", zh: "空戰中需要登上敵方飛艇破壞核心時，就在第一艘登上的飛艇直走後、左側牆壁後方。", en: "When you have to board the enemy ships to destroy the core, it will be on the first one you board straight ahead and to the left behind a wall.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-6.jpg", warn: "空戰登船限定點位" },
+        { n: 13, ch: "ch5", zh: "目標為「前往修道院（Head to the monastery）」時，打完第一波冰霜骷髏（Frosty Bones）後的地圖角落。", en: "In the corner of the map after fighting the first wave of Frosty Bones when the objective is to ‘Head to the monastery’.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-5.jpg" },
+        { n: 14, ch: "ch5", zh: "離 #13 不遠，位於高台邊緣的角落上。", en: "Not too far after the first one up the ledge in a corner.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-5.jpg" },
+        { n: 15, ch: "ch5", zh: "在抵達橋樑前先往左走，位於寶箱正下方的平台邊緣處。", en: "Before you get to the bridge go left and it’s below the ledge under the chest.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-4.jpg" },
+        { n: 16, ch: "ch5", zh: "在下一個區域由 Historiath 開啟大門後，可以看到一座高塔，螃蟹就在塔頂。", en: "After Historiath opens the gate in the next area there is a tall tower, and it’s located on top of that.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-4.jpg" },
+        { n: 17, ch: "ch5", zh: "在 Historiath 開啟的第二扇門外面的岩石構造上。", en: "It is located on a rock formation just outside the second door that Historiath opens.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5-3.jpg" },
+        { n: 18, ch: "ch5", zh: "擊敗 BOSS（Scarmiglione）後，在有許多寶箱的房間內，打破左側角落的冰塊即可發現。", en: "It is located after the Scarmiglione boss, in the room with many chests, break the ice left corner.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5-5.jpg", warn: "需擊破左側冰塊" },
+        { n: 19, ch: "ch6", zh: "剛抵達達利遺跡帶（Dahli Relicbelt）時，就在一根原木邊緣上。", en: "On the edge of a log right when you arrive in Dahli Relicbelt.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-10.jpg" },
+        { n: 20, ch: "ch6", zh: "位於達利遺跡帶第一個區域的石柱頂端。", en: "On top of the pillar in the first area of the Dahli Relicbelt.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-4.jpg" },
+        { n: 21, ch: "ch6", zh: "在左側墓穴內、殘破高塔的第二層平台上。", en: "On the second level of the broken tower in the tomb on the left side.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-4.jpg" },
+        { n: 22, ch: "ch6", zh: "打開大門後，立刻就可以在前方殘破建築物的頂部看到。", en: "On top of a broken structure as soon as you open the gate.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-3.jpg" },
+        { n: 23, ch: "ch6", zh: "在與 Garasene 戰鬥區域的左側，地圖最深處的牆壁裂縫中。", en: "In a crack in the wall at the very back of the map in the area to the left of where you fight Garasene.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-3.jpg" },
+        { n: 24, ch: "ch6", zh: "位於中央區域西北側某座建築物的後方。", en: "Behind a structure to the north-west of the center.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5-2.jpg" },
+        { n: 25, ch: "ch6", zh: "位於魔像 BOSS（Golem）附近的廢墟石塊上。", en: "Near the Golem boss on a rock near the debris.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-11.jpg" },
+        { n: 26, ch: "ch6", zh: "位於 Garasene 高台附近的石柱上。", en: "Near Garasene plateau on a pillar.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-8.jpg" },
+        { n: 27, ch: "ch6", zh: "位於獅鷲高台（Griffin plateau）附近的岩石區邊緣平台上。", en: "Near the Griffin plateau, on a ledge in the rocky area.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-7.jpg" },
+        { n: 28, ch: "ch7", zh: "章節一開始，就在浮在岩漿上的一塊岩石上。", en: "On a rock that’s floating in the lava at the start of the Chapter.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-3.jpg" },
+        { n: 29, ch: "ch7", zh: "在第二個區域跳下第一個台階後，往後轉身即可在牆邊看到。", en: "After jumping down the first ledge in the second area, turn around and it will be against the wall.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-3.jpg" },
+        { n: 30, ch: "ch7", zh: "躲避岩漿追逐戰快到終點前，在旁邊較低的小平台上（社群公認極易漏）。", en: "On a small lower ledge just before the end of the chase.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-6.jpg", warn: "限時追逐戰・極易漏" },
+        { n: 31, ch: "ch8", zh: "希德霍姆城（Seedhollow Castle）第一條走廊盡頭附近的椅子底下。", en: "Under a chair toward the end of the first corridor of Seedhollow Castle.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-2.jpg" },
+        { n: 32, ch: "ch8", zh: "穿過城堡走廊盡頭第一扇門後，在打敵人前先向右看，就藏在角落裡。", en: "Right after you exit the first door at the end of the corridor in the Castle look toward your right and it’s in a corner before you fight the enemies.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-2.jpg" },
+        { n: 33, ch: "ch8", zh: "擊敗敵人再次進入城堡後，沿著左側走廊走到瓦礫堆附近即可看到。", en: "Down the left corridor near the rubble after defeating the enemies and entering the castle again.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-2.jpg" },
+        { n: 34, ch: "ch8", zh: "打完 Tayu’itar 後，位於兆石（Omen Stone）後方的瓦礫上。", en: "Behind the Omen Stone on the rubble after the Tayu’itar Fight.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-2.jpg" },
+        { n: 35, ch: "ch8", zh: "擊敗 Magnolia 後，位於城堡最底層的噴水池裡面。", en: "Inside the fountain at the bottom of the castle after defeating Magnolia.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5-1.jpg" },
+        { n: 36, ch: "ch9", zh: "就在出生點附近的殘破建築物頂端。", en: "Atop a broken structure near where you spawn in.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-6.jpg" },
+        { n: 37, ch: "ch9", zh: "擊敗 Furycane Nihilla 後，在封閉寶箱（Shrouded Chest）下方的角落處。", en: "Down from the shrouded chest in a corner after defeating Furycane Nihilla.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1-1.jpg" },
+        { n: 38, ch: "ch9", zh: "擊敗 Managarmr Nihilla 後，在金色寶箱對面的殘破建築物上。", en: "On a broken structure opposite the Gold Chest, after defeating Managarmr Nihilla.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2-1.jpg" },
+        { n: 39, ch: "ch9", zh: "當水開始往上漲、你正在往柱頂狂奔的途中，就在左側（動作必須快）。", en: "As you are running toward the top of the pillar when the water is coming up it’s on the left side. You will have to be quick though.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3-1.jpg", warn: "限時漲水路段・需搶快" },
+        { n: 40, ch: "ch9", zh: "坐在剛剛與 Vulkan Bolla Nihilla 戰鬥的地板上。", en: "Sitting on the floor where you fought Vulkan Bolla Nihilla.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4-1.jpg" },
+        { n: 41, ch: "ch9", zh: "離 #40 不遠，在往柱子上方攀爬途中的一塊岩石上。", en: "On a rock as you are climbing toward the pillar not too far after the last one.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-5.jpg" },
+        { n: 42, ch: "ch0", zh: "尋找失竊貨物（Stolen Goods）時，在右側道路最盡頭的柱子後方。", en: "Behind a Pillar at the very end of the right pathway while searching for the Stolen Goods.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-1.jpg" },
+        { n: 43, ch: "ch0", zh: "離 #42 不遠，靠近藏在草叢裡的封閉寶箱（Shrouded Chest）旁。", en: "Not too far after the last one near a Shrouded Chest hidden in some grass.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-2.jpg" },
+        { n: 44, ch: "ch0", zh: "巴約伊之柱（Pillar of Vayoi）一開始的出生點附近。", en: "At the start of the Pillar of Vayoi where you spawn in.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-3.jpg" },
+        { n: 45, ch: "ch0", zh: "繼續往柱子上方推進時，位於靠近岩壁的邊緣平台上。", en: "On a ledge near the rock wall as you move further up toward the pillar.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4.jpg" }
+      ];
+
+      const DLC_CRABS = [
+        { n: 1, ch: "第 1 章（關卡 3）", desc: "跟隨主線來到提示擊落巨石的地方，打破石頭後往右邊小路走下去，到底即可看到。" },
+        { n: 2, ch: "第 2 章（關卡 6）", desc: "存檔點附近，留意周圍可以跳過去的平台路線即可撿取。" },
+        { n: 3, ch: "第 2 章（關卡 6）", desc: "在地圖上顯示會移動，位於「風車葉片」上；看準轉動時機站在葉片下方連按互動鍵抓取。", warn: "移動中・風車葉片" },
+        { n: 4, ch: "第 3 章（關卡 8）", desc: "出發點附近，旁邊有路可以往下走到底。" },
+        { n: 5, ch: "第 3 章（關卡 8）", desc: "逃離礦坑（胡拉坎樓層）會遇到兩個哥布靈的那一層，打破雜物堆後即可看到藏在後方。", warn: "需打破雜物堆" },
+        { n: 6, ch: "第 4 章（關卡 12）", desc: "第一艘飛艇的刷怪洞口處，利用小機器人死後留下的投擲物炸開門後即可撿到。", warn: "需用機器人炸門" },
+        { n: 7, ch: "第 5 章（關卡 15）", desc: "往上走快到洞口前，有可以往下跳的平台，跳下去可見。" },
+        { n: 8, ch: "第 5 章（關卡 15）", desc: "從上一個位置往紅色箭頭方向前進，完成跳跳樂路線到終點取得。" },
+        { n: 9, ch: "第 5 章（關卡 16）", desc: "金色寶箱所在處，往右邊跳平台過去即可看到。" },
+        { n: 10, ch: "第 6 章（關卡 20）", desc: "大沙漠跑圖的一個缺口往上爬，走到指定平台位置即可發現。" },
+        { n: 11, ch: "第 6 章（關卡 20）", desc: "會觸發追逐，保持廣角視野慢慢跟著牠跑，不要跟丟即可順路抓到。", warn: "追逐移動目標" },
+        { n: 12, ch: "第 7 章（關卡 23）", desc: "存檔點附近，前方有岔路可通過去到盡頭處。" },
+        { n: 13, ch: "第 7 章（關卡 24）", desc: "與 BOSS 第一次交戰的平台，鎖定並打爆 BOSS「右手」的晶體（藍條）觸發連結攻擊後才會掉落；錯過這次機會後續再打也不會掉。", warn: "極易錯過・首次打爆右手結晶" },
+        { n: 14, ch: "第 8 章（關卡 28）", desc: "推進途中某處不要往下跳，改從黃圈處平台跳過去即可發現。" },
+        { n: 15, ch: "第 8 章（關卡 28）", desc: "地圖指定點位需要利用機器人打爆鐵柵欄後進去撿取。", warn: "需用機器人破壞鐵柵欄" },
+        { n: 16, ch: "第 9 章（關卡 34）", desc: "進入裂縫後，依地圖標示位置前往即可看到。" },
+        { n: 17, ch: "第 9 章（關卡 35）", desc: "打完「虛無冰神」戰鬥後，在地圖周邊該位置直接撿取。" },
+        { n: 18, ch: "第 Ø 章（關卡 39）", desc: "出發點附近準備進山洞前，左側有岩石可以往上跳躍。" },
+        { n: 19, ch: "第 Ø 章（關卡 39）", desc: "從山洞後續某一處平台往下跳，走到底即可看到。" },
+        { n: 20, ch: "第 Ø 章（關卡 40）", desc: "爬上黃色箭頭台階後回頭，利用跳躍＋攻擊滯空跳到對面高處取得。", warn: "需跳躍攻擊滯空" }
+      ];
+
+      const BASE_KEY = 'gbf_relink_base_crabs_v1';
+      const DLC_KEY = 'gbf_relink_dlc_crabs_v1';
+
+      let baseDone = new Set();
+      let dlcDone = new Set();
+      try { baseDone = new Set(JSON.parse(localStorage.getItem(BASE_KEY) || '[]')); } catch (e) {}
+      try { dlcDone = new Set(JSON.parse(localStorage.getItem(DLC_KEY) || '[]')); } catch (e) {}
+      let baseFilter = 'all';
+      let dlcFilter = 'all';
+
+      function saveState() {
+        try {
+          localStorage.setItem(BASE_KEY, JSON.stringify([...baseDone]));
+          localStorage.setItem(DLC_KEY, JSON.stringify([...dlcDone]));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function updateDashboard() {
+        const b = baseDone.size;
+        const d = dlcDone.size;
+        document.getElementById('baseCountText').innerHTML = `${b} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 45</span>`;
+        document.getElementById('baseProgressFill').style.width = `${(b / 45) * 100}%`;
+        document.getElementById('dlcCountText').innerHTML = `${d} <span class="text-xs font-normal text-[var(--muted-foreground)]">/ 20</span>`;
+        document.getElementById('dlcProgressFill').style.width = `${(d / 20) * 100}%`;
+      }
+
+      function renderBaseNav() {
+        const nav = document.getElementById('baseChapterNav');
+        nav.innerHTML = BASE_CHAPTERS.map(ch => {
+          const done = BASE_CRABS.filter(c => c.ch === ch.id && baseDone.has(c.n)).length;
+          const cls = done === ch.total
+            ? 'border-emerald-500/45 bg-emerald-500/10 tone-emerald'
+            : 'border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)]';
+          const shortName = ch.title.split('（')[0];
+          return `<a href="#sec-${ch.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold no-underline transition ${cls}">${shortName} <span class="text-[10px] font-mono opacity-85">${done}/${ch.total}</span></a>`;
+        }).join('');
+      }
+
+      function renderBaseList() {
+        const q = (document.getElementById('baseSearch').value || '').trim().toLowerCase();
+        const wrap = document.getElementById('baseList');
+        let html = '';
+        let totalVisible = 0;
+
+        BASE_CHAPTERS.forEach(ch => {
+          const items = BASE_CRABS.filter(c => {
+            if (c.ch !== ch.id) return false;
+            if (baseFilter === 'todo' && baseDone.has(c.n)) return false;
+            if (baseFilter === 'done' && !baseDone.has(c.n)) return false;
+            if (q) {
+              const hay = `#${c.n} ${ch.title} ${ch.sub} ${c.zh} ${c.en} ${c.warn || ''}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          if (!items.length) return;
+          totalVisible += items.length;
+          const chDone = BASE_CRABS.filter(c => c.ch === ch.id && baseDone.has(c.n)).length;
+
+          html += `
+            <section class="chapter-section space-y-3" id="sec-${ch.id}">
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold">${ch.title}</h2>
+                  <p class="text-[11px] text-[var(--muted-foreground)]">${ch.sub}</p>
+                </div>
+                <span class="text-xs font-bold tone-sky font-mono">完成 ${chDone} / ${ch.total}</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${items.map(c => {
+                  const checked = baseDone.has(c.n);
+                  return `
+                    <article class="crab-card ${checked ? 'checked' : ''} rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+                      <div class="relative aspect-video bg-[var(--secondary)] overflow-hidden img-zoom" data-img="${c.img}" data-cap="Wee Pincer #${c.n}｜${escapeHtml(c.zh)}">
+                        <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-[var(--background)]/90 border border-[var(--border)] text-xs font-bold tone-sky font-mono">#${c.n}</span>
+                        <img src="${c.img}" alt="小鉗蟹 #${c.n} 位置截圖" loading="lazy" class="w-full h-full object-cover"
+                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-xs text-[var(--muted-foreground)] gap-1">
+                          <span>圖片暫時無法載入</span>
+                          <a href="${c.img}" target="_blank" rel="noopener" class="tone-sky underline">開啟 PowerPyx 原圖</a>
+                        </div>
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] pointer-events-none">點擊放大</span>
+                      </div>
+                      <div class="p-3.5 flex flex-col flex-1 gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <div class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">小鉗蟹 #${c.n}</div>
+                          <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] font-semibold cursor-pointer select-none shrink-0">
+                            <input type="checkbox" class="base-check accent-emerald-500 w-3.5 h-3.5 cursor-pointer" data-n="${c.n}" ${checked ? 'checked' : ''} />
+                            <span>${checked ? '已收集' : '標記'}</span>
+                          </label>
+                        </div>
+                        ${c.warn ? `<div><span class="inline-block px-2 py-0.5 rounded-md border border-rose-500/40 bg-rose-500/10 tone-rose text-[11px] font-bold">注意：${escapeHtml(c.warn)}</span></div>` : ''}
+                        <p class="text-xs leading-relaxed text-[var(--foreground)]">${escapeHtml(c.zh)}</p>
+                        <p class="text-[11px] text-[var(--muted-foreground)] border-t border-dashed border-[var(--border)] pt-2 mt-auto">${escapeHtml(c.en)}</p>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `;
+        });
+
+        wrap.innerHTML = totalVisible
+          ? html
+          : `<div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">找不到符合條件的小鉗蟹，請嘗試其他關鍵字或重設篩選。</div>`;
+
+        wrap.querySelectorAll('.base-check').forEach(cb => {
+          cb.addEventListener('change', e => {
+            const n = Number(e.target.dataset.n);
+            if (e.target.checked) baseDone.add(n);
+            else baseDone.delete(n);
+            saveState();
+            updateDashboard();
+            renderBaseNav();
+            renderBaseList();
+          });
+        });
+
+        wrap.querySelectorAll('.img-zoom').forEach(el => {
+          el.addEventListener('click', e => {
+            if (e.target.tagName === 'A') return;
+            openLightbox(el.dataset.img, el.dataset.cap);
+          });
+        });
+      }
+
+      function renderDlcList() {
+        const q = (document.getElementById('dlcSearch').value || '').trim().toLowerCase();
+        const wrap = document.getElementById('dlcList');
+        const items = DLC_CRABS.filter(c => {
+          if (dlcFilter === 'todo' && dlcDone.has(c.n)) return false;
+          if (dlcFilter === 'done' && !dlcDone.has(c.n)) return false;
+          if (q) {
+            const hay = `#${c.n} ${c.ch} ${c.desc} ${c.warn || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!items.length) {
+          wrap.innerHTML = `<div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">找不到符合條件的漆黑小鉗蟹。</div>`;
+          return;
+        }
+
+        wrap.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${items.map(c => {
+              const checked = dlcDone.has(c.n);
+              return `
+                <article class="crab-card ${checked ? 'checked' : ''} rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-md border border-violet-500/40 bg-violet-500/10 tone-violet text-[11px] font-bold font-mono">黑 #${c.n}</span>
+                      <span class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">${escapeHtml(c.ch)}</span>
+                    </div>
+                    <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] font-semibold cursor-pointer select-none shrink-0">
+                      <input type="checkbox" class="dlc-check accent-emerald-500 w-3.5 h-3.5 cursor-pointer" data-n="${c.n}" ${checked ? 'checked' : ''} />
+                      <span>${checked ? '已收集' : '標記'}</span>
+                    </label>
+                  </div>
+                  ${c.warn ? `<div><span class="inline-block px-2 py-0.5 rounded-md border border-rose-500/40 bg-rose-500/10 tone-rose text-[11px] font-bold">注意：${escapeHtml(c.warn)}</span></div>` : ''}
+                  <p class="text-xs leading-relaxed text-[var(--foreground)]">${escapeHtml(c.desc)}</p>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        wrap.querySelectorAll('.dlc-check').forEach(cb => {
+          cb.addEventListener('change', e => {
+            const n = Number(e.target.dataset.n);
+            if (e.target.checked) dlcDone.add(n);
+            else dlcDone.delete(n);
+            saveState();
+            updateDashboard();
+            renderDlcList();
+          });
+        });
+      }
+
+      // Tabs
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tabId;
+          b.className = active
+            ? 'tab-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'tab-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold cursor-pointer transition bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + tabId);
+        });
+      }
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          switchTab(b.dataset.tab);
+          history.replaceState(null, '', '#' + b.dataset.tab);
+        });
+      });
+
+      // Hash init
+      const initHash = (location.hash || '').replace('#', '');
+      if (initHash === 'dlc' || initHash === 'rewards' || initHash === 'base') {
+        switchTab(initHash);
+      }
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      function openLightbox(src, cap) {
+        lightboxImg.src = src;
+        lightboxCaption.textContent = cap || '';
+        lightbox.classList.add('open');
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+      }
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+      // Search & Filters
+      document.getElementById('baseSearch').addEventListener('input', renderBaseList);
+      document.getElementById('dlcSearch').addEventListener('input', renderDlcList);
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          baseFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(b => {
+            b.className = b.dataset.filter === baseFilter
+              ? 'filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+          });
+          renderBaseList();
+        });
+      });
+      document.querySelectorAll('.dlc-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dlcFilter = btn.dataset.filter;
+          document.querySelectorAll('.dlc-chip').forEach(b => {
+            b.className = b.dataset.filter === dlcFilter
+              ? 'dlc-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'dlc-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+          });
+          renderDlcList();
+        });
+      });
+
+      document.getElementById('resetBaseBtn').addEventListener('click', () => {
+        if (confirm('確定要清除所有本體小鉗蟹（45 隻）的勾選進度嗎？')) {
+          baseDone.clear();
+          saveState();
+          updateDashboard();
+          renderBaseNav();
+          renderBaseList();
+        }
+      });
+      document.getElementById('resetDlcBtn').addEventListener('click', () => {
+        if (confirm('確定要清除所有 DLC 漆黑小鉗蟹（20 隻）的勾選進度嗎？')) {
+          dlcDone.clear();
+          saveState();
+          updateDashboard();
+          renderDlcList();
+        }
+      });
+
+      updateDashboard();
+      renderBaseNav();
+      renderBaseList();
+      renderDlcList();
+    })();
+  </script>
+</body>
+</html>
