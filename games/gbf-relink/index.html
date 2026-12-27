@@ -150,7 +150,7 @@
             <button type="button" data-filter="todo" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">未收集</button>
             <button type="button" data-filter="done" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">已收集</button>
           </div>
-          <button type="button" id="toggleMapViewBtn" class="px-2.5 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky text-xs font-bold cursor-pointer hover:bg-sky-500/20">顯示：Game8 地圖＋實機</button>
+          <button type="button" id="toggleMapViewBtn" class="px-2.5 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky text-xs font-bold cursor-pointer hover:bg-sky-500/20">顯示：Game8 紅圈對照</button>
           <button type="button" id="resetBaseBtn" class="px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 tone-rose text-xs font-bold cursor-pointer hover:bg-rose-500/20">清除勾選</button>
         </div>
       </div>
@@ -522,10 +522,10 @@
                       </div>
                       ${(showGame8Map && g8img) ? `
                         <div class="border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]/50 flex items-center justify-between gap-2">
-                          <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Game8.jp 對照圖</span>
+                          <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Game8.jp 紅圈圖</span>
                           <button type="button" class="img-zoom px-2 py-0.5 rounded-md border border-sky-500/40 bg-sky-500/10 tone-sky text-[11px] font-bold cursor-pointer hover:bg-sky-500/20"
-                            data-img="${g8img}" data-cap="小鉗蟹 #${c.n}（Game8.jp 地圖／位置對照圖）｜${escapeHtml(c.zh)}">
-                            查看小地圖／對照
+                            data-img="${g8img}" data-cap="小鉗蟹 #${c.n}（Game8.jp 紅圈實機截圖）｜${escapeHtml(c.zh)}">
+                            查看紅圈對照圖
                           </button>
                         </div>
                       ` : ''}
@@ -721,7 +721,7 @@
       if (toggleMapViewBtn) {
         toggleMapViewBtn.addEventListener('click', () => {
           showGame8Map = !showGame8Map;
-          toggleMapViewBtn.textContent = showGame8Map ? '顯示：Game8 地圖＋實機' : '顯示：僅 PowerPyx 實機';
+          toggleMapViewBtn.textContent = showGame8Map ? '顯示：Game8 紅圈對照' : '顯示：僅 PowerPyx 實機';
           renderBaseList();
         });
       }
