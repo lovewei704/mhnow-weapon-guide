@@ -86,7 +86,7 @@
       </div>
       <h1 class="text-xl sm:text-2xl font-bold tracking-tight">碧藍幻想 Relink｜全螃蟹（小鉗蟹）位置圖文攻略</h1>
       <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
-        完整收錄本體 <strong class="text-[var(--foreground)]">45 隻「小型巨鉗追跡者」（Wee Pincer）</strong> PowerPyx 實機位置截圖與中英詳細說明，以及 DLC《無盡黃昏》新增 <strong class="text-[var(--foreground)]">20 隻「漆黑小鉗蟹」</strong> 位置、15 階段獎勵表與社群避坑提醒。
+        完整收錄本體 <strong class="text-[var(--foreground)]">45 隻「小型巨鉗追跡者」（Wee Pincer）</strong> PowerPyx 實機視角截圖與 <strong class="text-[var(--foreground)]">Game8.jp 地圖／對照圖</strong>，以及 DLC《無盡黃昏》新增 <strong class="text-[var(--foreground)]">20 隻「漆黑小鉗蟹」</strong> 地圖截圖、15 階段獎勵表與社群避坑提醒。
       </p>
 
       <!-- Progress Stats -->
@@ -136,8 +136,8 @@
     <!-- TAB 1: BASE 45 -->
     <section id="tab-base" class="tab-panel active space-y-4">
       <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs leading-relaxed">
-        <span class="font-bold tone-amber">收集提示：</span>
-        本體 45 隻螃蟹皆<strong>不會永久錯過</strong>。建議通關解鎖第 Ø 章「章節選擇」後切回 <strong>Story（簡單）</strong> 快速補抓。重玩章節時撿到當下就會自動存檔，無須打完該章即可離開；點擊任一截圖可放大檢視。
+        <span class="font-bold tone-amber">收集與小地圖提示：</span>
+        遊戲中按住 <strong>右類比搖桿（R3）</strong> 可開啟區域地圖；通關解鎖第 Ø 章「章節選擇」後重玩各章，未收集的螃蟹會直接標記在地圖上。撿到當下即自動存檔，無須打完該章即可離開；點擊任一圖片可放大檢視，亦可切換 <strong>PowerPyx 實機截圖</strong> 與 <strong>Game8 地圖對照</strong>。
       </div>
 
       <!-- Search & Filters -->
@@ -150,6 +150,7 @@
             <button type="button" data-filter="todo" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">未收集</button>
             <button type="button" data-filter="done" class="filter-chip px-2.5 py-1.5 rounded-lg border text-xs font-bold cursor-pointer bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]">已收集</button>
           </div>
+          <button type="button" id="toggleMapViewBtn" class="px-2.5 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky text-xs font-bold cursor-pointer hover:bg-sky-500/20">顯示：Game8 地圖＋實機</button>
           <button type="button" id="resetBaseBtn" class="px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 tone-rose text-xs font-bold cursor-pointer hover:bg-rose-500/20">清除勾選</button>
         </div>
       </div>
@@ -231,9 +232,17 @@
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
         <h2 class="text-base sm:text-lg font-bold">參考來源與影片攻略</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <a href="https://game8.jp/gbf-relink/590626" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">Game8.jp 本體 45 隻攻略</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">日文地圖對照與截圖來源</div>
+          </a>
+          <a href="https://game8.jp/gbf-relink/795888" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
+            <div class="text-xs font-bold text-[var(--foreground)]">Game8.jp 漆黑 20 隻地圖</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">DLC 小地圖截圖來源</div>
+          </a>
           <a href="https://www.powerpyx.com/granblue-fantasy-relink-all-wee-pincer-locations/" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
             <div class="text-xs font-bold text-[var(--foreground)]">PowerPyx 全 45 隻圖文</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">本頁實機截圖來源</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">英文實機截圖來源</div>
           </a>
           <a href="https://www.ign.com/wikis/granblue-fantasy-relink/All_Wee_Pincer_Locations" target="_blank" rel="noopener" class="block rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 no-underline transition">
             <div class="text-xs font-bold text-[var(--foreground)]">IGN Wiki 螃蟹攻略</div>
@@ -351,27 +360,75 @@
         { n: 45, ch: "ch0", zh: "繼續往柱子上方推進時，位於靠近岩壁的邊緣平台上。", en: "On a ledge near the rock wall as you move further up toward the pillar.", img: "https://www.powerpyx.com/wp-content/uploads/granblue-fantasy-relink-wee-pincer-4.jpg" }
       ];
 
+      const GAME8_NORMAL_MAPS = [
+        "https://img.game8.jp/9424566/35ce47299460a931aeb0f7e1b030a672.png/show",
+        "https://img.game8.jp/9425033/93c75678ae4f4f70307191298b0a0ebf.png/show",
+        "https://img.game8.jp/9425037/0dd17ffcea756e583d1c5fec6fc53d85.png/show",
+        "https://img.game8.jp/9425045/f93209c2fbef6be12aac205e5fcf6e5b.png/show",
+        "https://img.game8.jp/9425050/e7e88c8fb9bd5afaa9d779e633b0c496.png/show",
+        "https://img.game8.jp/9425053/2bdf417799e66263cd074084d38b1335.png/show",
+        "https://img.game8.jp/9425060/0d795d105204f5ed4ad041aa45a4c97c.png/show",
+        "https://img.game8.jp/9425069/0c07e665985f3e3e8cfd08a68f5403c8.png/show",
+        "https://img.game8.jp/9426080/17a17ec6e292f8161cf67fa5c3d245f6.jpeg/show",
+        "https://img.game8.jp/9426084/6ca86f5519b0a186460906433b9d2bd1.jpeg/show",
+        "https://img.game8.jp/9426087/2908d42d634efa73760425610947aa7c.jpeg/show",
+        "https://img.game8.jp/9426489/8d48b7acba1270d6a5c042172140fd63.jpeg/show",
+        "https://img.game8.jp/9437279/b2f2d34837818b9b00005cdb7ef73d66.png/show",
+        "https://img.game8.jp/9437321/9972b85ffa5cce47a54c5f9ef24899ad.png/show",
+        "https://img.game8.jp/9437631/a72478ce4635bebc0f26aebe8292b45e.png/show",
+        "https://img.game8.jp/9438335/2f057090851bc4c6b69e70c530971d08.png/show",
+        "https://img.game8.jp/9438534/7a42bd970ccf6e6630a2432fcb473e06.png/show",
+        "https://img.game8.jp/9441095/d29545c28bde5cdd6da81d869ace94f8.png/show",
+        "https://img.game8.jp/9439427/e7434c6bfdda2650d2efc387c337ab6c.jpeg/show",
+        "https://img.game8.jp/9439435/f3f4ae4bc193c5b409587839c8de43b6.jpeg/show",
+        "https://img.game8.jp/9439437/a1fa22e0a4771a87814da99c1d994860.jpeg/show",
+        "https://img.game8.jp/9439440/98ae824c5e8c1fb5549c0f591d525c28.jpeg/show",
+        "https://img.game8.jp/9441574/970cd5b53ba069b100ba093c0ecb6e69.jpeg/show",
+        "https://img.game8.jp/9441578/6bffe594976390e2113160ecf8ae855f.jpeg/show",
+        "https://img.game8.jp/9441589/6cdf7c11a68deeed84fccd6c9ee1a64a.jpeg/show",
+        "https://img.game8.jp/9441617/72c13f8b815234fed428cb6d906e75ea.jpeg/show",
+        "https://img.game8.jp/9441622/9903a48a549106697c91fdf81066f5b6.jpeg/show",
+        "https://img.game8.jp/9439452/65d6dcbd33c1995771c68f82a457734b.jpeg/show",
+        "https://img.game8.jp/9439454/e4b72f8c3f7d45efca613451ba2f978f.jpeg/show",
+        "https://img.game8.jp/9441579/5e0976fa62dc575660d24c0c8d20d9f7.png/show",
+        "https://img.game8.jp/9441200/cc70315e3ab637a15dfa6247a8d3eee1.png/show",
+        "https://img.game8.jp/9439681/b63f6cddddc400a256e5ba475f36976d.png/show",
+        "https://img.game8.jp/9439690/251f91b1b3ae2c109e434e476a1c30df.png/show",
+        "https://img.game8.jp/9441238/21574a664a1bdba8c769a72e535c239f.png/show",
+        "https://img.game8.jp/9440111/06b63c2f44d3d52df136c81d16371f38.png/show",
+        "https://img.game8.jp/9440467/f2859568b4c889f78e38e22ac571086f.jpeg/show",
+        "https://img.game8.jp/9440468/9dcc4fd93a8c721a40e53a8dcf716d35.jpeg/show",
+        "https://img.game8.jp/9440469/1ab2fc18b1ee54e1d411c89f5a8b1dd6.jpeg/show",
+        "https://img.game8.jp/9440471/80269fe61f5d6fe32e3c66ca226c6b2f.jpeg/show",
+        "https://img.game8.jp/9440475/4d29bca6e41edc7074dce59797f25897.jpeg/show",
+        "https://img.game8.jp/9440479/a2f56a60c9f7e1369e5759d15b558b17.jpeg/show",
+        "https://img.game8.jp/9452223/1f0c8a92e945810069447d6946708f03.jpeg/show",
+        "https://img.game8.jp/9452235/c370d08fdd146ce09ce992b94f26f032.jpeg/show",
+        "https://img.game8.jp/9452238/16cc29c6b0047071fef0286fbc642efe.jpeg/show",
+        "https://img.game8.jp/9452240/6f73e094e219a4549cc81536ec7486a4.jpeg/show"
+      ];
+
       const DLC_CRABS = [
-        { n: 1, ch: "第 1 章（關卡 3）", desc: "跟隨主線來到提示擊落巨石的地方，打破石頭後往右邊小路走下去，到底即可看到。" },
-        { n: 2, ch: "第 2 章（關卡 6）", desc: "存檔點附近，留意周圍可以跳過去的平台路線即可撿取。" },
-        { n: 3, ch: "第 2 章（關卡 6）", desc: "在地圖上顯示會移動，位於「風車葉片」上；看準轉動時機站在葉片下方連按互動鍵抓取。", warn: "移動中・風車葉片" },
-        { n: 4, ch: "第 3 章（關卡 8）", desc: "出發點附近，旁邊有路可以往下走到底。" },
-        { n: 5, ch: "第 3 章（關卡 8）", desc: "逃離礦坑（胡拉坎樓層）會遇到兩個哥布靈的那一層，打破雜物堆後即可看到藏在後方。", warn: "需打破雜物堆" },
-        { n: 6, ch: "第 4 章（關卡 12）", desc: "第一艘飛艇的刷怪洞口處，利用小機器人死後留下的投擲物炸開門後即可撿到。", warn: "需用機器人炸門" },
-        { n: 7, ch: "第 5 章（關卡 15）", desc: "往上走快到洞口前，有可以往下跳的平台，跳下去可見。" },
-        { n: 8, ch: "第 5 章（關卡 15）", desc: "從上一個位置往紅色箭頭方向前進，完成跳跳樂路線到終點取得。" },
-        { n: 9, ch: "第 5 章（關卡 16）", desc: "金色寶箱所在處，往右邊跳平台過去即可看到。" },
-        { n: 10, ch: "第 6 章（關卡 20）", desc: "大沙漠跑圖的一個缺口往上爬，走到指定平台位置即可發現。" },
-        { n: 11, ch: "第 6 章（關卡 20）", desc: "會觸發追逐，保持廣角視野慢慢跟著牠跑，不要跟丟即可順路抓到。", warn: "追逐移動目標" },
-        { n: 12, ch: "第 7 章（關卡 23）", desc: "存檔點附近，前方有岔路可通過去到盡頭處。" },
-        { n: 13, ch: "第 7 章（關卡 24）", desc: "與 BOSS 第一次交戰的平台，鎖定並打爆 BOSS「右手」的晶體（藍條）觸發連結攻擊後才會掉落；錯過這次機會後續再打也不會掉。", warn: "極易錯過・首次打爆右手結晶" },
-        { n: 14, ch: "第 8 章（關卡 28）", desc: "推進途中某處不要往下跳，改從黃圈處平台跳過去即可發現。" },
-        { n: 15, ch: "第 8 章（關卡 28）", desc: "地圖指定點位需要利用機器人打爆鐵柵欄後進去撿取。", warn: "需用機器人破壞鐵柵欄" },
-        { n: 16, ch: "第 9 章（關卡 34）", desc: "進入裂縫後，依地圖標示位置前往即可看到。" },
-        { n: 17, ch: "第 9 章（關卡 35）", desc: "打完「虛無冰神」戰鬥後，在地圖周邊該位置直接撿取。" },
-        { n: 18, ch: "第 Ø 章（關卡 39）", desc: "出發點附近準備進山洞前，左側有岩石可以往上跳躍。" },
-        { n: 19, ch: "第 Ø 章（關卡 39）", desc: "從山洞後續某一處平台往下跳，走到底即可看到。" },
-        { n: 20, ch: "第 Ø 章（關卡 40）", desc: "爬上黃色箭頭台階後回頭，利用跳躍＋攻擊滯空跳到對面高處取得。", warn: "需跳躍攻擊滯空" }
+        { n: 1, ch: "第 1 章（關卡 3）", desc: "跟隨主線來到提示擊落巨石的地方，打破石頭後往右邊小路走下去，到底即可看到。", map: "https://img.game8.jp/12730509/ec4fe5e73527a072167da162b5cae578.webp/show" },
+        { n: 2, ch: "第 2 章（關卡 6）", desc: "存檔點附近，留意周圍可以跳過去的平台路線即可撿取。", map: "https://img.game8.jp/12730552/c718273c3c9443c02c1f315ca76a998b.webp/show" },
+        { n: 3, ch: "第 2 章（關卡 6）", desc: "在地圖上顯示會移動，位於「風車葉片」上；看準轉動時機站在葉片下方連按互動鍵抓取。", warn: "移動中・風車葉片", map: "https://img.game8.jp/12730567/80d6802becc3c804580775a47dfa2477.webp/show" },
+        { n: 4, ch: "第 3 章（關卡 8）", desc: "出發點附近，旁邊有路可以往下走到底。", map: "https://img.game8.jp/12730618/5e557f98be1789a0b5c44563db17686d.webp/show" },
+        { n: 5, ch: "第 3 章（關卡 8）", desc: "逃離礦坑（胡拉坎樓層）會遇到兩個哥布靈的那一層，打破雜物堆後即可看到藏在後方。", warn: "需打破雜物堆", map: "https://img.game8.jp/12730620/6e8c5c49a3434f8ee66b13ceaae920ae.webp/show" },
+        { n: 6, ch: "第 4 章（關卡 12）", desc: "第一艘飛艇的刷怪洞口處，利用小機器人死後留下的投擲物炸開門後即可撿到。", warn: "需用機器人炸門", map: "https://img.game8.jp/12730731/2091574e2048cdf7a31e4277132b546b.webp/show" },
+        { n: 7, ch: "第 5 章（關卡 15）", desc: "往上走快到洞口前，有可以往下跳的平台，跳下去可見。", map: "https://img.game8.jp/12730794/11326a043d774a805d07cf44d6aaeb98.webp/show" },
+        { n: 8, ch: "第 5 章（關卡 15）", desc: "從上一個位置往紅色箭頭方向前進，完成跳跳樂路線到終點取得。", map: "https://img.game8.jp/12730795/4ebd9d3622d006a953d2e4b23c490c80.webp/show" },
+        { n: 9, ch: "第 5 章（關卡 16）", desc: "金色寶箱所在處，往右邊跳平台過去即可看到。", map: "https://img.game8.jp/12730782/c70058fab76a0e75bd532d920fc44dfa.webp/show" },
+        { n: 10, ch: "第 6 章（關卡 20）", desc: "大沙漠跑圖的一個缺口往上爬，走到指定平台位置即可發現。", warn: "Game8 原站圖片連結誤植第3章・請參考文字" },
+        { n: 11, ch: "第 6 章（關卡 20）", desc: "會觸發追逐，保持廣角視野慢慢跟著牠跑，不要跟丟即可順路抓到。", warn: "追逐移動目標（建議單人編成）" },
+        { n: 12, ch: "第 7 章（關卡 23）", desc: "存檔點附近，前方有岔路可通過去到盡頭處。", map: "https://img.game8.jp/12731029/409baca1dacfe7b165bc2e81fa4e970f.webp/show" },
+        { n: 13, ch: "第 7 章（關卡 24）", desc: "與 BOSS 第一次交戰的平台，鎖定並打爆 BOSS「右手」的晶體（藍條）觸發連結攻擊後才會掉落；錯過這次機會後續再打也不會掉。", warn: "極易錯過・首次打爆右手結晶", map: "https://img.game8.jp/12731030/7ed116c350d9a9364784dac9326cb877.webp/show" },
+        { n: 14, ch: "第 8 章（關卡 28）", desc: "推進途中某處不要往下跳，改從黃圈處平台跳過去即可發現。", map: "https://img.game8.jp/12731073/2ec9304b2b49a3e9a63338ade416715e.webp/show" },
+        { n: 15, ch: "第 8 章（關卡 28）", desc: "地圖指定點位需要利用機器人打爆鐵柵欄後進去撿取。", warn: "需用機器人破壞鐵柵欄", map: "https://img.game8.jp/12731074/fd5c497d3b40e3ce6043b8483e4575e6.webp/show" },
+        { n: 16, ch: "第 9 章（關卡 34）", desc: "進入裂縫後，依地圖標示位置前往即可看到。", map: "https://img.game8.jp/12731140/2da483d208d08822a24e0a1e90ad6302.webp/show" },
+        { n: 17, ch: "第 9 章（關卡 35）", desc: "打完「虛無冰神」戰鬥後，在地圖周邊該位置直接撿取。", map: "https://img.game8.jp/12731141/d04f8072112f8a88cf1fcfb873505c1b.webp/show" },
+        { n: 18, ch: "第 Ø 章（關卡 39）", desc: "出發點附近準備進山洞前，左側有岩石可以往上跳躍。", map: "https://img.game8.jp/12731866/bca73a6d47ba33916b8c07e2a9c9b5de.webp/show" },
+        { n: 19, ch: "第 Ø 章（關卡 39）", desc: "從山洞後續某一處平台往下跳，走到底即可看到。", map: "https://img.game8.jp/12731867/f88aeceb84456a90f6193bd5911cf5d9.webp/show" },
+        { n: 20, ch: "第 Ø 章（關卡 40）", desc: "爬上黃色箭頭台階後回頭，利用跳躍＋攻擊滯空跳到對面高處取得。", warn: "需跳躍攻擊滯空", map: "https://img.game8.jp/12731868/31db9e5bc89561d5384fde78b522a267.webp/show" }
       ];
 
       const BASE_KEY = 'gbf_relink_base_crabs_v1';
@@ -383,6 +440,7 @@
       try { dlcDone = new Set(JSON.parse(localStorage.getItem(DLC_KEY) || '[]')); } catch (e) {}
       let baseFilter = 'all';
       let dlcFilter = 'all';
+      let showGame8Map = true;
 
       function saveState() {
         try {
@@ -449,9 +507,10 @@
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${items.map(c => {
                   const checked = baseDone.has(c.n);
+                  const g8img = GAME8_NORMAL_MAPS[c.n - 1] || '';
                   return `
                     <article class="crab-card ${checked ? 'checked' : ''} rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
-                      <div class="relative aspect-video bg-[var(--secondary)] overflow-hidden img-zoom" data-img="${c.img}" data-cap="Wee Pincer #${c.n}｜${escapeHtml(c.zh)}">
+                      <div class="relative aspect-video bg-[var(--secondary)] overflow-hidden img-zoom" data-img="${c.img}" data-cap="Wee Pincer #${c.n}（PowerPyx 實機視角）｜${escapeHtml(c.zh)}">
                         <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-[var(--background)]/90 border border-[var(--border)] text-xs font-bold tone-sky font-mono">#${c.n}</span>
                         <img src="${c.img}" alt="小鉗蟹 #${c.n} 位置截圖" loading="lazy" class="w-full h-full object-cover"
                           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
@@ -461,6 +520,15 @@
                         </div>
                         <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] pointer-events-none">點擊放大</span>
                       </div>
+                      ${(showGame8Map && g8img) ? `
+                        <div class="border-t border-[var(--border)] px-3 py-2 bg-[var(--background)]/50 flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-semibold text-[var(--muted-foreground)]">Game8.jp 對照圖</span>
+                          <button type="button" class="img-zoom px-2 py-0.5 rounded-md border border-sky-500/40 bg-sky-500/10 tone-sky text-[11px] font-bold cursor-pointer hover:bg-sky-500/20"
+                            data-img="${g8img}" data-cap="小鉗蟹 #${c.n}（Game8.jp 地圖／位置對照圖）｜${escapeHtml(c.zh)}">
+                            查看小地圖／對照
+                          </button>
+                        </div>
+                      ` : ''}
                       <div class="p-3.5 flex flex-col flex-1 gap-2">
                         <div class="flex items-start justify-between gap-2">
                           <div class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">小鉗蟹 #${c.n}</div>
@@ -528,24 +596,45 @@
             ${items.map(c => {
               const checked = dlcDone.has(c.n);
               return `
-                <article class="crab-card ${checked ? 'checked' : ''} rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col gap-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="px-2 py-0.5 rounded-md border border-violet-500/40 bg-violet-500/10 tone-violet text-[11px] font-bold font-mono">黑 #${c.n}</span>
-                      <span class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">${escapeHtml(c.ch)}</span>
+                <article class="crab-card ${checked ? 'checked' : ''} rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+                  ${c.map ? `
+                    <div class="relative aspect-video bg-[var(--secondary)] overflow-hidden img-zoom" data-img="${c.map}" data-cap="漆黑小鉗蟹 #${c.n}（${escapeHtml(c.ch)}）Game8 小地圖">
+                      <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-[var(--background)]/90 border border-violet-500/40 tone-violet text-[11px] font-bold font-mono">黑 #${c.n}</span>
+                      <img src="${c.map}" alt="漆黑小鉗蟹 #${c.n} 小地圖" loading="lazy" class="w-full h-full object-cover"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                      <div class="hidden absolute inset-0 flex-col items-center justify-center p-4 text-center text-xs text-[var(--muted-foreground)] gap-1">
+                        <span>小地圖暫時無法載入</span>
+                        <a href="${c.map}" target="_blank" rel="noopener" class="tone-sky underline">開啟 Game8 原圖</a>
+                      </div>
+                      <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/65 text-white text-[10px] pointer-events-none">點擊放大小地圖</span>
                     </div>
-                    <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] font-semibold cursor-pointer select-none shrink-0">
-                      <input type="checkbox" class="dlc-check accent-emerald-500 w-3.5 h-3.5 cursor-pointer" data-n="${c.n}" ${checked ? 'checked' : ''} />
-                      <span>${checked ? '已收集' : '標記'}</span>
-                    </label>
+                  ` : ''}
+                  <div class="p-4 flex flex-col gap-2 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${!c.map ? `<span class="px-2 py-0.5 rounded-md border border-violet-500/40 bg-violet-500/10 tone-violet text-[11px] font-bold font-mono">黑 #${c.n}</span>` : ''}
+                        <span class="text-sm font-bold ${checked ? 'tone-emerald' : ''}">${escapeHtml(c.ch)}</span>
+                      </div>
+                      <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[11px] font-semibold cursor-pointer select-none shrink-0">
+                        <input type="checkbox" class="dlc-check accent-emerald-500 w-3.5 h-3.5 cursor-pointer" data-n="${c.n}" ${checked ? 'checked' : ''} />
+                        <span>${checked ? '已收集' : '標記'}</span>
+                      </label>
+                    </div>
+                    ${c.warn ? `<div><span class="inline-block px-2 py-0.5 rounded-md border border-rose-500/40 bg-rose-500/10 tone-rose text-[11px] font-bold">注意：${escapeHtml(c.warn)}</span></div>` : ''}
+                    <p class="text-xs leading-relaxed text-[var(--foreground)]">${escapeHtml(c.desc)}</p>
                   </div>
-                  ${c.warn ? `<div><span class="inline-block px-2 py-0.5 rounded-md border border-rose-500/40 bg-rose-500/10 tone-rose text-[11px] font-bold">注意：${escapeHtml(c.warn)}</span></div>` : ''}
-                  <p class="text-xs leading-relaxed text-[var(--foreground)]">${escapeHtml(c.desc)}</p>
                 </article>
               `;
             }).join('')}
           </div>
         `;
+
+        wrap.querySelectorAll('.img-zoom').forEach(el => {
+          el.addEventListener('click', e => {
+            if (e.target.tagName === 'A') return;
+            openLightbox(el.dataset.img, el.dataset.cap);
+          });
+        });
 
         wrap.querySelectorAll('.dlc-check').forEach(cb => {
           cb.addEventListener('change', e => {
@@ -627,6 +716,15 @@
           renderDlcList();
         });
       });
+
+      const toggleMapViewBtn = document.getElementById('toggleMapViewBtn');
+      if (toggleMapViewBtn) {
+        toggleMapViewBtn.addEventListener('click', () => {
+          showGame8Map = !showGame8Map;
+          toggleMapViewBtn.textContent = showGame8Map ? '顯示：Game8 地圖＋實機' : '顯示：僅 PowerPyx 實機';
+          renderBaseList();
+        });
+      }
 
       document.getElementById('resetBaseBtn').addEventListener('click', () => {
         if (confirm('確定要清除所有本體小鉗蟹（45 隻）的勾選進度嗎？')) {
