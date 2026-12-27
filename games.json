@@ -1,0 +1,62 @@
+{
+  "siteTitle": "遊戲攻略總站",
+  "siteSubtitle": "跨遊戲個人攻略與配裝工具庫｜純靜態單檔 HTML・支援手機 RWD 與深／淺色模式",
+  "updatedAt": "2026-12-27",
+  "games": [
+    {
+      "id": "mhnow",
+      "title": "Monster Hunter Now",
+      "subtitle": "魔物獵人 Now｜S12 ＆ 集中 Lv3 改版對應",
+      "category": "動作狩獵",
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "entry": "./games/mhnow/index.html",
+      "accent": "amber",
+      "icon": "data:image/webp;base64,UklGRugCAABXRUJQVlA4WAoAAAAQAAAAIwAAIwAAQUxQSA8BAAABkGvb1rE965zn+W3btq3YKVPbdtKx0zXY6XIBrmyjcipbT/udoI+ICeCvF/0T/kTR1PGokUSz+QTeRpUxYZYVuvbTrRiRyIlz0Q2Hw9sWlIg7YNTX8LwbxTB64uDJ8KQJR8TVz3gWvoYn1XgiLlqx+vTjn2E8UVjG0f4sXIlzYiHqn76eXoJgGcX+m3kgWHpW3U3GC5aeSY/zcJgq9Y8acZgqWfen4DFVSbi5jihMHf78HjymQsqpN9EqJhJVdzEsxWMpTq6HLfEiFuLo/7wjTrB0yuIPH/JwJui+ELbjsYwe2h1+P04TsZCEtsvh80wcJqz+eGFTsoqFRm850tZXiGCoDM8DQbB1iCJYK/9JAFZQOCCyAQAAcAkAnQEqJAAkAD5RII5FI6GhE5wFtDgFBLMAYx73PRgyQDeCv249I4wAUv3xHagH6hf7frq/sB7Jv6ksiOUyOEfngn9OUn7OAx0n0zmOz9FvE1wAAP7+0B6i9Kw5pVaZ99983lSIOZv+nVZhjk18Avta6qgHrJVFTnPn0OshPfSfyS4P45Zfsfh6vLHBvCFjldLxTQIbs+Ab9W9SEOll5CzTHQVQ9vpw0A8dZixgovNclXk3dh+5EsOlI3z/+Vf7nTJP85jw8hjAPTfkp+dgv4gUsb7/g6PvHMnkgJ7zp+Dcpc058AuSzUR9m//KdytVGe8ELVPn5iBXQDWJ7V5fMEmjIjBOAOg615Xout/zGNBBuJylT6gDbm3YDEf8sio5gCx3+uW5mR+qnXQxuk7S50zyNsxFrYTbBOxhnhlMUirH2IE97kaoLL/+JWor1Zny8qcaGuAgo6ci5O4qJ0l/ib38ezLb/nVFKfO8GPuVyvW/KZK//OcjwnqUS3o8XF7jjT4YzlTSUSm5KIPwP9j///nJDUsZ0/wehzXBgjCbc5LisKX9S0XDBPhpr6XQ0oAAAAA=",
+      "description": "收錄操蟲棍、弓箭、輕弩、狩獵笛四大武器全屬性配裝（含免洗石即成形與自由釘選）、73 隻魔物部位破壞 R1～R6 速查、3 層漂流石反查裝備與 2026 冬日祭限時攻略。",
+      "tags": [
+        "S12 對應",
+        "全 73 隻魔物",
+        "免洗石配裝",
+        "官方漂流石實圖"
+      ],
+      "quickLinks": [
+        {
+          "label": "攻略首頁",
+          "href": "./games/mhnow/index.html",
+          "highlight": false
+        },
+        {
+          "label": "操蟲棍 (23套)",
+          "href": "./games/mhnow/insect-glaive.html",
+          "highlight": false
+        },
+        {
+          "label": "弓箭 (25套)",
+          "href": "./games/mhnow/bow.html",
+          "highlight": false
+        },
+        {
+          "label": "輕弩 (25套)",
+          "href": "./games/mhnow/light-bowgun.html",
+          "highlight": false
+        },
+        {
+          "label": "狩獵笛 (20套)",
+          "href": "./games/mhnow/hunting-horn.html",
+          "highlight": false
+        },
+        {
+          "label": "2026冬日祭",
+          "href": "./games/mhnow/winter-fest-2026.html",
+          "highlight": true
+        },
+        {
+          "label": "部位破壞速查",
+          "href": "./games/mhnow/part-breaks.html",
+          "highlight": true
+        }
+      ]
+    }
+  ]
+}
