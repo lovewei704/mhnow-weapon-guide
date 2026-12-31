@@ -73,7 +73,7 @@
             :class="viewMode === 'asc' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'"
             class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">昇華天賦輪</button>
           <span class="text-[11px] text-[var(--muted-foreground)] px-1">|</span>
-          <input v-model="searchQuery" @input="draw" type="search" placeholder="搜尋節點名稱／屬性（如 Cold, Shield, Blind）..."
+          <input v-model="searchQuery" @input="draw" type="search" placeholder="搜尋節點（Cold, Shield, Blind）..."
             class="w-56 sm:w-64 px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
 
@@ -104,13 +104,13 @@
           <div v-if="activeNodeInfo"
             class="absolute left-3 bottom-3 max-w-sm rounded-xl border border-slate-600/80 bg-[#0b0e14]/95 backdrop-blur-sm p-3 text-xs space-y-1 pointer-events-none shadow-2xl">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-bold text-sm text-white">{{ activeNodeInfo.n || '節點 #' + activeNodeInfo.id }}</span>
+              <span class="font-bold text-sm text-white">{{ cleanText(activeNodeInfo.n) || '節點 #' + activeNodeInfo.id }}</span>
               <span class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] font-semibold">{{ nodeTypeLabel(activeNodeInfo.t) }}</span>
               <span v-if="activeNodeInfo.stepBadge" :style="{ backgroundColor: activeNodeInfo.stepColor + '22', color: activeNodeInfo.stepColor, borderColor: activeNodeInfo.stepColor + '88' }"
                 class="px-1.5 py-0.5 rounded border text-[10px] font-bold">{{ activeNodeInfo.stepBadge }}</span>
             </div>
             <div v-if="activeNodeInfo.s && activeNodeInfo.s.length" class="text-slate-300 leading-snug space-y-0.5 pt-0.5">
-              <div v-for="(st, idx) in activeNodeInfo.s" :key="idx">• {{ st }}</div>
+              <div v-for="(st, idx) in activeNodeInfo.s" :key="idx">• {{ cleanText(st) }}</div>
             </div>
             <div class="text-[10px] text-slate-500 font-mono">ID: {{ activeNodeInfo.id }}</div>
           </div>
@@ -187,7 +187,7 @@
         const canvas = ref(null);
 
         let baseData = null;
-        let buildTrees = null;
+        const buildTrees = ref(null);
         let dragging = false;
         let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
 
@@ -195,9 +195,15 @@
         const cam = ref({ x: 0, y: -4000, scale: 0.04 });
 
         const currentTree = computed(() => {
-          if (!buildTrees || !buildTrees.builds) return null;
-          return buildTrees.builds[activeBuildId.value] || null;
+          if (!buildTrees.value || !buildTrees.value.builds) return null;
+          return buildTrees.value.builds[activeBuildId.value] || null;
         });
+
+        function cleanText(s) {
+          return String(s || '')
+            .replace(/\[[^\]|]+\|([^\]]+)\]/g, '$1')
+            .replace(/\[([^\]]+)\]/g, '$1');
+        }
 
         const currentSteps = computed(() => currentTree.value?.steps || []);
 
@@ -442,11 +448,11 @@
             }
 
             // Sharp vector labels when zoomed in enough for notables / keystones / ascendancy
-            if ((n.t === 2 || n.t === 1 || (ascIdFilter && n.n)) && (cam.value.scale > 0.065 || (m && cam.value.scale > 0.045) || isMatch)) {
+            if ((n.t === 2 || n.t === 1 || (ascIdFilter && n.n)) && (cam.value.scale > 0.065 || (m && cam.value.scale > 0.045) || (isMatch && cam.value.scale > 0.032))) {
               ctx.font = (m || n.t === 2 ? '700 ' : '500 ') + '11px "Noto Sans TC", system-ui, sans-serif';
               ctx.textAlign = 'center';
               ctx.fillStyle = isMatch ? '#fda4af' : (m ? '#f8fafc' : 'rgba(203,213,225,0.75)');
-              ctx.fillText(n.n, p.x, p.y - r - 5);
+              ctx.fillText(cleanText(n.n), p.x, p.y - r - 5);
             }
           }
         }
@@ -511,7 +517,8 @@
               fetch('./assets/build-trees.json')
             ]);
             baseData = await bRes.json();
-            buildTrees = await tRes.json();
+            buildTrees.value = await tRes.json();
+            await nextTick();
             maxStep.value = currentSteps.value.length || 4;
           } catch (e) {
             console.error('Failed to load PoE 2 tree data', e);
@@ -527,7 +534,7 @@
           buildList, activeBuildId, loading, isLight, viewMode, searchQuery,
           maxStep, hoveredNode, selectedNode, activeNodeInfo, wrap, canvas, cam,
           currentTree, currentSteps, stepSliderLabel, allocatedCount,
-          nodeTypeLabel, toggleTheme, fitView, focusAllocated, setViewMode,
+          nodeTypeLabel, cleanText, toggleTheme, fitView, focusAllocated, setViewMode,
           selectStep, onBuildChange, zoomBy, draw, onWheel, onPointerDown, onPointerMove, onPointerUp
         };
       }
