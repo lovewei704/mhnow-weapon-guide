@@ -111,6 +111,15 @@
     <!-- Active Build Overview -->
     <section id="build-hero" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4"></section>
 
+    <!-- Global Phase Selector (Persists across all tabs!) -->
+    <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-[var(--foreground)] whitespace-nowrap">目前遊戲階段：</span>
+        <div id="global-stage-filters" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+      <span class="text-[11px] text-[var(--muted-foreground)]">切換分頁會自動保留你的階段篩選</span>
+    </div>
+
     <!-- View Tabs -->
     <div class="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-3" role="tablist">
       <button type="button" data-tab="skills" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">互動技能連線圖</button>
@@ -119,11 +128,11 @@
       <button type="button" data-tab="ascendancy" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">昇華・天賦・支線</button>
     </div>
 
-    <!-- In-Build Search / Filter Bar -->
+    <!-- In-Build Search / Sub-Filter Bar -->
     <div id="content-filter-bar" class="flex flex-col sm:flex-row sm:items-center gap-2">
       <input id="content-search" type="search" placeholder="搜尋技能、輔助、裝備、詞綴或步驟..."
         class="flex-1 max-w-md px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
-      <div id="stage-filters" class="flex flex-wrap items-center gap-1.5"></div>
+      <div id="gear-rarity-filters" class="flex flex-wrap items-center gap-1.5"></div>
     </div>
 
     <!-- Tab Panels -->
@@ -149,13 +158,23 @@
       const GEM_INFO = window.POE2_GEM_INFO || {};
       const META = window.POE2_META || {};
       const THEME_KEY = 'mhn_guide_theme';
+      const STAGE_KEY = 'poe2_stage_filter';
+
+      function loadStageFilter() {
+        try {
+          const val = localStorage.getItem(STAGE_KEY);
+          if (['all', '前期', '中期', '過渡', '終局'].includes(val)) return val;
+        } catch (e) {}
+        return 'all';
+      }
 
       const state = {
         buildId: getInitialBuildId(),
         buildQuery: '',
         tab: 'skills',
         contentQuery: '',
-        stageFilter: 'all',
+        stageFilter: loadStageFilter(),
+        gearRarity: 'all',
         selectedGems: {} // key: skillGroupName -> gemName
       };
 
@@ -284,7 +303,7 @@
         container.querySelectorAll('[data-build-id]').forEach(btn => {
           btn.addEventListener('click', () => {
             state.buildId = btn.dataset.buildId;
-            state.stageFilter = 'all';
+            state.gearRarity = 'all';
             try {
               const url = new URL(window.location.href);
               url.searchParams.set('build', state.buildId);
@@ -397,27 +416,54 @@
         document.getElementById('content-filter-bar').style.display = state.tab === 'ascendancy' ? 'none' : 'flex';
       }
 
-      function renderStageFilters(b) {
-        const container = document.getElementById('stage-filters');
-        let opts = ['all'];
-        if (state.tab === 'roadmap' || state.tab === 'skills') opts = ['all', '前期', '中期', '過渡', '終局'];
-        else if (state.tab === 'gear') opts = ['all', '傳奇', '稀有'];
+      function renderGlobalStageFilters(b) {
+        const container = document.getElementById('global-stage-filters');
+        const opts = [
+          { key: 'all', label: '全部階段' },
+          { key: '前期', label: '前期 Lv1~35' },
+          { key: '中期', label: '中期 Lv35~65' },
+          { key: '過渡', label: '過渡 Lv65~85' },
+          { key: '終局', label: '終局 Lv85~100' }
+        ];
+        container.innerHTML = opts.map(o => {
+          const act = state.stageFilter === o.key;
+          const cls = act
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+          return `<button type="button" data-global-stage="${escapeHtml(o.key)}" class="px-2.5 py-1 rounded-xl border text-xs font-bold cursor-pointer transition ${cls}">${escapeHtml(o.label)}</button>`;
+        }).join('');
 
-        if (!opts.includes(state.stageFilter)) state.stageFilter = 'all';
+        container.querySelectorAll('[data-global-stage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.stageFilter = btn.dataset.globalStage;
+            try { localStorage.setItem(STAGE_KEY, state.stageFilter); } catch (e) {}
+            renderGlobalStageFilters(b);
+            renderGearRarityFilters(b);
+            renderActiveTab(b);
+          });
+        });
+      }
 
+      function renderGearRarityFilters(b) {
+        const container = document.getElementById('gear-rarity-filters');
+        if (state.tab !== 'gear') {
+          container.innerHTML = '';
+          return;
+        }
+        const opts = ['all', '傳奇', '稀有'];
         container.innerHTML = opts.map(opt => {
-          const act = state.stageFilter === opt;
+          const act = state.gearRarity === opt;
           const cls = act
             ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
             : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
-          return `<button type="button" data-stage="${escapeHtml(opt)}" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition ${cls}">${escapeHtml(opt === 'all' ? '全部' : opt)}</button>`;
+          return `<button type="button" data-rarity="${escapeHtml(opt)}" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition ${cls}">${escapeHtml(opt === 'all' ? '全部稀有度' : opt)}</button>`;
         }).join('');
 
-        container.querySelectorAll('[data-stage]').forEach(btn => {
+        container.querySelectorAll('[data-rarity]').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.stageFilter = btn.dataset.stage;
-            renderStageFilters(b);
-            renderActiveTab(b);
+            state.gearRarity = btn.dataset.rarity;
+            renderGearRarityFilters(b);
+            renderGear(b);
           });
         });
       }
@@ -438,7 +484,17 @@
           return;
         }
 
+        const tipHtml = b.beginnerGemTip ? `
+          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 sm:p-4 space-y-1.5">
+            <div class="text-xs sm:text-sm font-bold tone-emerald">${escapeHtml(b.beginnerGemTip.title)}</div>
+            <ul class="space-y-1 text-xs text-[var(--foreground)] leading-relaxed pl-4 list-disc m-0">
+              ${(b.beginnerGemTip.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : '';
+
         el.innerHTML = `
+          ${tipHtml}
           <div class="text-xs text-[var(--muted-foreground)] px-1">
             點擊任一組連線圖中的 <strong class="text-[var(--foreground)]">主技能或輔助寶石圖示</strong>，下方會直接顯示這顆寶石的功能與連線目的。
           </div>
@@ -518,11 +574,15 @@
       function renderGear(b) {
         const q = state.contentQuery.trim().toLowerCase();
         const rows = (b.gear || []).filter(g => {
-          if (state.stageFilter !== 'all' && g.rarity !== state.stageFilter) return false;
+          if (state.gearRarity !== 'all' && g.rarity !== state.gearRarity) return false;
           if (!q) return true;
           const hay = [g.slot, g.item, g.rarity, g.early, g.mid, g.end, ...(g.shortMods || [])].join(' ').toLowerCase();
           return hay.includes(q);
         });
+
+        const activeStep = state.stageFilter === '前期' ? 'early'
+          : (state.stageFilter === '中期' || state.stageFilter === '過渡') ? 'mid'
+          : state.stageFilter === '終局' ? 'end' : '';
 
         const el = document.getElementById('tab-gear');
         if (!rows.length) {
@@ -563,19 +623,19 @@
                     ${(g.shortMods || []).map(m => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--muted)] border border-[var(--border)] text-[var(--foreground)]">${escapeHtml(m)}</span>`).join('')}
                   </div>
 
-                  <!-- 三格過渡路徑：前期 → 中期 → 終局 -->
+                  <!-- 三格過渡路徑：前期 → 中期 → 終局（依全域階段自動高亮） -->
                   <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px]">
-                    <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-2 py-1.5">
+                    <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5 ${activeStep === 'early' ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-[var(--border)]'}">
                       <div class="font-bold tone-emerald">前期</div>
-                      <div class="text-[var(--muted-foreground)] leading-tight mt-0.5">${escapeHtml(g.early || '-')}</div>
+                      <div class="${activeStep === 'early' ? 'text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'} leading-tight mt-0.5">${escapeHtml(g.early || '-')}</div>
                     </div>
-                    <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-2 py-1.5">
+                    <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5 ${activeStep === 'mid' ? 'border-sky-500 ring-1 ring-sky-500/40' : 'border-[var(--border)]'}">
                       <div class="font-bold tone-sky">過渡</div>
-                      <div class="text-[var(--muted-foreground)] leading-tight mt-0.5">${escapeHtml(g.mid || '-')}</div>
+                      <div class="${activeStep === 'mid' ? 'text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'} leading-tight mt-0.5">${escapeHtml(g.mid || '-')}</div>
                     </div>
-                    <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-2 py-1.5">
+                    <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5 ${activeStep === 'end' ? 'border-violet-500 ring-1 ring-violet-500/40' : 'border-[var(--border)]'}">
                       <div class="font-bold tone-violet">終局</div>
-                      <div class="text-[var(--muted-foreground)] leading-tight mt-0.5">${escapeHtml(g.end || '-')}</div>
+                      <div class="${activeStep === 'end' ? 'text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'} leading-tight mt-0.5">${escapeHtml(g.end || '-')}</div>
                     </div>
                   </div>
                 </article>
@@ -692,8 +752,9 @@
         const b = getActiveBuild();
         renderBuildSwitcher();
         renderBuildHero(b);
+        renderGlobalStageFilters(b);
         renderTabs();
-        renderStageFilters(b);
+        renderGearRarityFilters(b);
         renderActiveTab(b);
       }
 
@@ -710,10 +771,9 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.tab = btn.dataset.tab;
-          state.stageFilter = 'all';
           renderTabs();
           const b = getActiveBuild();
-          renderStageFilters(b);
+          renderGearRarityFilters(b);
           renderActiveTab(b);
         });
       });
