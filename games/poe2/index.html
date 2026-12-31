@@ -145,11 +145,77 @@
           <strong class="tone-amber">必看提醒：</strong><span>{{ activeBuild.warning }}</span>
         </div>
 
-        <!-- Combo Bar -->
-        <div v-if="activeBuild.comboSteps && activeBuild.comboSteps.length" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
-          <div class="text-[11px] font-bold text-[var(--muted-foreground)]">實戰輸出連招順序</div>
+        <!-- Scorecard: Budget + 4-Metric Bars + Pros/Cons + Breakpoints -->
+        <div v-if="activeBuild.scorecard" class="space-y-3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <!-- Ratings & Budget -->
+            <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="text-[11px] font-bold text-[var(--foreground)]">流派體檢評分</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/10 tone-amber">{{ activeBuild.scorecard.budget }}</span>
+              </div>
+              <div class="space-y-1.5">
+                <div v-for="rt in activeBuild.scorecard.ratings" :key="rt.label" class="flex items-center gap-2 text-xs">
+                  <span class="w-16 shrink-0 text-[11px] text-[var(--muted-foreground)]">{{ rt.label }}</span>
+                  <div class="flex-1 flex gap-1">
+                    <span v-for="n in 5" :key="n" class="h-2 flex-1 rounded-sm" :class="n <= rt.score ? 'bg-[var(--primary)]' : 'bg-[var(--secondary)]'"></span>
+                  </div>
+                  <span class="w-7 text-right text-[11px] font-mono font-bold text-[var(--foreground)]">{{ rt.score }}/5</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pros & Cons -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3 space-y-1">
+                <div class="text-[11px] font-bold tone-emerald">優點・適合誰</div>
+                <ul class="space-y-1 text-[11px] text-[var(--foreground)] leading-snug pl-4 list-disc m-0">
+                  <li v-for="(p, i) in activeBuild.scorecard.pros" :key="i">{{ p }}</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-rose-500/30 bg-rose-500/5 p-3 space-y-1">
+                <div class="text-[11px] font-bold tone-rose">缺點・避坑提醒</div>
+                <ul class="space-y-1 text-[11px] text-[var(--foreground)] leading-snug pl-4 list-disc m-0">
+                  <li v-for="(c, i) in activeBuild.scorecard.cons" :key="i">{{ c }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hard Breakpoints + Weapon Swap -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            <div v-for="bp in activeBuild.scorecard.breakpoints" :key="bp.label" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] text-[var(--muted-foreground)]">{{ bp.label }}</span>
+                <span class="text-xs font-bold tone-sky">{{ bp.target }}</span>
+              </div>
+              <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5 leading-snug">{{ bp.note }}</div>
+            </div>
+          </div>
+
+          <div v-if="activeBuild.scorecard.weaponSwap" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <span class="font-bold tone-emerald">武器組 I：</span>
+              <span class="text-[var(--foreground)]">{{ activeBuild.scorecard.weaponSwap.set1 }}</span>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <span class="font-bold tone-amber">武器組 II：</span>
+              <span class="text-[var(--foreground)]">{{ activeBuild.scorecard.weaponSwap.set2 }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combo Bar (Mapping vs Bossing Toggle) -->
+        <div v-if="activeComboSteps.length" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-[11px] font-bold text-[var(--muted-foreground)]">實戰輸出連招順序</div>
+            <div v-if="activeBuild.bossComboSteps && activeBuild.bossComboSteps.length" class="flex items-center gap-1">
+              <button type="button" @click="comboMode = 'map'" :class="comboMode === 'map' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'" class="px-2 py-0.5 rounded-lg border text-[11px] font-bold cursor-pointer">刷圖清怪</button>
+              <button type="button" @click="comboMode = 'boss'" :class="comboMode === 'boss' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)]'" class="px-2 py-0.5 rounded-lg border text-[11px] font-bold cursor-pointer">打王爆發</button>
+            </div>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
-            <template v-for="(step, i) in activeBuild.comboSteps" :key="step.skill">
+            <template v-for="(step, i) in activeComboSteps" :key="comboMode + step.skill + i">
               <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)]">
                 <img v-if="getIcon(step.skill)" :src="getIcon(step.skill)" :alt="step.skill" referrerpolicy="no-referrer" class="w-7 h-7 object-contain" />
                 <span v-else class="w-7 h-7 rounded-lg bg-[var(--secondary)] flex items-center justify-center text-[10px] font-bold text-[var(--muted-foreground)]">{{ step.skill.slice(0, 2) }}</span>
@@ -158,7 +224,7 @@
                   <div class="text-[10px] text-[var(--muted-foreground)]">{{ step.label }}</div>
                 </div>
               </div>
-              <span v-if="i < activeBuild.comboSteps.length - 1" class="text-xs font-bold tone-sky">→</span>
+              <span v-if="i < activeComboSteps.length - 1" class="text-xs font-bold tone-sky">→</span>
             </template>
           </div>
         </div>
@@ -197,7 +263,7 @@
       </div>
 
       <!-- In-Tab Search / Sub-filter -->
-      <div v-if="activeTab !== 'ascendancy'" class="flex flex-col sm:flex-row sm:items-center gap-2">
+      <div v-if="activeTab !== 'ascendancy' && activeTab !== 'faq'" class="flex flex-col sm:flex-row sm:items-center gap-2">
         <input v-model="contentQuery" type="search" placeholder="搜尋技能、輔助、裝備、詞綴或步驟..."
           class="flex-1 max-w-md px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
         <div v-if="activeTab === 'gear'" class="flex flex-wrap items-center gap-1.5">
@@ -287,6 +353,22 @@
 
       <!-- TAB 2: Visual Gear & Transition Cards -->
       <section v-show="activeTab === 'gear'" class="space-y-3">
+        <!-- One-Click Copy Vendor Regex (Raxxanterax style) -->
+        <div v-if="activeBuild.scorecard && activeBuild.scorecard.vendorRegex" class="rounded-2xl border border-sky-500/35 bg-sky-500/5 p-3.5 space-y-2">
+          <div class="text-xs font-bold tone-sky">一鍵複製 NPC 商店篩選關鍵字（直接貼到遊戲內商店搜尋欄，馬上高亮好裝備）</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div v-for="vr in activeBuild.scorecard.vendorRegex" :key="vr.label" class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-[var(--foreground)]">{{ vr.label }}</div>
+                <code class="text-[11px] text-[var(--muted-foreground)] break-all">{{ vr.regex }}</code>
+              </div>
+              <button type="button" @click="copyRegex(vr.regex)" class="shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-[11px] font-bold text-[var(--foreground)] cursor-pointer">
+                {{ copiedText === vr.regex ? '已複製' : '複製' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div v-if="!filteredGear.length" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的裝備項目。</div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <article v-for="g in filteredGear" :key="g.slot + g.item" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-3 flex flex-col justify-between">
@@ -301,12 +383,18 @@
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">{{ g.slot }}</span>
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border"
                     :class="g.rarity === '傳奇' ? 'border-amber-500/45 bg-amber-500/10 tone-amber' : 'border-sky-500/40 bg-sky-500/10 tone-sky'">{{ g.rarity }}</span>
+                  <span v-if="g.tierTag" class="text-[10px] font-bold px-1.5 py-0.5 rounded border"
+                    :class="g.tierTag.includes('必買') ? 'border-rose-500/45 bg-rose-500/10 tone-rose' : 'border-violet-500/40 bg-violet-500/10 tone-violet'">{{ g.tierTag }}</span>
                 </div>
                 <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">{{ g.item }}</h3>
               </div>
             </div>
             <div class="flex flex-wrap gap-1">
               <span v-for="m in (g.shortMods || [])" :key="m" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--muted)] border border-[var(--border)] text-[var(--foreground)]">{{ m }}</span>
+            </div>
+            <div v-if="g.budgetAlt" class="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-2.5 py-1.5 text-[11px]">
+              <span class="font-bold tone-emerald">平替方案：</span>
+              <span class="text-[var(--foreground)]">{{ g.budgetAlt }}</span>
             </div>
             <div class="grid grid-cols-3 gap-1.5 pt-1 text-[10px]">
               <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5" :class="gearHighlight === 'early' ? 'border-emerald-500 ring-1 ring-emerald-500/40' : 'border-[var(--border)]'">
@@ -328,6 +416,12 @@
 
       <!-- TAB 3: 1-100 Leveling Roadmap -->
       <section v-show="activeTab === 'roadmap'" class="space-y-4">
+        <div v-if="activeBuild.scorecard && activeBuild.scorecard.swapTrigger" class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 space-y-2">
+          <div class="text-xs sm:text-sm font-bold tone-amber">轉型門檻檢查：{{ activeBuild.scorecard.swapTrigger.title }}</div>
+          <ul class="space-y-1 text-xs text-[var(--foreground)] leading-relaxed pl-4 list-disc m-0">
+            <li v-for="(cond, idx) in activeBuild.scorecard.swapTrigger.conditions" :key="idx">{{ cond }}</li>
+          </ul>
+        </div>
         <div v-if="!filteredRoadmap.length" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的階段。</div>
         <article v-for="p in filteredRoadmap" :key="p.id" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -395,6 +489,22 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+      <!-- TAB 5: Troubleshooting & FAQ (Zizaran / Palsteron / Bahamut style) -->
+      <section v-show="activeTab === 'faq'" class="space-y-3">
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">常見卡關除錯 / 為什麼一直暴斃？FAQ</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">整理自新手最常卡關的缺魔、精魂不足、轉型失敗、買不起追夢裝與試煉避坑解法。</p>
+          </div>
+          <div v-if="activeBuild.scorecard && activeBuild.scorecard.faq" class="space-y-2">
+            <details v-for="(item, idx) in activeBuild.scorecard.faq" :key="idx" :open="idx === 0"
+              class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
+              <summary class="cursor-pointer font-bold text-xs sm:text-sm text-[var(--foreground)]">{{ item.q }}</summary>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed mt-2 mb-0">{{ item.a }}</p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
@@ -978,9 +1088,11 @@
 
         const activeBuildId = ref(builds.some(b => b.id === initBuild) ? initBuild : (builds[0]?.id || ''));
         const buildQuery = ref('');
-        const activeTab = ref(['skills', 'gear', 'roadmap', 'ascendancy'].includes(initTab) ? initTab : 'skills');
+        const activeTab = ref(['skills', 'gear', 'roadmap', 'ascendancy', 'faq'].includes(initTab) ? initTab : 'skills');
         const contentQuery = ref('');
         const gearRarity = ref('all');
+        const comboMode = ref('map');
+        const copiedText = ref('');
         const isLight = ref(document.documentElement.classList.contains('light'));
         const selectedGems = reactive({});
 
@@ -1009,7 +1121,8 @@
           { key: 'skills', label: '互動技能連線圖' },
           { key: 'gear', label: '配裝與過渡圖卡' },
           { key: 'roadmap', label: '1～100 等路線' },
-          { key: 'ascendancy', label: '昇華・天賦樹・支線' }
+          { key: 'ascendancy', label: '昇華・天賦樹・支線' },
+          { key: 'faq', label: '卡關除錯 / FAQ' }
         ];
 
         const filteredBuilds = computed(() => {
@@ -1021,6 +1134,23 @@
         });
 
         const activeBuild = computed(() => builds.find(b => b.id === activeBuildId.value) || builds[0]);
+
+        const activeComboSteps = computed(() => {
+          if (comboMode.value === 'boss' && activeBuild.value?.bossComboSteps?.length) return activeBuild.value.bossComboSteps;
+          return activeBuild.value?.comboSteps || [];
+        });
+
+        async function copyRegex(text) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+          }
+          copiedText.value = text;
+          setTimeout(() => { if (copiedText.value === text) copiedText.value = ''; }, 1800);
+        }
 
         const progressStats = computed(() => {
           let total = 0, done = 0;
@@ -1130,9 +1260,9 @@
         }
 
         return {
-          meta, activeBuildId, buildQuery, activeTab, contentQuery, gearRarity, isLight, stageFilter, selectedGems, progress,
-          stageOptions, tabs, filteredBuilds, activeBuild, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
-          getIcon, getSelectedGem, getGemDetail, accentBadge, stageBadge, selectBuild, setTab, setStageFilter, toggleCheck, resetProgress, phaseDoneCount, toggleTheme
+          meta, activeBuildId, buildQuery, activeTab, contentQuery, gearRarity, comboMode, copiedText, isLight, stageFilter, selectedGems, progress,
+          stageOptions, tabs, filteredBuilds, activeBuild, activeComboSteps, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
+          getIcon, getSelectedGem, getGemDetail, accentBadge, stageBadge, selectBuild, setTab, setStageFilter, toggleCheck, resetProgress, phaseDoneCount, toggleTheme, copyRegex
         };
       }
     });

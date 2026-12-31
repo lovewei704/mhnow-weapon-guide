@@ -187,6 +187,59 @@ window.POE2_BUILDS = [
       { skill: "冰霜新星", label: "清圖＋冰凍" },
       { skill: "彗星", label: "異常自動觸發轟炸" }
     ],
+    bossComboSteps: [
+      { skill: "寒霜爆", label: "王腳下先降冰抗" },
+      { skill: "冰牆", label: "圍王引爆疊異常" },
+      { skill: "迸裂", label: "收割冰凍產痕跡" },
+      { skill: "彗星", label: "連續觸發單體爆發" }
+    ],
+    scorecard: {
+      budget: "開荒 0E → 啟動 15E → 轉 CI 3D → 畢業 40D+",
+      ratings: [
+        { label: "清圖速度", score: 4 },
+        { label: "打王爆發", score: 5 },
+        { label: "生存硬度", score: 5 },
+        { label: "新手友善", score: 4 }
+      ],
+      pros: [
+        "冰凍＋時空減速雙控場，拓荒跟高階圖容錯率極高",
+        "終局 CI 直接免疫混沌與流血，不怕毒地板秒殺",
+        "異常觸發彗星視覺爽度高、單體與群怪通吃"
+      ],
+      cons: [
+        "精魂需求高（終局 186），過渡期胸甲與項鍊要特別挑",
+        "護盾未達標前絕不能硬點 CI，轉型有明確門檻",
+        "法術迴響與觸發初期較吃魔力回復"
+      ],
+      breakpoints: [
+        { label: "三元素抗性", target: "75% 滿抗", note: "第三章起必達，免得被秒" },
+        { label: "精魂門檻", target: "150～186", note: "胸甲＋項鍊湊出異常觸發＋瀆神" },
+        { label: "轉 CI 護盾線", target: "ES 3,000+", note: "未達標前維持生命＋ES 過渡" },
+        { label: "武器優先", target: "+法術等級", note: "比純 % 法傷提升更有感" }
+      ],
+      weaponSwap: {
+        set1: "主手極寒長杖（+法術等級、冰凍裂片、主力輸出）",
+        set2: "無需副套武器（單長杖全自動循環，操作簡單）"
+      },
+      vendorRegex: [
+        { label: "前期商店找「好長杖」", regex: "法術技能|冰冷|施法速度|法術傷害" },
+        { label: "前期商店找「跑速鞋／防具」", regex: "移動速度|能量護盾|最大生命|抗性" }
+      ],
+      swapTrigger: {
+        title: "什麼時候才能轉「異靈之體 (CI) ＋ 異常觸發彗星」？",
+        conditions: [
+          "全身純能量護盾（頭／衣／鞋）到位，脫離血量後總 ES 至少達 2,800～3,000+",
+          "精魂上限達 150+（能同時開「元素異常狀態時施放」＋回魔或減速光環）",
+          "魔力回復穩住（拿到「拉維安加之泉」或天賦＋魔力痕跡不會放兩招就乾）"
+        ]
+      },
+      faq: [
+        { q: "為什麼前期放幾招冰霜新星就沒魔？", a: "先開「魔力痕跡」（第一顆精魂寶石），冰霜新星連「秘能波動」，章節支線選「明晰之劇毒藥水（+25% 魔力回復）」，中期買到拉維安加之泉就徹底解放。" },
+        { q: "為什麼我打王一直暴斃？", a: "先檢查 3 件事：① 火冰電三抗有沒有 75%？② 是不是護盾還沒 3,000 就偷點了「異靈之體 (CI)」？③ 第一、二次昇華務必先拿「巔峰時刻（減速 20%）」與「迷蹤形態（延遲結算防秒殺）」。" },
+        { q: "買不起信仰棱鏡／蒼白君主／水井之心怎麼辦？", a: "這三顆都是終局追夢珠寶，完全不是啟動必需品！過渡期插 1～5E 的「+最大能量護盾＋範圍效果」稀有藍寶石就能順刷高階圖。" },
+        { q: "絲克瑪試煉（榮譽值）好難過怎麼辦？", a: "冰牆直接放在通道口擋遠程怪＋巔峰時刻 20% 減速＋冰霜新星控場，幾乎不會掉榮譽值；打王前先貼寒霜爆再繞圈丟冰牆即可。" }
+      ]
+    },
     stats: [
       { label: "生命", value: "1", note: "CI 異靈之體" },
       { label: "能量護盾", value: "4,380", note: "充能 547/秒" },
@@ -322,6 +375,8 @@ window.POE2_BUILDS = [
         slot: "手套",
         item: "馬雷葛蘿的血染手套",
         rarity: "傳奇",
+        tierTag: "進階推薦",
+        budgetAlt: "抗性＋生命＋ES 稀有手套",
         icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9NYWxpZ2Fyb3NWaXJ0dW9zaXR5IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/08f6808733/MaligarosVirtuosity.png",
         shortMods: ["暴傷固定 250%", "冰穿 12%", "+30% 暴擊率", "柯戈的邪眼"],
         early: "抗性 + 生命 ES 手",
@@ -382,6 +437,8 @@ window.POE2_BUILDS = [
         slot: "魔力藥劑",
         item: "拉維安加之泉",
         rarity: "傳奇",
+        tierTag: "高性價比必買",
+        budgetAlt: "高階回復魔力藥劑＋魔力痕跡",
         icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9MYXZpYW5nYXNTcGlyaXQiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/ef79cd6b0d/LaviangasSpirit.png",
         shortMods: ["常駐回魔", "每2秒回51", "免手動喝"],
         early: "一般最高階藍水",
@@ -402,6 +459,8 @@ window.POE2_BUILDS = [
         slot: "核心珠寶",
         item: "信仰棱鏡 / 蒼白君主 / 水井之心",
         rarity: "傳奇",
+        tierTag: "終局追夢選配",
+        budgetAlt: "1～5E 稀有藍寶石（+ES／範圍）",
         icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png",
         shortMods: ["冰霜新星 +2", "冰冷技能 +1", "無視敵冰抗", "+18% ES 藍寶"],
         early: "隨便放 ES/抗性",
@@ -462,6 +521,59 @@ window.POE2_BUILDS = [
       { skill: "夜刃", label: "自動觸發補傷" },
       { skill: "潛影撤離", label: "提取穿刺收割" }
     ],
+    bossComboSteps: [
+      { skill: "蝠翼薄霧", label: "切武器組 II 疊穿刺" },
+      { skill: "暗影斗篷", label: "進潛行等爆發窗" },
+      { skill: "匕首刺擊", label: "偷襲必冰凍 5 層穿刺" },
+      { skill: "潛影撤離", label: "一次提取收割＋禁療" }
+    ],
+    scorecard: {
+      budget: "開荒 0E → 核心匕首 20E → 進階 8D → 魔血畢業 80D+",
+      ratings: [
+        { label: "清圖速度", score: 5 },
+        { label: "打王爆發", score: 5 },
+        { label: "生存硬度", score: 4 },
+        { label: "新手友善", score: 3 }
+      ],
+      pros: [
+        "171% 高跑速＋暗影斗篷擊殺重置，刷圖節奏極快極帥",
+        "閃避 64%＋偏斜 54%＋替死鬼 20% 分傷，機體意外地硬",
+        "寒冬嚙蝕「偷襲必冰凍＋5 層穿刺」機制連動爆發力驚人"
+      ],
+      cons: [
+        "近戰操作流，站著硬吃王招容易暴斃，需練翻滾與節奏",
+        "進終局前需存錢買核心主手傳奇「寒冬嚙蝕」啟動質變",
+        "參考角色含魔血 (Mageblood) 等天價追夢裝，過渡裝要分清"
+      ],
+      breakpoints: [
+        { label: "四系抗性", target: "火冰電混 75%", note: "近戰貼臉必備，混抗中期開始補" },
+        { label: "精魂門檻", target: "150 精魂", note: "開滿冰霜之捷＋鬼魂之舞＋風魔舞者" },
+        { label: "核心啟動裝", target: "寒冬嚙蝕", note: "沒買到前先用高物傷雙匕首過渡" },
+        { label: "胸甲關鍵詞", target: "閃避轉偏斜", note: "生存面從脆皮變硬漢的分水嶺" }
+      ],
+      weaponSwap: {
+        set1: "主手「寒冬嚙蝕」＋副手高 DPS 稀有匕首（刷圖清怪＋偷襲冰凍）",
+        set2: "「貝爾蒙德之災」（打王切換放蝠翼薄霧疊穿刺、提取回血並禁療）"
+      },
+      vendorRegex: [
+        { label: "前期商店找「高傷匕首」", regex: "物理傷害|攻擊速度|暴擊|攻擊技能" },
+        { label: "前期商店找「跑速鞋／閃避裝」", regex: "移動速度|閃避|最大生命|抗性" }
+      ],
+      swapTrigger: {
+        title: "什麼時候才轉「寒冬嚙蝕冰凍穿刺」完全體？",
+        conditions: [
+          "已買到主手傳奇「寒冬嚙蝕（Winter's Bite）」，且副手有一把高物理 DPS 匕首",
+          "已切出 Tier VII「潛影撤離」並開啟「冰霜之捷」",
+          "完成第 2 次昇華拿到「完美犯罪（替死鬼分傷）」，三抗達 75%"
+        ]
+      },
+      faq: [
+        { q: "剛開局切輔助石，為什麼找不到攻略寫的「疾速攻擊 II / 近身戰 II」？", a: "因為你現在手上的是 Tier I 輔助石！近身戰 I 要 Tier III、疾速攻擊 II 要 Tier IV、近身戰 II 要 Tier V 才會亮。前期先點「建議項目」裡的『弱點感知』或『穿刺利刃 I』，或切右上角『全部有效』找其他輔助。" },
+        { q: "買不起「魔血 (Mageblood)」跟「蒼白君主」能玩嗎？", a: "完全可以！魔血只是終局夢想裝，95% 的強度來自『寒冬嚙蝕＋高閃避偏斜胸甲＋昇華替死鬼』。腰帶用 5E 買一條「高生命＋雙抗＋2 護符欄」黃裝就非常夠打高階圖。" },
+        { q: "近戰貼臉打王一直死怎麼辦？", a: "不要貪刀硬站！流程是：暗影斗篷進潛行 → 偷襲打一套 → 立刻翻滾拉開等冷卻，同時確認「鬼魂之舞」與「風魔舞者」有按 G 開起來。" },
+        { q: "為什麼開局不能自動雙持兩把匕首？", a: "PoE 2 預設會開啟自動裝備單手。進設定 → 遊戲玩法，把「自動裝備（Auto-Equip）」關掉，撿到第二把匕首手動拉進副手格即可。" }
+      ]
+    },
     stats: [
       { label: "生命", value: "2,538", note: "替死鬼分傷 20%" },
       { label: "ES / 符文保護", value: "600 / 174", note: "鬼魂之舞回充" },
@@ -562,6 +674,8 @@ window.POE2_BUILDS = [
         slot: "主手武器",
         item: "寒冬嚙蝕｜符鍛玻璃利片",
         rarity: "傳奇",
+        tierTag: "核心必買",
+        budgetAlt: "未買到前用高物理 DPS 稀有匕首",
         icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvTmV2ZXJtZWx0IiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a5a4d70a8e/Nevermelt.png",
         shortMods: ["偷襲必冰凍", "穿刺 5 次", "冰傷算穿刺", "+8% 技速符文"],
         early: "高物傷稀有匕首",
@@ -662,6 +776,8 @@ window.POE2_BUILDS = [
         slot: "腰帶",
         item: "魔血｜實用腰帶",
         rarity: "傳奇",
+        tierTag: "終局追夢選配",
+        budgetAlt: "高生命＋雙抗＋2 護符欄稀有腰帶",
         icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NYWdlYmxvb2QiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/79ac3ce7d3/Mageblood.png",
         shortMods: ["2 護符欄", "20% 藥劑瞬回", "四遺物放大"],
         early: "生命 + 抗性腰帶",
