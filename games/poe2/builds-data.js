@@ -11,9 +11,9 @@ window.POE2_META = {
 };
 
 window.POE2_ICONS = {
-  // Ascendancy Portraits
-  "時空幻術師": "https://assets.poe.ninja/poe2/classes/chronomancer.webp",
-  "潛伏者": "https://assets.poe.ninja/poe2/classes/infiltrator.webp",
+  // Ascendancy Portraits (stored locally to avoid external hotlink blocking)
+  "時空幻術師": "./assets/chronomancer.webp",
+  "潛伏者": "./assets/infiltrator.webp",
 
   // Skills & Triggers (Chronomancer)
   "元素異常狀態時施放": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQ2FzdG9uRnJlZXplU2hvY2tJZ25pdGVNZXRhU2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/00e4f6ef2c/CastonFreezeShockIgniteMetaSkillGem.png",

@@ -784,7 +784,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 ${orderSteps.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'} gap-2">
                   ${orderSteps.map((s, idx) => `
                     <button type="button" data-tree-step="${idx}"
-                      class="tree-step-btn text-left rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 cursor-pointer space-y-1 transition">
+                      class="tree-step-btn min-w-0 w-full text-left rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] p-3 cursor-pointer space-y-1 transition">
                       <div class="flex items-center gap-1.5">
                         <span class="w-5 h-5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[11px] font-bold flex items-center justify-center shrink-0">${escapeHtml(s.step)}</span>
                         <span class="text-[10px] font-bold tone-sky">${escapeHtml(s.level)}</span>
