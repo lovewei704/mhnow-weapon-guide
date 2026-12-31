@@ -102,7 +102,7 @@
       "updatedAt": "2026-12-31",
       "entry": "./games/poe2/index.html",
       "accent": "emerald",
-      "icon": "",
+      "icon": "https://assets.poe.ninja/poe2/classes/chronomancer.webp",
       "description": "台港澳服繁中用語，支援多流派擴充架構。收錄 1～100 等分段升級路線、本地進度勾選、技能連線、配裝過渡、昇華順序與即時關鍵字搜尋（首波收錄時空冰杖 CI 與潛伏雙匕首）。",
       "tags": [
         "1.0 對應",
