@@ -723,8 +723,8 @@
           }
 
           // 1. Draw base edges
-          ctx.lineWidth = Math.max(0.8, cam.value.scale * 26);
-          ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+          ctx.lineWidth = Math.max(0.8, cam.value.scale * 16);
+          ctx.strokeStyle = 'rgba(120, 134, 156, 0.36)';
           ctx.beginPath();
           for (const [a, b] of baseData.value.edges) {
             const na = baseData.value.nodes[a], nb = baseData.value.nodes[b];
@@ -736,7 +736,7 @@
           }
           ctx.stroke();
 
-          // 2. Draw allocated edges brightly (PoE glow style)
+          // 2. Draw allocated edges brightly (PoE sleek glow style)
           for (const [a, b] of baseData.value.edges) {
             const ma = alloc[a], mb = alloc[b];
             if (!ma || !mb) continue;
@@ -745,13 +745,15 @@
             if (ascFilter ? (na.a !== ascFilter || nb.a !== ascFilter) : (na.a || nb.a)) continue;
             const pa = w2s(na.x, na.y, w, h), pb = w2s(nb.x, nb.y, w, h);
             ctx.strokeStyle = ma.step >= mb.step ? ma.color : mb.color;
-            ctx.lineWidth = Math.max(2.6, cam.value.scale * 64);
+            ctx.lineWidth = Math.max(2.2, cam.value.scale * 34);
             ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
           }
 
-          // 3. Draw nodes with OFFICIAL GGG SPRITE ICONS + FRAMES
+          // 3. Draw nodes with EXACT GGG SPRITE DIMENSIONS (scale 0.5 => px == world radius, zero overlap!)
           const useSprites = cam.value.scale > 0.032 && sprites.activeImg && sprites.disImg;
+          const labelQueue = [];
+
           for (const id of Object.keys(baseData.value.nodes)) {
             const n = baseData.value.nodes[id];
             if (ascFilter ? n.a !== ascFilter : !!n.a) continue;
@@ -766,8 +768,15 @@
               (n.s || []).some(s => s.toLowerCase().includes(q)) ||
               (zh?.stats || []).some(s => s.toLowerCase().includes(q))
             );
-            const worldR = n.t === 2 ? 175 : n.t === 1 ? 132 : n.t === 3 ? 115 : n.t === 5 ? 140 : 88;
-            const r = Math.max(n.t >= 1 ? 4 : 2.2, worldR * cam.value.scale);
+
+            // Official GGG world radii (from skills.json / frame.json scale=0.5)
+            const iconWorldR = n.t === 2 ? 68 : n.t === 1 ? 49 : n.t === 3 ? 42 : n.t === 5 ? 64 : 34;
+            const frameWorldR = ascFilter
+              ? (n.t === 1 ? 82 : 62)
+              : (n.t === 2 ? 105 : n.t === 1 ? 74 : n.t === 3 ? 68 : n.t === 5 ? 74 : 50);
+
+            const r = Math.max(n.t >= 1 ? 3.2 : 1.8, iconWorldR * cam.value.scale);
+            const frR = Math.max(n.t >= 1 ? 4.4 : 2.5, frameWorldR * cam.value.scale);
 
             if (useSprites && n.t !== 5) {
               const skFrame = getSkillFrame(n, !!(m || isHovered || isMatch));
@@ -775,39 +784,38 @@
               if (skFrame && skImg) {
                 ctx.save();
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, r * 0.92, 0, Math.PI * 2);
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
                 ctx.clip();
                 ctx.drawImage(skImg, skFrame.x, skFrame.y, skFrame.w, skFrame.h, p.x - r, p.y - r, r * 2, r * 2);
                 ctx.restore();
               } else {
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
-                ctx.fillStyle = m ? m.color : '#222b3a';
+                ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                ctx.fillStyle = m ? m.color : '#1b2230';
                 ctx.fill();
               }
 
-              // Official ornate frame ring
+              // Official ornate frame ring (exact GGG proportions)
               const ringFrame = getRingFrame(n, !!m, !!ascFilter);
               if (ringFrame && sprites.frameImg) {
-                const frR = r * (n.t === 2 ? 1.38 : n.t === 1 ? 1.36 : 1.24);
                 ctx.drawImage(sprites.frameImg, ringFrame.x, ringFrame.y, ringFrame.w, ringFrame.h, p.x - frR, p.y - frR, frR * 2, frR * 2);
               }
 
               // Step highlight ring / search ring
               if (isMatch) {
-                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.38, 0, Math.PI * 2);
-                ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3; ctx.stroke();
+                ctx.beginPath(); ctx.arc(p.x, p.y, frR * 1.08, 0, Math.PI * 2);
+                ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.5; ctx.stroke();
               } else if (m) {
-                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.18, 0, Math.PI * 2);
-                ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(2, cam.value.scale * 24); ctx.stroke();
+                ctx.beginPath(); ctx.arc(p.x, p.y, frR * 0.96, 0, Math.PI * 2);
+                ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(1.8, cam.value.scale * 16); ctx.stroke();
               } else if (isHovered) {
-                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.22, 0, Math.PI * 2);
+                ctx.beginPath(); ctx.arc(p.x, p.y, frR * 1.04, 0, Math.PI * 2);
                 ctx.strokeStyle = '#e8d5b0'; ctx.lineWidth = 2; ctx.stroke();
               }
             } else {
               // Fast geometric fallback when zoomed far out
               ctx.beginPath();
-              ctx.arc(p.x, p.y, r + (m ? 1.2 : 0), 0, Math.PI * 2);
+              ctx.arc(p.x, p.y, Math.max(1.8, r * 1.15) + (m ? 1.0 : 0), 0, Math.PI * 2);
               if (isMatch) {
                 ctx.fillStyle = '#fb7185'; ctx.fill();
                 ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
@@ -820,14 +828,43 @@
               }
             }
 
-            if ((n.t === 2 || n.t === 1 || (ascFilter && n.n)) && (cam.value.scale > 0.085 || (m && cam.value.scale > 0.055) || (isMatch && cam.value.scale > 0.04))) {
-              ctx.font = (m || n.t === 2 ? '700 ' : '500 ') + '11px "Noto Sans TC", system-ui, sans-serif';
-              ctx.textAlign = 'center';
-              ctx.fillStyle = 'rgba(0,0,0,0.85)';
-              ctx.fillText(displayNodeName(id, n.n), p.x + 1, p.y - r * 1.38 - 4);
-              ctx.fillStyle = isMatch ? '#fda4af' : (m ? '#f8fafc' : 'rgba(226,232,240,0.82)');
-              ctx.fillText(displayNodeName(id, n.n), p.x, p.y - r * 1.38 - 5);
+            // Queue clean non-overlapping labels ONLY for allocated keystones/notables or search matches
+            const shouldLabel = isMatch || (m && (n.t === 1 || n.t === 2) && cam.value.scale > 0.055);
+            if (shouldLabel && n.n) {
+              labelQueue.push({
+                text: displayNodeName(id, n.n),
+                x: p.x,
+                y: p.y - frR - 6,
+                priority: isMatch ? 3 : (n.t === 2 ? 2 : 1),
+                color: isMatch ? '#fda4af' : '#f8fafc'
+              });
             }
+          }
+
+          // 4. Draw labels with 2D collision avoidance + crisp dark pill background
+          labelQueue.sort((a, b) => b.priority - a.priority);
+          const placed = [];
+          ctx.font = '700 11px "Noto Sans TC", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (const lb of labelQueue) {
+            const tw = ctx.measureText(lb.text).width + 10;
+            const th = 18;
+            const box = { x1: lb.x - tw / 2, y1: lb.y - th / 2, x2: lb.x + tw / 2, y2: lb.y + th / 2 };
+            // Avoid legend box in top-right corner
+            if (box.x2 > w - 165 && box.y1 < 120) continue;
+            const collides = placed.some(o => !(box.x2 < o.x1 - 4 || box.x1 > o.x2 + 4 || box.y2 < o.y1 - 3 || box.y1 > o.y2 + 3));
+            if (collides) continue;
+            placed.push(box);
+            ctx.fillStyle = 'rgba(7, 10, 16, 0.86)';
+            ctx.beginPath();
+            ctx.roundRect(box.x1, box.y1, tw, th, 4);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = lb.color;
+            ctx.fillText(lb.text, lb.x, lb.y + 0.5);
           }
         }
 
