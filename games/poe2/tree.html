@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 2 共用互動天賦樹（Vue 3 + Canvas 向量繪製）</title>
+  <meta name="description" content="基於官方 GGG poe2-skilltree-export JSON 與 Vue 3 + HTML5 Canvas 向量繪製的 PoE 2 共用互動天賦樹，支援多流派套用、分段上色、縮放拖曳與節點搜尋。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('mhn_guide_theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #0b0e14; --foreground: #f1f5f9; --card: #131823; --card-foreground: #f1f5f9;
+      --primary: #38bdf8; --primary-foreground: #0b0e14; --secondary: #1e2636; --secondary-foreground: #cbd5e1;
+      --muted: #181f2e; --muted-foreground: #94a3b8; --border: #263147;
+      --tone-amber: #fbbf24; --tone-emerald: #34d399; --tone-sky: #38bdf8; --tone-violet: #a78bfa;
+    }
+    html.light {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff; --card-foreground: #0f172a;
+      --primary: #0284c7; --primary-foreground: #ffffff; --secondary: #f1f5f9; --secondary-foreground: #334155;
+      --muted: #f1f5f9; --muted-foreground: #475569; --border: #cbd5e1;
+      --tone-amber: #b45309; --tone-emerald: #047857; --tone-sky: #0369a1; --tone-violet: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--background); color: var(--foreground); font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+    .canvas-wrap { position: relative; height: 62vh; min-height: 440px; max-height: 760px; background: #070a10; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+    .canvas-wrap:active { cursor: grabbing; }
+    .tone-sky { color: var(--tone-sky); }
+    .tone-emerald { color: var(--tone-emerald); }
+    .tone-amber { color: var(--tone-amber); }
+    .tone-violet { color: var(--tone-violet); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <nav class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="../../index.html" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] no-underline">← 總站</a>
+          <a :href="'./index.html?build=' + activeBuildId" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] no-underline">← 回攻略</a>
+          <span class="font-bold text-sm sm:text-base truncate">PoE 2 向量互動天賦樹（Vue 3 + Canvas）</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <select v-model="activeBuildId" @change="onBuildChange"
+            class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold text-[var(--foreground)]">
+            <option v-for="b in buildList" :key="b.id" :value="b.id">{{ b.name }}</option>
+          </select>
+          <button type="button" @click="toggleTheme"
+            class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer">
+            {{ isLight ? '深色模式' : '淺色模式' }}
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-4 space-y-3 flex-1">
+      <!-- Toolbar -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" @click="setViewMode('main')"
+            :class="viewMode === 'main' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'"
+            class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">主天賦樹</button>
+          <button type="button" @click="setViewMode('asc')"
+            :class="viewMode === 'asc' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]'"
+            class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">昇華天賦輪</button>
+          <span class="text-[11px] text-[var(--muted-foreground)] px-1">|</span>
+          <input v-model="searchQuery" @input="draw" type="search" placeholder="搜尋節點名稱／屬性（如 Cold, Shield, Blind）..."
+            class="w-56 sm:w-64 px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" @click="zoomBy(0.78)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold text-[var(--foreground)] cursor-pointer">-</button>
+          <span class="text-xs font-mono text-[var(--muted-foreground)] min-w-[46px] text-center">{{ Math.round(cam.scale * 1000) / 10 }}%</span>
+          <button type="button" @click="zoomBy(1.28)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold text-[var(--foreground)] cursor-pointer">+</button>
+          <button type="button" @click="fitView" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-bold text-[var(--foreground)] cursor-pointer">置中全景</button>
+          <button type="button" @click="focusAllocated" class="px-2.5 py-1 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky text-xs font-bold cursor-pointer">對焦已點路線</button>
+        </div>
+      </div>
+
+      <!-- Canvas Viewport -->
+      <div class="rounded-2xl border border-[var(--border)] overflow-hidden relative">
+        <div v-if="loading" class="canvas-wrap flex items-center justify-center text-sm text-slate-300">
+          正在載入官方 PoE 2 天賦樹 JSON（5,629 個節點）...
+        </div>
+        <div v-show="!loading" ref="wrap" class="canvas-wrap"
+          @wheel.prevent="onWheel"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove"
+          @pointerup="onPointerUp"
+          @pointercancel="onPointerUp"
+          @pointerleave="hoveredNode = null">
+          <canvas ref="canvas" class="w-full h-full block"></canvas>
+
+          <!-- Hover/Click Tooltip -->
+          <div v-if="activeNodeInfo"
+            class="absolute left-3 bottom-3 max-w-sm rounded-xl border border-slate-600/80 bg-[#0b0e14]/95 backdrop-blur-sm p-3 text-xs space-y-1 pointer-events-none shadow-2xl">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-bold text-sm text-white">{{ activeNodeInfo.n || '節點 #' + activeNodeInfo.id }}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] font-semibold">{{ nodeTypeLabel(activeNodeInfo.t) }}</span>
+              <span v-if="activeNodeInfo.stepBadge" :style="{ backgroundColor: activeNodeInfo.stepColor + '22', color: activeNodeInfo.stepColor, borderColor: activeNodeInfo.stepColor + '88' }"
+                class="px-1.5 py-0.5 rounded border text-[10px] font-bold">{{ activeNodeInfo.stepBadge }}</span>
+            </div>
+            <div v-if="activeNodeInfo.s && activeNodeInfo.s.length" class="text-slate-300 leading-snug space-y-0.5 pt-0.5">
+              <div v-for="(st, idx) in activeNodeInfo.s" :key="idx">• {{ st }}</div>
+            </div>
+            <div class="text-[10px] text-slate-500 font-mono">ID: {{ activeNodeInfo.id }}</div>
+          </div>
+
+          <!-- Legend -->
+          <div class="absolute right-3 top-3 hidden sm:flex flex-col gap-1 rounded-xl border border-slate-700/80 bg-[#0b0e14]/85 px-2.5 py-2 text-[10px] text-slate-300 pointer-events-none">
+            <div class="font-bold text-slate-200">分段顏色圖例</div>
+            <div v-for="(st, i) in currentSteps" :key="i" class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full inline-block" :style="{ backgroundColor: st.color }"></span>
+              <span>{{ st.phase }} {{ st.level }}</span>
+            </div>
+            <div class="text-slate-500 pt-0.5">滾輪縮放・拖曳平移・移上節點看屬性</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Slider & Clickable Progression Cards -->
+      <div v-if="currentTree" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm font-bold text-[var(--foreground)]">
+            分段點法進度：顯示到 <span class="tone-sky">{{ stepSliderLabel }}</span>
+            <span class="text-[11px] font-normal text-[var(--muted-foreground)] ml-1">（共亮起 {{ allocatedCount }} 個節點）</span>
+          </div>
+          <div class="flex items-center gap-2 min-w-[220px]">
+            <span class="text-[11px] text-[var(--muted-foreground)]">步驟</span>
+            <input type="range" min="1" :max="currentSteps.length" v-model.number="maxStep" @input="draw" class="flex-1 accent-sky-500 cursor-pointer" />
+            <span class="text-xs font-bold font-mono tone-sky">{{ maxStep }} / {{ currentSteps.length }}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button v-for="(st, idx) in currentSteps" :key="st.phase" type="button" @click="selectStep(idx + 1)"
+            :class="maxStep >= idx + 1 ? 'border-[var(--primary)]/70 bg-[var(--background)]' : 'border-[var(--border)] bg-[var(--background)]/50 opacity-65'"
+            class="text-left rounded-xl border p-3 cursor-pointer space-y-1 transition hover:border-[var(--primary)]">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold" :style="{ color: st.color }">
+                <span class="w-2.5 h-2.5 rounded-full" :style="{ backgroundColor: st.color }"></span>
+                {{ st.phase }}・{{ st.level }}
+              </span>
+              <span class="text-[10px] text-[var(--muted-foreground)] font-mono">{{ st.nodeIds.length }} 點</span>
+            </div>
+            <div class="text-xs font-bold text-[var(--foreground)] leading-snug">{{ st.title }}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">{{ st.desc }}</div>
+          </button>
+        </div>
+
+        <div class="text-[11px] text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+          擴充說明：這份共用天賦樹元件只載入一次官方 <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">assets/base-tree.json</code>，每個新流派只需在 <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">assets/build-trees.json</code> 新增一份 <code class="px-1 py-0.5 rounded bg-[var(--secondary)]">nodeIds</code> JSON 即可自動渲染向量路線、滑桿與 Tooltip。
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./builds-data.js"></script>
+  <script>
+    const { createApp, ref, computed, onMounted, nextTick } = Vue;
+
+    createApp({
+      setup() {
+        const buildList = (window.POE2_BUILDS || []).map(b => ({ id: b.id, name: b.name, asc: b.ascendancy }));
+        const params = new URLSearchParams(window.location.search);
+        const initBuild = params.get('build');
+        const activeBuildId = ref(buildList.some(b => b.id === initBuild) ? initBuild : (buildList[0]?.id || 'chronomancer-cold-staff'));
+
+        const loading = ref(true);
+        const isLight = ref(document.documentElement.classList.contains('light'));
+        const viewMode = ref('main'); // 'main' | 'asc'
+        const searchQuery = ref('');
+        const maxStep = ref(4);
+        const hoveredNode = ref(null);
+        const selectedNode = ref(null);
+
+        const wrap = ref(null);
+        const canvas = ref(null);
+
+        let baseData = null;
+        let buildTrees = null;
+        let dragging = false;
+        let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
+
+        // World camera: center (x, y) in GGG coordinates + zoom scale (px per world unit)
+        const cam = ref({ x: 0, y: -4000, scale: 0.04 });
+
+        const currentTree = computed(() => {
+          if (!buildTrees || !buildTrees.builds) return null;
+          return buildTrees.builds[activeBuildId.value] || null;
+        });
+
+        const currentSteps = computed(() => currentTree.value?.steps || []);
+
+        const stepSliderLabel = computed(() => {
+          const s = currentSteps.value[maxStep.value - 1];
+          return s ? (s.phase + ' ' + s.level) : '全部';
+        });
+
+        // Map nodeId -> { stepIndex, color, badge }
+        const allocatedMap = computed(() => {
+          const map = {};
+          const tree = currentTree.value;
+          if (!tree) return map;
+          if (tree.startId) map[tree.startId] = { step: 0, color: '#ffffff', badge: '起點' };
+          (tree.steps || []).forEach((st, idx) => {
+            if (idx + 1 > maxStep.value) return;
+            (st.nodeIds || []).forEach(id => {
+              if (!map[id]) map[id] = { step: idx + 1, color: st.color, badge: st.phase + ' ' + st.level };
+            });
+          });
+          if (tree.ascStartId) map[tree.ascStartId] = { step: 0, color: '#fbbf24', badge: '昇華起點' };
+          (tree.ascNodeIds || []).forEach(id => {
+            map[id] = { step: 99, color: '#fbbf24', badge: '昇華天賦' };
+          });
+          return map;
+        });
+
+        const allocatedCount = computed(() => {
+          const tree = currentTree.value;
+          if (!tree) return 0;
+          let count = 0;
+          (tree.steps || []).forEach((st, idx) => {
+            if (idx + 1 <= maxStep.value) count += st.nodeIds.length;
+          });
+          return count;
+        });
+
+        const activeNodeInfo = computed(() => hoveredNode.value || selectedNode.value);
+
+        function nodeTypeLabel(t) {
+          if (t === 2) return '關鍵天賦';
+          if (t === 1) return '大點';
+          if (t === 3) return '珠寶插槽';
+          if (t === 4) return '昇華節點';
+          if (t === 5) return '起點';
+          return '小點';
+        }
+
+        function toggleTheme() {
+          isLight.value = document.documentElement.classList.toggle('light');
+          try { localStorage.setItem('mhn_guide_theme', isLight.value ? 'light' : 'dark'); } catch (e) {}
+          draw();
+        }
+
+        function getCanvasSize() {
+          if (!wrap.value) return { w: 900, h: 520 };
+          const r = wrap.value.getBoundingClientRect();
+          return { w: Math.max(300, r.width), h: Math.max(300, r.height) };
+        }
+
+        function worldToScreen(wx, wy, w, h) {
+          return {
+            x: (wx - cam.value.x) * cam.value.scale + w / 2,
+            y: (wy - cam.value.y) * cam.value.scale + h / 2
+          };
+        }
+
+        function screenToWorld(sx, sy, w, h) {
+          return {
+            x: (sx - w / 2) / cam.value.scale + cam.value.x,
+            y: (sy - h / 2) / cam.value.scale + cam.value.y
+          };
+        }
+
+        function fitBounds(ids, padRatio = 1.25) {
+          if (!baseData || !ids.length) return;
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          for (const id of ids) {
+            const n = baseData.nodes[id];
+            if (!n) continue;
+            if (n.x < minX) minX = n.x;
+            if (n.x > maxX) maxX = n.x;
+            if (n.y < minY) minY = n.y;
+            if (n.y > maxY) maxY = n.y;
+          }
+          if (!isFinite(minX)) return;
+          const { w, h } = getCanvasSize();
+          const bw = Math.max(800, maxX - minX);
+          const bh = Math.max(800, maxY - minY);
+          cam.value.x = (minX + maxX) / 2;
+          cam.value.y = (minY + maxY) / 2;
+          cam.value.scale = Math.min(w / (bw * padRatio), h / (bh * padRatio));
+          draw();
+        }
+
+        function fitView() {
+          if (!baseData) return;
+          if (viewMode.value === 'asc' && currentTree.value) {
+            const ascId = currentTree.value.ascId;
+            const ids = Object.keys(baseData.nodes).filter(k => baseData.nodes[k].a === ascId);
+            fitBounds(ids, 1.35);
+            return;
+          }
+          const b = baseData.bounds;
+          const { w, h } = getCanvasSize();
+          cam.value.x = (b.minX + b.maxX) / 2;
+          cam.value.y = (b.minY + b.maxY) / 2;
+          cam.value.scale = Math.min(w / ((b.maxX - b.minX) * 1.08), h / ((b.maxY - b.minY) * 1.08));
+          draw();
+        }
+
+        function focusAllocated() {
+          const tree = currentTree.value;
+          if (!tree) return fitView();
+          if (viewMode.value === 'asc') {
+            return fitView();
+          }
+          const ids = [tree.startId];
+          (tree.steps || []).forEach((st, idx) => {
+            if (idx + 1 <= maxStep.value) ids.push(...st.nodeIds);
+          });
+          fitBounds(ids, 1.3);
+        }
+
+        function setViewMode(mode) {
+          viewMode.value = mode;
+          selectedNode.value = null;
+          fitView();
+        }
+
+        function selectStep(stepNum) {
+          maxStep.value = stepNum;
+          viewMode.value = 'main';
+          const st = currentSteps.value[stepNum - 1];
+          if (st && st.nodeIds && st.nodeIds.length) {
+            fitBounds(st.nodeIds, 1.6);
+          } else {
+            focusAllocated();
+          }
+        }
+
+        function onBuildChange() {
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('build', activeBuildId.value);
+            window.history.replaceState({}, '', u.toString());
+          } catch (e) {}
+          maxStep.value = currentSteps.value.length || 4;
+          selectedNode.value = null;
+          focusAllocated();
+        }
+
+        function zoomBy(factor) {
+          cam.value.scale = Math.max(0.015, Math.min(0.45, cam.value.scale * factor));
+          draw();
+        }
+
+        function draw() {
+          if (!baseData || !canvas.value || !wrap.value) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const { w, h } = getCanvasSize();
+          canvas.value.width = Math.round(w * dpr);
+          canvas.value.height = Math.round(h * dpr);
+          const ctx = canvas.value.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          // Crisp dark blueprint background
+          ctx.fillStyle = '#070a10';
+          ctx.fillRect(0, 0, w, h);
+
+          const ascIdFilter = viewMode.value === 'asc' ? currentTree.value?.ascId : null;
+          const alloc = allocatedMap.value;
+          const q = searchQuery.value.trim().toLowerCase();
+
+          // 1. Draw base edges
+          ctx.lineWidth = Math.max(0.8, cam.value.scale * 18);
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.25)';
+          ctx.beginPath();
+          for (const [a, b] of baseData.edges) {
+            const na = baseData.nodes[a];
+            const nb = baseData.nodes[b];
+            if (!na || !nb) continue;
+            if (ascIdFilter ? (na.a !== ascIdFilter || nb.a !== ascIdFilter) : (na.a || nb.a)) continue;
+            const pa = worldToScreen(na.x, na.y, w, h);
+            const pb = worldToScreen(nb.x, nb.y, w, h);
+            if ((pa.x < -50 && pb.x < -50) || (pa.x > w + 50 && pb.x > w + 50) || (pa.y < -50 && pb.y < -50) || (pa.y > h + 50 && pb.y > h + 50)) continue;
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(pb.x, pb.y);
+          }
+          ctx.stroke();
+
+          // 2. Draw allocated edges brightly
+          for (const [a, b] of baseData.edges) {
+            const ma = alloc[a];
+            const mb = alloc[b];
+            if (!ma || !mb) continue;
+            const na = baseData.nodes[a];
+            const nb = baseData.nodes[b];
+            if (!na || !nb) continue;
+            if (ascIdFilter ? (na.a !== ascIdFilter || nb.a !== ascIdFilter) : (na.a || nb.a)) continue;
+            const pa = worldToScreen(na.x, na.y, w, h);
+            const pb = worldToScreen(nb.x, nb.y, w, h);
+            ctx.strokeStyle = ma.step >= mb.step ? ma.color : mb.color;
+            ctx.lineWidth = Math.max(2.2, cam.value.scale * 55);
+            ctx.beginPath();
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(pb.x, pb.y);
+            ctx.stroke();
+          }
+
+          // 3. Draw nodes
+          const nodes = baseData.nodes;
+          for (const id of Object.keys(nodes)) {
+            const n = nodes[id];
+            if (ascIdFilter ? n.a !== ascIdFilter : !!n.a) continue;
+            const p = worldToScreen(n.x, n.y, w, h);
+            if (p.x < -30 || p.x > w + 30 || p.y < -30 || p.y > h + 30) continue;
+
+            const m = alloc[id];
+            const isMatch = q && ((n.n || '').toLowerCase().includes(q) || (n.s || []).some(s => s.toLowerCase().includes(q)));
+            const baseR = n.t === 2 ? 125 : n.t === 1 ? 92 : n.t === 3 ? 85 : n.t === 5 ? 110 : 52;
+            const r = Math.max(n.t >= 1 ? 3.2 : 1.7, baseR * cam.value.scale);
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r + (m ? 1.5 : 0), 0, Math.PI * 2);
+
+            if (isMatch) {
+              ctx.fillStyle = '#fb7185';
+              ctx.fill();
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+            } else if (m) {
+              ctx.fillStyle = m.color;
+              ctx.fill();
+              ctx.strokeStyle = '#070a10';
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = n.t === 2 ? '#eab308' : n.t === 1 ? '#64748b' : n.t === 3 ? '#38bdf8' : '#334155';
+              ctx.fill();
+            }
+
+            // Sharp vector labels when zoomed in enough for notables / keystones / ascendancy
+            if ((n.t === 2 || n.t === 1 || (ascIdFilter && n.n)) && (cam.value.scale > 0.065 || (m && cam.value.scale > 0.045) || isMatch)) {
+              ctx.font = (m || n.t === 2 ? '700 ' : '500 ') + '11px "Noto Sans TC", system-ui, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = isMatch ? '#fda4af' : (m ? '#f8fafc' : 'rgba(203,213,225,0.75)');
+              ctx.fillText(n.n, p.x, p.y - r - 5);
+            }
+          }
+        }
+
+        function findNearestNode(clientX, clientY) {
+          if (!baseData || !wrap.value) return null;
+          const rect = wrap.value.getBoundingClientRect();
+          const sx = clientX - rect.left;
+          const sy = clientY - rect.top;
+          const { w, h } = getCanvasSize();
+          const wp = screenToWorld(sx, sy, w, h);
+          const ascIdFilter = viewMode.value === 'asc' ? currentTree.value?.ascId : null;
+          const maxDist = Math.max(180, 14 / cam.value.scale);
+
+          let best = null;
+          let bestD = maxDist;
+          for (const [id, n] of Object.entries(baseData.nodes)) {
+            if (ascIdFilter ? n.a !== ascIdFilter : !!n.a) continue;
+            const d = Math.hypot(n.x - wp.x, n.y - wp.y);
+            if (d < bestD) {
+              bestD = d;
+              const m = allocatedMap.value[id];
+              best = { id, ...n, stepBadge: m?.badge || '', stepColor: m?.color || '#38bdf8' };
+            }
+          }
+          return best;
+        }
+
+        function onWheel(e) {
+          const factor = e.deltaY < 0 ? 1.18 : 0.85;
+          zoomBy(factor);
+        }
+
+        function onPointerDown(e) {
+          dragging = true;
+          dragStart = { x: e.clientX, y: e.clientY, cx: cam.value.x, cy: cam.value.y };
+          wrap.value.setPointerCapture(e.pointerId);
+        }
+
+        function onPointerMove(e) {
+          if (dragging) {
+            cam.value.x = dragStart.cx - (e.clientX - dragStart.x) / cam.value.scale;
+            cam.value.y = dragStart.cy - (e.clientY - dragStart.y) / cam.value.scale;
+            draw();
+            return;
+          }
+          hoveredNode.value = findNearestNode(e.clientX, e.clientY);
+        }
+
+        function onPointerUp(e) {
+          const moved = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
+          dragging = false;
+          if (moved < 5) {
+            selectedNode.value = findNearestNode(e.clientX, e.clientY);
+          }
+        }
+
+        onMounted(async () => {
+          try {
+            const [bRes, tRes] = await Promise.all([
+              fetch('./assets/base-tree.json'),
+              fetch('./assets/build-trees.json')
+            ]);
+            baseData = await bRes.json();
+            buildTrees = await tRes.json();
+            maxStep.value = currentSteps.value.length || 4;
+          } catch (e) {
+            console.error('Failed to load PoE 2 tree data', e);
+          } finally {
+            loading.value = false;
+            await nextTick();
+            focusAllocated();
+          }
+          window.addEventListener('resize', draw);
+        });
+
+        return {
+          buildList, activeBuildId, loading, isLight, viewMode, searchQuery,
+          maxStep, hoveredNode, selectedNode, activeNodeInfo, wrap, canvas, cam,
+          currentTree, currentSteps, stepSliderLabel, allocatedCount,
+          nodeTypeLabel, toggleTheme, fitView, focusAllocated, setViewMode,
+          selectStep, onBuildChange, zoomBy, draw, onWheel, onPointerDown, onPointerMove, onPointerUp
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

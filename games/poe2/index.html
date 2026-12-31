@@ -782,7 +782,8 @@
                 <button type="button" id="tree-zoom-in" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">+</button>
                 <button type="button" id="tree-reset" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全景 100%</button>
                 <button type="button" id="tree-fullscreen" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全螢幕</button>
-                ${b.treeUrl ? `<a href="${escapeHtml(b.treeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-bold no-underline transition">開啟 poe.ninja 高解析互動天賦樹 ↗</a>` : ''}
+                <a href="./tree.html?build=${escapeHtml(b.id)}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-bold no-underline transition">開啟 Vue 向量互動天賦樹（放大不糊）↗</a>
+                ${b.treeUrl ? `<a href="${escapeHtml(b.treeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky hover:bg-sky-500/20 text-xs font-bold no-underline transition">poe.ninja 原站 ↗</a>` : ''}
               </div>
             </div>
 

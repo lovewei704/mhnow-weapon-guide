@@ -125,6 +125,11 @@
           "label": "潛伏者 雙持匕首",
           "href": "./games/poe2/index.html?build=infiltrator-dual-dagger",
           "highlight": false
+        },
+        {
+          "label": "Vue 向量互動天賦樹",
+          "href": "./games/poe2/tree.html",
+          "highlight": true
         }
       ]
     }
