@@ -1,7 +1,7 @@
 {
   "siteTitle": "遊戲攻略總站",
   "siteSubtitle": "跨遊戲個人攻略與配裝工具庫｜純靜態單檔 HTML・支援手機 RWD 與深／淺色模式",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "games": [
     {
       "id": "mhnow",
@@ -89,6 +89,41 @@
         {
           "label": "獎勵與避坑",
           "href": "./games/gbf-relink/index.html#rewards",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "poe2",
+      "title": "Path of Exile 2",
+      "subtitle": "流亡黯道 2｜多流派 1～100 等互動攻略庫",
+      "category": "動作 RPG",
+      "status": "active",
+      "updatedAt": "2026-12-31",
+      "entry": "./games/poe2/index.html",
+      "accent": "emerald",
+      "icon": "",
+      "description": "台港澳服繁中用語，支援多流派擴充架構。收錄 1～100 等分段升級路線、本地進度勾選、技能連線、配裝過渡、昇華順序與即時關鍵字搜尋（首波收錄時空冰杖 CI 與潛伏雙匕首）。",
+      "tags": [
+        "1.0 對應",
+        "1～100等路線",
+        "可擴充多BD",
+        "進度勾選"
+      ],
+      "quickLinks": [
+        {
+          "label": "攻略庫首頁",
+          "href": "./games/poe2/index.html",
+          "highlight": false
+        },
+        {
+          "label": "時空幻術師 冰杖CI",
+          "href": "./games/poe2/index.html?build=chronomancer-cold-staff",
+          "highlight": true
+        },
+        {
+          "label": "潛伏者 雙持匕首",
+          "href": "./games/poe2/index.html?build=infiltrator-dual-dagger",
           "highlight": false
         }
       ]

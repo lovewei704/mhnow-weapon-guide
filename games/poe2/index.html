@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Path of Exile 2｜流亡黯道 2 多流派 1～100 等攻略庫</title>
+  <meta name="description" content="流亡黯道 2（PoE 2）台港澳服用語可擴充多流派攻略庫，完整收錄 1～100 等升級路線、技能連線、配裝過渡、昇華順序與即時搜尋篩選。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function() {
+      try {
+        if (localStorage.getItem('mhn_guide_theme') === 'light') {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #0b0e14; --foreground: #f1f5f9; --card: #131823; --card-foreground: #f1f5f9;
+      --primary: #38bdf8; --primary-foreground: #0b0e14; --secondary: #1e2636; --secondary-foreground: #cbd5e1;
+      --muted: #181f2e; --muted-foreground: #94a3b8; --border: #263147;
+      --tone-amber: #fbbf24; --tone-emerald: #34d399; --tone-rose: #fb7185; --tone-sky: #38bdf8; --tone-violet: #a78bfa;
+    }
+    html.light {
+      --background: #f8fafc; --foreground: #0f172a; --card: #ffffff; --card-foreground: #0f172a;
+      --primary: #0284c7; --primary-foreground: #ffffff; --secondary: #f1f5f9; --secondary-foreground: #334155;
+      --muted: #f1f5f9; --muted-foreground: #475569; --border: #cbd5e1;
+      --tone-amber: #b45309; --tone-emerald: #047857; --tone-rose: #be123c; --tone-sky: #0369a1; --tone-violet: #6d28d9;
+    }
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    .tone-amber { color: var(--tone-amber); }
+    .tone-emerald { color: var(--tone-emerald); }
+    .tone-rose { color: var(--tone-rose); }
+    .tone-sky { color: var(--tone-sky); }
+    .tone-violet { color: var(--tone-violet); }
+    .build-card { transition: border-color 150ms ease, transform 150ms ease; }
+    .build-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .build-card.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+    .check-row.done { opacity: 0.72; }
+    .check-row.done .check-text { text-decoration: line-through; color: var(--muted-foreground); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen overflow-x-hidden">
+  <!-- Sticky Navbar (Mobile-friendly two-row safe) -->
+  <nav class="border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="../../index.html" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] no-underline transition">← 總站</a>
+        <span class="font-bold text-sm sm:text-base tracking-tight truncate">流亡黯道 2｜PoE 2 攻略庫</span>
+        <span id="meta-version" class="hidden md:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">1.0 Conquerors of Wraeclast</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="theme-toggle" type="button"
+          class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] cursor-pointer transition">
+          淺色模式
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & Build Switcher -->
+  <header class="border-b border-[var(--border)] bg-[var(--card)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+        <span class="px-2 py-0.5 rounded-md border border-sky-500/40 bg-sky-500/10 tone-sky">Path of Exile 2</span>
+        <span>·</span>
+        <span id="meta-term">台港澳服繁體中文</span>
+        <span>·</span>
+        <span id="meta-updated">更新：2026-12-31</span>
+      </div>
+      <div class="space-y-1">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">流亡黯道 2｜多流派 1～100 等互動攻略庫</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+          採用資料驅動架構（<code class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] text-[11px]">builds-data.js</code>），未來新增流派只需補一筆資料即可自動出現在上方切換器與搜尋結果。支援 1～100 等進度勾選、即時關鍵字搜尋與分階段篩選。
+        </p>
+      </div>
+
+      <!-- Build Search & Cards -->
+      <div class="space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <input id="build-search" type="search" placeholder="篩選流派（如：時空、冰冷、法杖、匕首、CI、潛伏者）..."
+            class="flex-1 max-w-md px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+          <div id="build-count" class="text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+        <div id="build-switcher" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Active Build Overview -->
+    <section id="build-hero" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4"></section>
+
+    <!-- View Tabs -->
+    <div class="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-3" role="tablist">
+      <button type="button" data-tab="roadmap" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">1～100 等升級路線</button>
+      <button type="button" data-tab="skills" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">技能寶石與連線</button>
+      <button type="button" data-tab="gear" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">配裝與過渡建議</button>
+      <button type="button" data-tab="ascendancy" class="tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">昇華・天賦・支線</button>
+    </div>
+
+    <!-- Global In-Build Search / Filter Bar -->
+    <div id="content-filter-bar" class="flex flex-col sm:flex-row sm:items-center gap-2">
+      <input id="content-search" type="search" placeholder="在此流派內搜尋技能、輔助、裝備、詞綴或步驟..."
+        class="flex-1 max-w-md px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
+      <div id="stage-filters" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+
+    <!-- Tab Panels -->
+    <section id="tab-roadmap" class="tab-panel active space-y-4"></section>
+    <section id="tab-skills" class="tab-panel space-y-3"></section>
+    <section id="tab-gear" class="tab-panel space-y-3"></section>
+    <section id="tab-ascendancy" class="tab-panel space-y-4"></section>
+
+    <!-- Extensibility Guide -->
+    <details class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/60 p-4 text-xs text-[var(--muted-foreground)]">
+      <summary class="cursor-pointer font-bold text-sm text-[var(--foreground)]">擴充說明：如何新增其他 PoE 2 流派到此網站</summary>
+      <div class="mt-3 space-y-2 leading-relaxed">
+        <p>所有流派資料皆集中在 <code class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">games/poe2/builds-data.js</code> 的 <code class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">window.POE2_BUILDS</code> 陣列中，<strong>不需要修改 HTML 結構</strong>。</p>
+        <p>新增一筆包含 <code class="px-1 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">id, name, baseClass, ascendancy, weaponMode, tags, stats, ascendancyOrder, roadmap, skills, gear, passiveHighlights, questRewards</code> 的物件，重新整理後就會自動支援流派切換、URL 連結（<code class="px-1 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)]">?build=&lt;id&gt;</code>）、獨立進度勾選與即時搜尋。</p>
+      </div>
+    </details>
+  </main>
+
+  <script src="./builds-data.js"></script>
+  <script>
+    (function() {
+      const BUILDS = Array.isArray(window.POE2_BUILDS) ? window.POE2_BUILDS : [];
+      const META = window.POE2_META || {};
+      const THEME_KEY = 'mhn_guide_theme';
+
+      const state = {
+        buildId: getInitialBuildId(),
+        buildQuery: '',
+        tab: 'roadmap',
+        contentQuery: '',
+        stageFilter: 'all'
+      };
+
+      function getInitialBuildId() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const qId = params.get('build');
+          if (qId && BUILDS.some(b => b.id === qId)) return qId;
+        } catch (e) {}
+        return BUILDS[0] ? BUILDS[0].id : '';
+      }
+
+      function getActiveBuild() {
+        return BUILDS.find(b => b.id === state.buildId) || BUILDS[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function accentBadge(accent) {
+        if (accent === 'emerald') return 'border-emerald-500/40 bg-emerald-500/10 tone-emerald';
+        if (accent === 'amber') return 'border-amber-500/40 bg-amber-500/10 tone-amber';
+        if (accent === 'rose') return 'border-rose-500/40 bg-rose-500/10 tone-rose';
+        if (accent === 'violet') return 'border-violet-500/40 bg-violet-500/10 tone-violet';
+        return 'border-sky-500/40 bg-sky-500/10 tone-sky';
+      }
+
+      function stageBadge(stage) {
+        if (stage === '前期') return 'border-emerald-500/40 bg-emerald-500/10 tone-emerald';
+        if (stage === '中期') return 'border-sky-500/40 bg-sky-500/10 tone-sky';
+        if (stage === '過渡') return 'border-amber-500/40 bg-amber-500/10 tone-amber';
+        if (stage === '終局') return 'border-violet-500/40 bg-violet-500/10 tone-violet';
+        return 'border-[var(--border)] bg-[var(--secondary)] text-[var(--muted-foreground)]';
+      }
+
+      function progressKey(buildId) {
+        return 'poe2_progress_' + buildId;
+      }
+
+      function loadProgress(buildId) {
+        try {
+          const raw = localStorage.getItem(progressKey(buildId));
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveProgress(buildId, map) {
+        try {
+          localStorage.setItem(progressKey(buildId), JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function applyThemeButton() {
+        const btn = document.getElementById('theme-toggle');
+        const isLight = document.documentElement.classList.contains('light');
+        btn.textContent = isLight ? '深色模式' : '淺色模式';
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isLight = document.documentElement.classList.toggle('light');
+        try {
+          localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark');
+        } catch (e) {}
+        applyThemeButton();
+      });
+      applyThemeButton();
+
+      if (META.version) document.getElementById('meta-version').textContent = META.version;
+      if (META.terminology) document.getElementById('meta-term').textContent = META.terminology;
+      if (META.updatedAt) document.getElementById('meta-updated').textContent = '更新：' + META.updatedAt;
+
+      function renderBuildSwitcher() {
+        const q = state.buildQuery.trim().toLowerCase();
+        const filtered = BUILDS.filter(b => {
+          if (!q) return true;
+          const hay = [b.name, b.shortName, b.baseClass, b.ascendancy, b.weaponMode, b.damageType, b.summary, ...(b.tags || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        document.getElementById('build-count').textContent = '顯示 ' + filtered.length + ' / ' + BUILDS.length + ' 套流派';
+
+        const container = document.getElementById('build-switcher');
+        if (!filtered.length) {
+          container.innerHTML = '<div class="col-span-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs text-[var(--muted-foreground)]">找不到符合關鍵字的流派，請清除搜尋條件。</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(b => {
+          const isActive = b.id === state.buildId;
+          return `
+            <button type="button" data-build-id="${escapeHtml(b.id)}"
+              class="build-card text-left rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 cursor-pointer space-y-1.5 ${isActive ? 'active' : ''}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-bold text-sm text-[var(--foreground)]">${escapeHtml(b.name)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${accentBadge(b.accent)}">${escapeHtml(isActive ? '目前檢視' : b.weaponMode)}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(b.baseClass)} · ${escapeHtml(b.ascendancy)} · ${escapeHtml(b.damageType)}</div>
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${(b.tags || []).slice(0, 5).map(t => `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-build-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.buildId = btn.dataset.buildId;
+            state.stageFilter = 'all';
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.set('build', state.buildId);
+              window.history.replaceState({}, '', url.toString());
+            } catch (e) {}
+            renderAll();
+          });
+        });
+      }
+
+      function renderBuildHero(b) {
+        if (!b) return;
+        const progress = loadProgress(b.id);
+        let totalChecks = 0;
+        let doneChecks = 0;
+        (b.roadmap || []).forEach(p => {
+          (p.checklist || []).forEach((_, idx) => {
+            totalChecks++;
+            if (progress[p.id + '_' + idx]) doneChecks++;
+          });
+        });
+        const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+        document.getElementById('build-hero').innerHTML = `
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-md border ${accentBadge(b.accent)}">${escapeHtml(b.ascendancy)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">${escapeHtml(b.weaponMode)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--muted-foreground)]">${escapeHtml(b.difficulty)}</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight">${escapeHtml(b.name)}</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">${escapeHtml(b.summary)}</p>
+            </div>
+            <div class="shrink-0 flex flex-col gap-2 min-w-[210px]">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+                <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
+                  <span>1～100 等勾選進度</span>
+                  <button type="button" id="reset-progress" class="text-[10px] underline hover:text-[var(--foreground)] cursor-pointer bg-transparent border-0 text-[var(--muted-foreground)] p-0">重設</button>
+                </div>
+                <div class="text-base font-bold tone-sky mt-0.5">${doneChecks} / ${totalChecks} <span class="text-xs font-normal text-[var(--muted-foreground)]">(${pct}%)</span></div>
+                <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden mt-2">
+                  <div class="h-full bg-[var(--tone-sky)] transition-all duration-200" style="width:${pct}%"></div>
+                </div>
+              </div>
+              ${b.reference && b.reference.url ? `<a href="${escapeHtml(b.reference.url)}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] no-underline transition">參考來源：poe.ninja (${escapeHtml(b.reference.character)} Lv${escapeHtml(b.reference.level)})</a>` : ''}
+            </div>
+          </div>
+          ${b.warning ? `<div class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed"><strong class="tone-amber">重要提醒：</strong><span>${escapeHtml(b.warning)}</span></div>` : ''}
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            ${(b.stats || []).slice(0, 5).map(s => `
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5">
+                <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(s.label)}</div>
+                <div class="text-sm sm:text-base font-bold text-[var(--foreground)] mt-0.5">${escapeHtml(s.value)}</div>
+                <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${escapeHtml(s.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${(b.stats || []).slice(5).map(s => `
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5">
+                <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(s.label)}</div>
+                <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] mt-0.5">${escapeHtml(s.value)}</div>
+                <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5 leading-snug">${escapeHtml(s.note)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const resetBtn = document.getElementById('reset-progress');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            saveProgress(b.id, {});
+            renderBuildHero(b);
+            renderRoadmap(b);
+          });
+        }
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === state.tab;
+          btn.className = 'tab-btn px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition ' + (
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'
+          );
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'tab-' + state.tab);
+        });
+
+        const filterBar = document.getElementById('content-filter-bar');
+        filterBar.style.display = state.tab === 'ascendancy' ? 'none' : 'flex';
+      }
+
+      function renderStageFilters(b) {
+        const container = document.getElementById('stage-filters');
+        let opts = ['all'];
+        if (state.tab === 'roadmap') opts = ['all', '前期', '中期', '過渡', '終局'];
+        else if (state.tab === 'skills') opts = ['all', '前期', '中期', '過渡', '終局'];
+        else if (state.tab === 'gear') opts = ['all', '傳奇', '稀有'];
+
+        if (!opts.includes(state.stageFilter)) state.stageFilter = 'all';
+
+        container.innerHTML = opts.map(opt => {
+          const act = state.stageFilter === opt;
+          const cls = act
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]';
+          const label = opt === 'all' ? '全部' : opt;
+          return `<button type="button" data-stage="${escapeHtml(opt)}" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition ${cls}">${escapeHtml(label)}</button>`;
+        }).join('');
+
+        container.querySelectorAll('[data-stage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.stageFilter = btn.dataset.stage;
+            renderStageFilters(b);
+            renderActiveTab(b);
+          });
+        });
+      }
+
+      function renderRoadmap(b) {
+        const q = state.contentQuery.trim().toLowerCase();
+        const progress = loadProgress(b.id);
+        const panels = (b.roadmap || []).filter(p => {
+          if (state.stageFilter !== 'all' && p.phase !== state.stageFilter) return false;
+          if (!q) return true;
+          const hay = [p.phase, p.levelRange, p.title, p.goal, p.gearFocus, ...(p.checklist || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const el = document.getElementById('tab-roadmap');
+        if (!panels.length) {
+          el.innerHTML = '<div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的階段，請調整搜尋關鍵字或篩選。</div>';
+          return;
+        }
+
+        el.innerHTML = panels.map(p => {
+          const items = p.checklist || [];
+          const doneCount = items.filter((_, i) => progress[p.id + '_' + i]).length;
+          return `
+            <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md border text-xs font-bold ${stageBadge(p.phase)}">${escapeHtml(p.phase)}・${escapeHtml(p.levelRange)}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${escapeHtml(p.title)}</h3>
+                </div>
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">已完成 ${doneCount} / ${items.length}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(p.goal)}</p>
+              <div class="space-y-2">
+                ${items.map((text, idx) => {
+                  const key = p.id + '_' + idx;
+                  const checked = !!progress[key];
+                  return `
+                    <label class="check-row ${checked ? 'done' : ''} flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 cursor-pointer hover:border-[var(--primary)] transition">
+                      <input type="checkbox" data-check-key="${escapeHtml(key)}" ${checked ? 'checked' : ''} class="mt-0.5 accent-sky-500 shrink-0" />
+                      <span class="check-text text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">${escapeHtml(text)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-xs text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">裝備優先重點：</strong>${escapeHtml(p.gearFocus)}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-check-key]').forEach(input => {
+          input.addEventListener('change', () => {
+            const cur = loadProgress(b.id);
+            cur[input.dataset.checkKey] = input.checked;
+            saveProgress(b.id, cur);
+            renderBuildHero(b);
+            renderRoadmap(b);
+          });
+        });
+      }
+
+      function renderSkills(b) {
+        const q = state.contentQuery.trim().toLowerCase();
+        const rows = (b.skills || []).filter(s => {
+          if (state.stageFilter !== 'all' && s.stage !== state.stageFilter) return false;
+          if (!q) return true;
+          const hay = [s.name, s.type, s.stage, s.note, ...(s.supports || [])].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const el = document.getElementById('tab-skills');
+        if (!rows.length) {
+          el.innerHTML = '<div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的技能寶石。</div>';
+          return;
+        }
+
+        el.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            ${rows.map(s => `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-sm text-[var(--foreground)]">${escapeHtml(s.name)}</div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${stageBadge(s.stage)}">${escapeHtml(s.stage)}</span>
+                    ${s.spirit ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border border-violet-500/40 bg-violet-500/10 tone-violet">精魂 ${escapeHtml(s.spirit)}</span>` : ''}
+                  </div>
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(s.type)} · ${escapeHtml(s.note)}</div>
+                ${(s.supports && s.supports.length)
+                  ? `<div class="flex flex-wrap gap-1.5">${s.supports.map(sup => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--foreground)]">${escapeHtml(sup)}</span>`).join('')}</div>`
+                  : `<div class="text-[11px] text-[var(--muted-foreground)]">無需插槽輔助寶石</div>`}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderGear(b) {
+        const q = state.contentQuery.trim().toLowerCase();
+        const rows = (b.gear || []).filter(g => {
+          if (state.stageFilter !== 'all' && g.rarity !== state.stageFilter) return false;
+          if (!q) return true;
+          const hay = [g.slot, g.item, g.rarity, g.earlyTip, g.keyMods].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        const el = document.getElementById('tab-gear');
+        if (!rows.length) {
+          el.innerHTML = '<div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的裝備項目。</div>';
+          return;
+        }
+
+        el.innerHTML = `
+          <div class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--muted)] text-[11px] uppercase text-[var(--muted-foreground)]">
+                  <th class="py-3 px-3.5 font-bold">部位</th>
+                  <th class="py-3 px-3.5 font-bold">終局參考裝備</th>
+                  <th class="py-3 px-3.5 font-bold">關鍵詞綴與效果</th>
+                  <th class="py-3 px-3.5 font-bold">前期／過渡怎麼挑</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)] text-xs">
+                ${rows.map(g => {
+                  const rCls = g.rarity === '傳奇'
+                    ? 'border-amber-500/40 bg-amber-500/10 tone-amber'
+                    : 'border-sky-500/40 bg-sky-500/10 tone-sky';
+                  return `
+                    <tr class="hover:bg-[var(--muted)]/50 transition">
+                      <td class="py-3 px-3.5 font-bold text-[var(--foreground)] whitespace-nowrap">${escapeHtml(g.slot)}</td>
+                      <td class="py-3 px-3.5">
+                        <div class="font-bold text-[var(--foreground)]">${escapeHtml(g.item)}</div>
+                        <span class="inline-block mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border ${rCls}">${escapeHtml(g.rarity)}</span>
+                      </td>
+                      <td class="py-3 px-3.5 text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(g.keyMods)}</td>
+                      <td class="py-3 px-3.5 text-[var(--foreground)] leading-relaxed">${escapeHtml(g.earlyTip)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderAscendancy(b) {
+        const el = document.getElementById('tab-ascendancy');
+        el.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${(b.ascendancyOrder || []).map(a => `
+              <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${accentBadge(b.accent)}">順序 ${escapeHtml(a.order)} · ${escapeHtml(a.phase)}</span>
+                </div>
+                <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(a.name)}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">效果：</strong>${escapeHtml(a.effect)}</p>
+                <p class="text-xs text-[var(--foreground)] leading-relaxed"><strong>點選理由：</strong>${escapeHtml(a.reason)}</p>
+              </article>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">關鍵天賦與天賦群重點</h3>
+              <div class="space-y-1.5">
+                ${((b.passiveHighlights && b.passiveHighlights.keystones) || []).map(k => `<div class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-[var(--foreground)]">${escapeHtml(k)}</div>`).join('')}
+              </div>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed pl-4 list-disc m-0">
+                ${((b.passiveHighlights && b.passiveHighlights.clusters) || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
+              </ul>
+            </article>
+
+            <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+              <h3 class="text-sm font-bold text-[var(--foreground)]">章節支線永久獎勵選擇</h3>
+              <div class="space-y-2">
+                ${(b.questRewards || []).map(q => `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+                    <div class="font-bold text-[var(--foreground)]">${escapeHtml(q.name)}</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">${escapeHtml(q.effect)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function renderActiveTab(b) {
+        if (!b) return;
+        if (state.tab === 'roadmap') renderRoadmap(b);
+        else if (state.tab === 'skills') renderSkills(b);
+        else if (state.tab === 'gear') renderGear(b);
+        else if (state.tab === 'ascendancy') renderAscendancy(b);
+      }
+
+      function renderAll() {
+        const b = getActiveBuild();
+        renderBuildSwitcher();
+        renderBuildHero(b);
+        renderTabs();
+        renderStageFilters(b);
+        renderActiveTab(b);
+      }
+
+      document.getElementById('build-search').addEventListener('input', e => {
+        state.buildQuery = e.target.value;
+        renderBuildSwitcher();
+      });
+
+      document.getElementById('content-search').addEventListener('input', e => {
+        state.contentQuery = e.target.value;
+        renderActiveTab(getActiveBuild());
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          state.stageFilter = 'all';
+          renderTabs();
+          const b = getActiveBuild();
+          renderStageFilters(b);
+          renderActiveTab(b);
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
