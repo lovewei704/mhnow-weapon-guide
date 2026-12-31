@@ -452,17 +452,19 @@
               @pointerleave="hoveredNode = null">
               <canvas ref="canvas" class="w-full h-full block"></canvas>
 
-              <div v-if="activeNode" class="absolute left-3 bottom-3 max-w-sm rounded-xl border border-slate-600/80 bg-[#0b0e14]/95 backdrop-blur-sm p-3 text-xs space-y-1 pointer-events-none shadow-2xl">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-bold text-sm text-white">{{ displayNodeName(activeNode.id, activeNode.n) }}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-slate-700 text-slate-200 text-[10px] font-semibold">{{ typeLabel(activeNode.t) }}</span>
+              <div v-if="activeNode" class="absolute left-3 bottom-3 max-w-sm rounded-lg border-2 border-[#786342] bg-[#0b0e14]/95 backdrop-blur-sm overflow-hidden pointer-events-none shadow-2xl">
+                <div class="px-3.5 py-2 bg-gradient-to-b from-[#231d14] to-[#12100d] border-b border-[#5b492e] flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-[#e8d5b0]">{{ displayNodeName(activeNode.id, activeNode.n) }}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#2a2318] border border-[#5b492e] text-[#c8b288] text-[10px] font-semibold">{{ typeLabel(activeNode.t) }}</span>
                   <span v-if="activeNode.stepBadge" :style="{ backgroundColor: activeNode.stepColor + '22', color: activeNode.stepColor, borderColor: activeNode.stepColor + '88' }"
                     class="px-1.5 py-0.5 rounded border text-[10px] font-bold">{{ activeNode.stepBadge }}</span>
                 </div>
-                <div v-if="displayNodeStats(activeNode.id, activeNode.s).length" class="text-slate-300 leading-snug space-y-0.5 pt-0.5">
-                  <div v-for="(st, idx) in displayNodeStats(activeNode.id, activeNode.s)" :key="idx">• {{ st }}</div>
+                <div class="p-3 text-xs space-y-1">
+                  <div v-if="displayNodeStats(activeNode.id, activeNode.s).length" class="text-[#88a8ff] leading-snug space-y-0.5">
+                    <div v-for="(st, idx) in displayNodeStats(activeNode.id, activeNode.s)" :key="idx">{{ st }}</div>
+                  </div>
+                  <div class="text-[10px] text-slate-500 font-mono pt-0.5">ID: {{ activeNode.id }}</div>
                 </div>
-                <div class="text-[10px] text-slate-500 font-mono">ID: {{ activeNode.id }}</div>
               </div>
 
               <div v-if="currentSteps.length" class="absolute right-3 top-3 hidden sm:flex flex-col gap-1 rounded-xl border border-slate-700/80 bg-[#0b0e14]/85 px-2.5 py-2 text-[10px] text-slate-300 pointer-events-none">
@@ -511,6 +513,47 @@
 
         let dragging = false;
         let dragStart = { x: 0, y: 0, cx: 0, cy: 0 };
+
+        // Official GGG Sprite Atlases (local WebP)
+        const sprites = {
+          activeMeta: null, activeImg: null,
+          disMeta: null, disImg: null,
+          frameMeta: null, frameImg: null,
+          bgMeta: null, bgImg: null,
+          ascBgSorceress: null, ascBgShadow: null
+        };
+
+        function loadImg(src) {
+          return new Promise(resolve => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => resolve(null);
+            img.src = src;
+          });
+        }
+
+        function getSkillFrame(n, isActive) {
+          const meta = isActive ? sprites.activeMeta : sprites.disMeta;
+          if (!meta || !n.i) return null;
+          const pfx = isActive
+            ? (n.t === 2 ? 'keystoneActive:' : n.t === 1 ? 'notableActive:' : 'normalActive:')
+            : (n.t === 2 ? 'keystoneInactive:' : n.t === 1 ? 'notableInactive:' : 'normalInactive:');
+          const fb = isActive ? 'normalActive:' : 'normalInactive:';
+          return meta.frames[pfx + n.i]?.frame || meta.frames[fb + n.i]?.frame || null;
+        }
+
+        function getRingFrame(n, isAllocated, isAsc) {
+          if (!sprites.frameMeta) return null;
+          const f = sprites.frameMeta.frames;
+          if (n.t === 2) return f[isAllocated ? 'frame:KeystoneFrameAllocated' : 'frame:KeystoneFrameUnallocated']?.frame || null;
+          if (n.t === 3) return f[isAllocated ? 'frame:JewelFrameAllocated' : 'frame:JewelFrameUnallocated']?.frame || null;
+          if (isAsc) {
+            if (n.t === 1) return f[isAllocated ? 'frame:AscendancyFrameNotableAllocated' : 'frame:AscendancyFrameNotableUnallocated']?.frame || null;
+            return f[isAllocated ? 'frame:AscendancyFrameNormalAllocated' : 'frame:AscendancyFrameNormalUnallocated']?.frame || null;
+          }
+          if (n.t === 1) return f[isAllocated ? 'frame:NotableFrameAllocated' : 'frame:NotableFrameUnallocated']?.frame || null;
+          return f[isAllocated ? 'frame:PSSkillFrameActive' : 'frame:PSSkillFrame']?.frame || null;
+        }
 
         function cleanText(s) {
           return String(s || '').replace(/\[[^\]|]+\|([^\]]+)\]/g, '$1').replace(/\[([^\]]+)\]/g, '$1');
@@ -642,18 +685,49 @@
           canvas.value.height = Math.round(h * dpr);
           const ctx = canvas.value.getContext('2d');
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.fillStyle = '#070a10';
+          ctx.fillStyle = '#080b10';
+          ctx.fillRect(0, 0, w, h);
+
+          // Subtle radial ambient glow like PoE 2 tree
+          const grad = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, Math.max(w, h) * 0.72);
+          grad.addColorStop(0, 'rgba(30, 36, 48, 0.55)');
+          grad.addColorStop(1, 'rgba(5, 7, 11, 0.95)');
+          ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
 
           const ascFilter = viewMode.value === 'asc' ? currentTree.value?.ascId : null;
           const alloc = allocatedMap.value;
           const q = searchQuery.value.trim().toLowerCase();
 
-          ctx.lineWidth = Math.max(0.8, cam.value.scale * 18);
-          ctx.strokeStyle = 'rgba(100,116,139,0.25)';
+          // Official Ascendancy artwork background
+          if (ascFilter) {
+            const ascImg = ascFilter === 'Sorceress2' ? sprites.ascBgSorceress : (ascFilter === 'Shadow2' ? sprites.ascBgShadow : null);
+            if (ascImg) {
+              ctx.save();
+              ctx.globalAlpha = 0.28;
+              const size = Math.min(w, h) * 0.92;
+              ctx.drawImage(ascImg, w / 2 - size / 2, h / 2 - size / 2, size, size);
+              ctx.restore();
+            }
+          } else if (sprites.bgImg && sprites.bgMeta?.frames?.['startNode:MainCircle']) {
+            // Official PoE 2 ornate center circle
+            const mc = sprites.bgMeta.frames['startNode:MainCircle'].frame;
+            const c = w2s(0, 0, w, h);
+            const r = 1850 * cam.value.scale;
+            if (r > 18) {
+              ctx.save();
+              ctx.globalAlpha = 0.5;
+              ctx.drawImage(sprites.bgImg, mc.x, mc.y, mc.w, mc.h, c.x - r, c.y - r, r * 2, r * 2);
+              ctx.restore();
+            }
+          }
+
+          // 1. Draw base edges
+          ctx.lineWidth = Math.max(0.8, cam.value.scale * 26);
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
           ctx.beginPath();
-          for (const [a, b] of baseData.value.edges) {
-            const na = baseData.value.nodes[a], nb = baseData.value.nodes[b];
+          for (const [a, b] of baseData.edges) {
+            const na = baseData.nodes[a], nb = baseData.nodes[b];
             if (!na || !nb) continue;
             if (ascFilter ? (na.a !== ascFilter || nb.a !== ascFilter) : (na.a || nb.a)) continue;
             const pa = w2s(na.x, na.y, w, h), pb = w2s(nb.x, nb.y, w, h);
@@ -662,24 +736,29 @@
           }
           ctx.stroke();
 
-          for (const [a, b] of baseData.value.edges) {
+          // 2. Draw allocated edges brightly (PoE glow style)
+          for (const [a, b] of baseData.edges) {
             const ma = alloc[a], mb = alloc[b];
             if (!ma || !mb) continue;
-            const na = baseData.value.nodes[a], nb = baseData.value.nodes[b];
+            const na = baseData.nodes[a], nb = baseData.nodes[b];
             if (!na || !nb) continue;
             if (ascFilter ? (na.a !== ascFilter || nb.a !== ascFilter) : (na.a || nb.a)) continue;
             const pa = w2s(na.x, na.y, w, h), pb = w2s(nb.x, nb.y, w, h);
             ctx.strokeStyle = ma.step >= mb.step ? ma.color : mb.color;
-            ctx.lineWidth = Math.max(2.2, cam.value.scale * 55);
+            ctx.lineWidth = Math.max(2.6, cam.value.scale * 64);
+            ctx.lineCap = 'round';
             ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
           }
 
-          for (const id of Object.keys(baseData.value.nodes)) {
-            const n = baseData.value.nodes[id];
+          // 3. Draw nodes with OFFICIAL GGG SPRITE ICONS + FRAMES
+          const useSprites = cam.value.scale > 0.032 && sprites.activeImg && sprites.disImg;
+          for (const id of Object.keys(baseData.nodes)) {
+            const n = baseData.nodes[id];
             if (ascFilter ? n.a !== ascFilter : !!n.a) continue;
             const p = w2s(n.x, n.y, w, h);
-            if (p.x < -30 || p.x > w + 30 || p.y < -30 || p.y > h + 30) continue;
+            if (p.x < -60 || p.x > w + 60 || p.y < -60 || p.y > h + 60) continue;
             const m = alloc[id];
+            const isHovered = activeNode.value?.id === id;
             const zh = zhDict.value[id];
             const isMatch = q && (
               (n.n || '').toLowerCase().includes(q) ||
@@ -687,26 +766,67 @@
               (n.s || []).some(s => s.toLowerCase().includes(q)) ||
               (zh?.stats || []).some(s => s.toLowerCase().includes(q))
             );
-            const r = Math.max(n.t >= 1 ? 3.2 : 1.7, (n.t === 2 ? 125 : n.t === 1 ? 92 : n.t === 3 ? 85 : n.t === 5 ? 110 : 52) * cam.value.scale);
+            const worldR = n.t === 2 ? 175 : n.t === 1 ? 132 : n.t === 3 ? 115 : n.t === 5 ? 140 : 88;
+            const r = Math.max(n.t >= 1 ? 4 : 2.2, worldR * cam.value.scale);
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r + (m ? 1.5 : 0), 0, Math.PI * 2);
-            if (isMatch) {
-              ctx.fillStyle = '#fb7185'; ctx.fill();
-              ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-            } else if (m) {
-              ctx.fillStyle = m.color; ctx.fill();
-              ctx.strokeStyle = '#070a10'; ctx.lineWidth = 1.4; ctx.stroke();
+            if (useSprites && n.t !== 5) {
+              const skFrame = getSkillFrame(n, !!(m || isHovered || isMatch));
+              const skImg = (m || isHovered || isMatch) ? sprites.activeImg : sprites.disImg;
+              if (skFrame && skImg) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r * 0.92, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(skImg, skFrame.x, skFrame.y, skFrame.w, skFrame.h, p.x - r, p.y - r, r * 2, r * 2);
+                ctx.restore();
+              } else {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, r * 0.85, 0, Math.PI * 2);
+                ctx.fillStyle = m ? m.color : '#222b3a';
+                ctx.fill();
+              }
+
+              // Official ornate frame ring
+              const ringFrame = getRingFrame(n, !!m, !!ascFilter);
+              if (ringFrame && sprites.frameImg) {
+                const frR = r * (n.t === 2 ? 1.38 : n.t === 1 ? 1.36 : 1.24);
+                ctx.drawImage(sprites.frameImg, ringFrame.x, ringFrame.y, ringFrame.w, ringFrame.h, p.x - frR, p.y - frR, frR * 2, frR * 2);
+              }
+
+              // Step highlight ring / search ring
+              if (isMatch) {
+                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.38, 0, Math.PI * 2);
+                ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3; ctx.stroke();
+              } else if (m) {
+                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.18, 0, Math.PI * 2);
+                ctx.strokeStyle = m.color; ctx.lineWidth = Math.max(2, cam.value.scale * 24); ctx.stroke();
+              } else if (isHovered) {
+                ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.22, 0, Math.PI * 2);
+                ctx.strokeStyle = '#e8d5b0'; ctx.lineWidth = 2; ctx.stroke();
+              }
             } else {
-              ctx.fillStyle = n.t === 2 ? '#eab308' : n.t === 1 ? '#64748b' : n.t === 3 ? '#38bdf8' : '#334155';
-              ctx.fill();
+              // Fast geometric fallback when zoomed far out
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, r + (m ? 1.2 : 0), 0, Math.PI * 2);
+              if (isMatch) {
+                ctx.fillStyle = '#fb7185'; ctx.fill();
+                ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+              } else if (m) {
+                ctx.fillStyle = m.color; ctx.fill();
+                ctx.strokeStyle = '#070a10'; ctx.lineWidth = 1.2; ctx.stroke();
+              } else {
+                ctx.fillStyle = n.t === 2 ? '#eab308' : n.t === 1 ? '#64748b' : n.t === 3 ? '#38bdf8' : '#334155';
+                ctx.fill();
+              }
             }
 
-            if ((n.t === 2 || n.t === 1 || (ascFilter && n.n)) && (cam.value.scale > 0.065 || (m && cam.value.scale > 0.04) || (isMatch && cam.value.scale > 0.032))) {
+            if ((n.t === 2 || n.t === 1 || (ascFilter && n.n)) && (cam.value.scale > 0.085 || (m && cam.value.scale > 0.055) || (isMatch && cam.value.scale > 0.04))) {
               ctx.font = (m || n.t === 2 ? '700 ' : '500 ') + '11px "Noto Sans TC", system-ui, sans-serif';
               ctx.textAlign = 'center';
-              ctx.fillStyle = isMatch ? '#fda4af' : (m ? '#f8fafc' : 'rgba(203,213,225,0.75)');
-              ctx.fillText(displayNodeName(id, n.n), p.x, p.y - r - 5);
+              ctx.fillStyle = 'rgba(0,0,0,0.85)';
+              ctx.fillText(displayNodeName(id, n.n), p.x + 1, p.y - r * 1.38 - 4);
+              ctx.fillStyle = isMatch ? '#fda4af' : (m ? '#f8fafc' : 'rgba(226,232,240,0.82)');
+              ctx.fillText(displayNodeName(id, n.n), p.x, p.y - r * 1.38 - 5);
             }
           }
         }
@@ -738,7 +858,10 @@
             cam.value.y = dragStart.cy - (e.clientY - dragStart.y) / cam.value.scale;
             draw(); return;
           }
-          hoveredNode.value = findNearest(e.clientX, e.clientY);
+          const next = findNearest(e.clientX, e.clientY);
+          const changed = (next?.id || null) !== (hoveredNode.value?.id || null);
+          hoveredNode.value = next;
+          if (changed) draw();
         }
         function onPointerUp(e) {
           const moved = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
@@ -757,14 +880,34 @@
 
         onMounted(async () => {
           try {
-            const [bRes, tRes, zRes] = await Promise.all([
+            const [bRes, tRes, zRes, smRes, sdmRes, fmRes, bgmRes, sImg, sdImg, fImg, bgImg, sorcBg, shadBg] = await Promise.all([
               fetch('./assets/base-tree.json'),
               fetch('./assets/build-trees.json'),
-              fetch('./assets/zh-tw-dict.json')
+              fetch('./assets/zh-tw-dict.json'),
+              fetch('./assets/sprites/skills.json'),
+              fetch('./assets/sprites/skills-disabled.json'),
+              fetch('./assets/sprites/frame.json'),
+              fetch('./assets/sprites/group-background.json'),
+              loadImg('./assets/sprites/skills.webp'),
+              loadImg('./assets/sprites/skills-disabled.webp'),
+              loadImg('./assets/sprites/frame.webp'),
+              loadImg('./assets/sprites/group-background.webp'),
+              loadImg('./assets/sprites/background-sorceress.webp'),
+              loadImg('./assets/sprites/background-shadow.webp')
             ]);
             baseData.value = await bRes.json();
             buildTrees.value = await tRes.json();
             if (zRes.ok) zhDict.value = await zRes.json();
+            if (smRes.ok) sprites.activeMeta = await smRes.json();
+            if (sdmRes.ok) sprites.disMeta = await sdmRes.json();
+            if (fmRes.ok) sprites.frameMeta = await fmRes.json();
+            if (bgmRes.ok) sprites.bgMeta = await bgmRes.json();
+            sprites.activeImg = sImg;
+            sprites.disImg = sdImg;
+            sprites.frameImg = fImg;
+            sprites.bgImg = bgImg;
+            sprites.ascBgSorceress = sorcBg;
+            sprites.ascBgShadow = shadBg;
             await nextTick();
             maxStep.value = currentSteps.value.length || 4;
           } catch (e) {
