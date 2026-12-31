@@ -94,6 +94,7 @@ window.POE2_ICONS = {
   "奇襲": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9CbGluZFN1cHBvcnRHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/a0e77e4bc2/BlindSupportGem.png",
   "癱瘓": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9NYWltU3VwcG9ydEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/b970a35b11/MaimSupportGem.png",
   "穿刺": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9JbXBhbGVTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/85abf5d762/ImpaleSupportGem.png",
+  "氣勢": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9BZGRlZEltcGV0dXNTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cebc02ce93/AddedImpetusSupportGem.png",
   "烏特雷的徵兆": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9MaW5lYWdlL0xpbmVhZ2VVaHRyZWRTdGFuZGFyZCIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/daf2b22c67/LineageUhtredStandard.png"
 };
 
@@ -410,6 +411,13 @@ window.POE2_BUILDS = [
         "護盾核心：堅忍屏障 (+50% ES)、強化屏障 (+25% ES)、純淨能量 (+30% ES)，合計 +286% 最大 ES。",
         "冰冷輸出：無盡暴雪 (+1 冰冷技能)、冰凍上限、強化灌注、毀壞 (+35% 範圍傷)、暴擊超載。",
         "觸發續航：活力 (+40% 觸發傷)、高效銘文 (+20% 保留效用)、秘術痕跡、時間專精 (+16% 冷卻恢復)。"
+      ],
+      order: [
+        { step: 1, level: "Lv 1～25", title: "起點往正上方走：法術傷與回魔", nodes: "原始力量 → 魔力回復／消耗效用", tip: "前期先拿穩定輸出跟不斷魔，讓冰霜新星順放。", focus: { x: 0, y: 120, scale: 2.1 } },
+        { step: 2, level: "Lv 25～50", title: "繼續往上與左分岐：冰冷與範圍", nodes: "無盡暴雪 (+1 冰冷技能)、毀壞 (+35% 範圍傷)", tip: "拉大冰霜新星與寒霜爆的清圖範圍與傷害。", focus: { x: 25, y: 210, scale: 2.2 } },
+        { step: 3, level: "Lv 50～70", title: "右上延伸：冰凍灌注與暴擊", nodes: "冰凍上限、強化灌注、暴擊超載", tip: "準備進入異圖前把暴擊與異常頻率撐起來。", focus: { x: -130, y: 195, scale: 2.2 } },
+        { step: 4, level: "Lv 70～85", title: "頂部與左側：能量護盾與保留", nodes: "堅忍屏障、強化屏障、純淨能量、高效銘文", tip: "全身高 ES 裝準備好之後，再點關鍵天賦「異靈之體 (CI)」。", focus: { x: 10, y: 255, scale: 2.1 } },
+        { step: 5, level: "Lv 85～100", title: "中央昇華輪與觸發收尾", nodes: "巔峰時刻 → 迷蹤形態 → 循環往復 → 流沙沙漏／活力", tip: "搭配精魂觸發「彗星」，完成終局循環。", focus: { x: 0, y: -10, scale: 2.6 } }
       ]
     }
   },
@@ -673,6 +681,12 @@ window.POE2_BUILDS = [
         "輸出核心：+148% 偷襲傷害、+125% 暴傷加成、+110% 攻擊傷、對稀有／傳奇 +50% 傷。",
         "閃避防禦：+87% 閃避、+72% ES、胸甲閃避轉 ES、閃避 8% 轉偏斜、敵擊中 25% 不幸。",
         "循環控制：+53% 冷卻恢復率、幽影上限 +2、+115% 致盲效果。"
+      ],
+      order: [
+        { step: 1, level: "Lv 1～25", title: "中右起點往右上主幹：匕首與攻速", nodes: "匕首／雙持攻擊傷害、攻擊速度、偷襲增傷", tip: "先衝基礎傷害與揮刀手感，讓暗影斗篷＋匕首刺擊順暢。", focus: { x: -40, y: 25, scale: 2.0 } },
+        { step: 2, level: "Lv 25～50", title: "右上主軸延伸：偷襲暴傷與冷卻", nodes: "偷襲傷害／暴擊傷害加成、冷卻恢復率", tip: "縮短暗影斗篷冷卻，讓潛行爆發循環不斷檔。", focus: { x: -165, y: 85, scale: 2.1 } },
+        { step: 3, level: "Lv 50～70", title: "下方分支：閃避與生存", nodes: "閃避值、最大能量護盾、閃避轉偏斜", tip: "補齊防禦面，降低中後期被秒殺的風險。", focus: { x: -185, y: -45, scale: 2.1 } },
+        { step: 4, level: "Lv 70～100", title: "最右上外圈＋昇華輪收尾", nodes: "幽影上限、致盲效果、專業規劃 → 完美犯罪 → 偷取視覺 → 卡迪根熔爐", tip: "配合寒冬嚙蝕與替死鬼，達成終局 17k 閃避＋9.8k 偏斜。", focus: { x: -250, y: 140, scale: 2.1 } }
       ]
     }
   }
