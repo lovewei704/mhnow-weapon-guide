@@ -458,6 +458,16 @@ window.POE2_BUILDS = [
         end: "閃電淨化 + 冷卻恢復"
       },
       {
+        slot: "生命藥劑",
+        item: "終極生命藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
+        shortMods: ["3秒回 1,824", "+68% 恢復量", "+62% 充能"],
+        early: "隨時換最高階紅水",
+        mid: "洗高恢復量／瞬回",
+        end: "終極生命藥劑"
+      },
+      {
         slot: "魔力藥劑",
         item: "拉維安加之泉",
         rarity: "傳奇",
@@ -468,6 +478,26 @@ window.POE2_BUILDS = [
         early: "一般最高階藍水",
         mid: "有錢優先入手",
         end: "搭天界調劑天賦"
+      },
+      {
+        slot: "生命藥劑",
+        item: "終極生命藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
+        shortMods: ["3秒回 1,877", "+70% 恢復量", "-23% 充能消耗"],
+        early: "隨時換最高階紅水",
+        mid: "洗高恢復量／減消耗",
+        end: "終極生命藥劑"
+      },
+      {
+        slot: "魔力藥劑",
+        item: "終極魔力藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/ff9d3e75d9/FlaskMana09.png",
+        shortMods: ["3秒回 618", "+66% 恢復量", "-28% 充能消耗"],
+        early: "隨時換最高階藍水",
+        mid: "洗高恢復量／減消耗",
+        end: "終極魔力藥劑"
       },
       {
         slot: "護符組合",
@@ -831,6 +861,26 @@ window.POE2_BUILDS = [
         early: "生命 + 抗性腰帶",
         mid: "抗性 + 2 護符欄",
         end: "終局夢想神裝"
+      },
+      {
+        slot: "生命藥劑",
+        item: "終極生命藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
+        shortMods: ["3秒回 1,877", "+70% 恢復量", "-23% 充能消耗"],
+        early: "隨時換最高階紅水",
+        mid: "洗高恢復量／減消耗",
+        end: "終極生命藥劑"
+      },
+      {
+        slot: "魔力藥劑",
+        item: "終極魔力藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/ff9d3e75d9/FlaskMana09.png",
+        shortMods: ["3秒回 618", "+66% 恢復量", "-28% 充能消耗"],
+        early: "隨時換最高階藍水",
+        mid: "洗高恢復量／減消耗",
+        end: "終極魔力藥劑"
       },
       {
         slot: "護符組合",

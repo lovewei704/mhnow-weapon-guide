@@ -53,18 +53,33 @@
     .doll-slot {
       transition: transform 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
     }
-    .doll-slot:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .doll-slot:hover { border-color: var(--primary); background: rgba(56, 189, 248, 0.08); }
     .doll-slot.selected {
       border-color: var(--primary) !important;
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 45%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 50%, transparent);
     }
     .doll-slot.core-slot {
-      border-color: rgba(251, 113, 133, 0.75);
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.12), rgba(19, 24, 35, 0.92));
+      border-color: rgba(251, 113, 133, 0.85);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.14), rgba(15, 20, 30, 0.92));
     }
     .doll-slot.chase-slot {
       border-style: dashed;
-      border-color: rgba(167, 139, 250, 0.7);
+      border-color: rgba(167, 139, 250, 0.8);
+    }
+    /* Authentic PoE 2 8x8 Equipment Paper-Doll Grid (matches in-game & poe.ninja proportions) */
+    .poe-doll-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 38px);
+      grid-template-rows: repeat(8, 38px);
+      gap: 6px;
+      justify-content: center;
+    }
+    @media (min-width: 520px) {
+      .poe-doll-grid {
+        grid-template-columns: repeat(8, 52px);
+        grid-template-rows: repeat(8, 52px);
+        gap: 8px;
+      }
     }
   </style>
 </head>
@@ -456,138 +471,160 @@
 
         <!-- Paper-Doll Diagram (Left) + Selected Slot Inspector (Right) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Left: PoE-Style Character Equipment Paper-Doll -->
+          <!-- Left: Authentic PoE 2 8x8 Equipment Paper-Doll (matches in-game & poe.ninja) -->
           <div class="lg:col-span-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-[var(--foreground)]">角色裝備配置圖（點任一部位看怎麼穿／怎麼換）</h3>
+                <h3 class="text-sm font-bold text-[var(--foreground)]">角色裝備配置圖（完全比照遊戲內／poe.ninja 部位比例）</h3>
                 <div class="text-[11px] text-[var(--muted-foreground)]">
-                  目前檢視階段：<strong class="tone-sky">{{ gearPhaseLabel }}</strong>（每個部位直接顯示該階段要找的裝備）
+                  點任一裝備格，右側即時顯示「前期 → 中期 → 終局」換裝與平替說明
                 </div>
+              </div>
+              <!-- Weapon Set I / II Switcher just like PoE 2 -->
+              <div class="flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px]">
+                <button type="button" @click="weaponSet = 1" :class="weaponSet === 1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'" class="px-2.5 py-0.5 rounded-md font-bold cursor-pointer transition">武器組 I</button>
+                <button type="button" @click="weaponSet = 2" :disabled="!gearSlots.set2" :class="weaponSet === 2 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : (!gearSlots.set2 ? 'opacity-35 cursor-not-allowed text-[var(--muted-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer')" class="px-2.5 py-0.5 rounded-md font-bold transition">武器組 II</button>
               </div>
             </div>
 
-            <!-- Main Body Paper-Doll Grid (3 columns mirroring PoE 2 inventory) -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-2.5 max-w-[520px] mx-auto">
-              <!-- Column 1: Main Hand Weapon (tall) + Gloves + Ring 1 -->
-              <div class="space-y-2 sm:space-y-2.5 flex flex-col">
-                <button v-if="gearSlots.mainhand" type="button" @click="selectGear(gearSlots.mainhand)"
-                  class="doll-slot flex-1 min-h-[146px] rounded-xl border-2 bg-[var(--background)] p-2 flex flex-col items-center justify-between cursor-pointer text-center relative"
-                  :class="slotCardClasses(gearSlots.mainhand)">
-                  <span class="text-[10px] font-bold text-[var(--muted-foreground)]">{{ gearSlots.mainhand.slot }}</span>
-                  <img v-if="gearSlots.mainhand.icon" :src="gearSlots.mainhand.icon" :alt="gearSlots.mainhand.item" referrerpolicy="no-referrer" class="w-12 h-20 object-contain my-1" />
-                  <div class="w-full space-y-0.5">
-                    <div v-if="gearSlots.mainhand.tierTag" class="text-[9px] font-bold px-1.5 py-0.5 rounded inline-block" :class="tierPillClass(gearSlots.mainhand.tierTag)">{{ shortTier(gearSlots.mainhand.tierTag) }}</div>
-                    <div class="text-[10px] font-bold text-[var(--foreground)] leading-tight line-clamp-2">{{ gearSlotSubtitle(gearSlots.mainhand) }}</div>
-                  </div>
+            <!-- True 8x8 PoE 2 Paper-Doll Grid -->
+            <div class="rounded-xl border border-[var(--border)] bg-[#0c1018] py-4 px-2 overflow-x-auto">
+              <div class="poe-doll-grid mx-auto">
+                <!-- Main Hand Weapon (Col 1-2, Row 1-4 => 2x4 tall) -->
+                <button v-if="activeMainhand" type="button" @click="selectGear(activeMainhand)" :title="activeMainhand.slot + '：' + activeMainhand.item"
+                  style="grid-column: 1 / 3; grid-row: 1 / 5;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(activeMainhand)">
+                  <img v-if="activeMainhand.icon" :src="activeMainhand.icon" :alt="activeMainhand.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span v-if="activeMainhand.tierTag" class="absolute top-1 left-1 text-[9px] font-bold px-1 py-0.5 rounded border leading-none" :class="tierPillClass(activeMainhand.tierTag)">{{ shortTier(activeMainhand.tierTag) }}</span>
+                  <span class="absolute bottom-1 right-1 text-[9px] font-semibold px-1 rounded bg-black/70 text-slate-300 leading-tight">{{ weaponSet === 2 ? '組 II' : '主手' }}</span>
                 </button>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button v-if="gearSlots.ring1" type="button" @click="selectGear(gearSlots.ring1)"
-                    class="doll-slot min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.ring1)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">戒指 1</span>
-                    <img v-if="gearSlots.ring1.icon" :src="gearSlots.ring1.icon" :alt="gearSlots.ring1.item" referrerpolicy="no-referrer" class="w-8 h-8 object-contain" />
-                    <span class="text-[9px] text-[var(--foreground)] truncate w-full">{{ gearSlotSubtitle(gearSlots.ring1) }}</span>
-                  </button>
-                  <button v-if="gearSlots.gloves" type="button" @click="selectGear(gearSlots.gloves)"
-                    class="doll-slot min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.gloves)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">手套</span>
-                    <img v-if="gearSlots.gloves.icon" :src="gearSlots.gloves.icon" :alt="gearSlots.gloves.item" referrerpolicy="no-referrer" class="w-8 h-8 object-contain" />
-                    <span v-if="gearSlots.gloves.tierTag" class="text-[8px] font-bold px-1 rounded" :class="tierPillClass(gearSlots.gloves.tierTag)">{{ shortTier(gearSlots.gloves.tierTag) }}</span>
-                    <span v-else class="text-[9px] text-[var(--foreground)] truncate w-full">{{ gearSlotSubtitle(gearSlots.gloves) }}</span>
-                  </button>
-                </div>
-              </div>
 
-              <!-- Column 2: Helm + Amulet + Body Armour + Belt -->
-              <div class="space-y-2 sm:space-y-2.5 flex flex-col">
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button v-if="gearSlots.helm" type="button" @click="selectGear(gearSlots.helm)"
-                    class="doll-slot col-span-2 min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.helm)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">頭盔</span>
-                    <img v-if="gearSlots.helm.icon" :src="gearSlots.helm.icon" :alt="gearSlots.helm.item" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" />
-                    <span class="text-[9px] font-semibold text-[var(--foreground)] truncate w-full">{{ gearSlotSubtitle(gearSlots.helm) }}</span>
-                  </button>
-                  <button v-if="gearSlots.amulet" type="button" @click="selectGear(gearSlots.amulet)"
-                    class="doll-slot col-span-1 min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.amulet)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">項鍊</span>
-                    <img v-if="gearSlots.amulet.icon" :src="gearSlots.amulet.icon" :alt="gearSlots.amulet.item" referrerpolicy="no-referrer" class="w-7 h-7 object-contain" />
-                    <span class="text-[8px] text-[var(--foreground)] truncate w-full">+精魂</span>
-                  </button>
-                </div>
-                <button v-if="gearSlots.body" type="button" @click="selectGear(gearSlots.body)"
-                  class="doll-slot flex-1 min-h-[116px] rounded-xl border-2 bg-[var(--background)] p-2 flex flex-col items-center justify-between cursor-pointer text-center"
-                  :class="slotCardClasses(gearSlots.body)">
-                  <span class="text-[10px] font-bold text-[var(--muted-foreground)]">胸甲</span>
-                  <img v-if="gearSlots.body.icon" :src="gearSlots.body.icon" :alt="gearSlots.body.item" referrerpolicy="no-referrer" class="w-12 h-16 object-contain" />
-                  <span class="text-[10px] font-bold text-[var(--foreground)] leading-tight line-clamp-2">{{ gearSlotSubtitle(gearSlots.body) }}</span>
+                <!-- Helm (Col 4-5, Row 1-2 => 2x2 square) -->
+                <button v-if="gearSlots.helm" type="button" @click="selectGear(gearSlots.helm)" :title="'頭盔：' + gearSlots.helm.item"
+                  style="grid-column: 4 / 6; grid-row: 1 / 3;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.helm)">
+                  <img v-if="gearSlots.helm.icon" :src="gearSlots.helm.icon" :alt="gearSlots.helm.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span class="absolute bottom-0.5 right-1 text-[9px] px-1 rounded bg-black/70 text-slate-300">頭盔</span>
                 </button>
-                <button v-if="gearSlots.belt" type="button" @click="selectGear(gearSlots.belt)"
-                  class="doll-slot min-h-[62px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex items-center justify-center gap-2 cursor-pointer text-left"
-                  :class="slotCardClasses(gearSlots.belt)">
-                  <img v-if="gearSlots.belt.icon" :src="gearSlots.belt.icon" :alt="gearSlots.belt.item" referrerpolicy="no-referrer" class="w-10 h-6 object-contain shrink-0" />
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1">
-                      <span class="text-[9px] font-bold text-[var(--muted-foreground)]">腰帶</span>
-                      <span v-if="gearSlots.belt.tierTag" class="text-[8px] font-bold px-1 rounded" :class="tierPillClass(gearSlots.belt.tierTag)">{{ shortTier(gearSlots.belt.tierTag) }}</span>
-                    </div>
-                    <div class="text-[9px] font-bold text-[var(--foreground)] truncate">{{ gearSlotSubtitle(gearSlots.belt) }}</div>
-                  </div>
-                </button>
-              </div>
 
-              <!-- Column 3: Offhand/Set2 (tall) + Ring 2 + Boots -->
-              <div class="space-y-2 sm:space-y-2.5 flex flex-col">
-                <button v-if="gearSlots.offhand" type="button" @click="selectGear(gearSlots.offhand)"
-                  class="doll-slot flex-1 min-h-[146px] rounded-xl border-2 bg-[var(--background)] p-2 flex flex-col items-center justify-between cursor-pointer text-center"
+                <!-- Off Hand Weapon (Col 7-8, Row 1-4 => 2x4 tall) -->
+                <button v-if="weaponSet === 1 && gearSlots.offhand" type="button" @click="selectGear(gearSlots.offhand)" :title="'副手：' + gearSlots.offhand.item"
+                  style="grid-column: 7 / 9; grid-row: 1 / 5;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
                   :class="slotCardClasses(gearSlots.offhand)">
-                  <span class="text-[10px] font-bold text-[var(--muted-foreground)]">{{ gearSlots.offhand.slot }}</span>
-                  <img v-if="gearSlots.offhand.icon" :src="gearSlots.offhand.icon" :alt="gearSlots.offhand.item" referrerpolicy="no-referrer" class="w-12 h-20 object-contain my-1" />
-                  <div class="text-[10px] font-bold text-[var(--foreground)] leading-tight line-clamp-2">{{ gearSlotSubtitle(gearSlots.offhand) }}</div>
+                  <img v-if="gearSlots.offhand.icon" :src="gearSlots.offhand.icon" :alt="gearSlots.offhand.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span class="absolute bottom-1 right-1 text-[9px] font-semibold px-1 rounded bg-black/70 text-slate-300">副手</span>
                 </button>
-                <div v-else class="flex-1 min-h-[146px] rounded-xl border border-dashed border-[var(--border)] bg-[var(--background)]/40 p-2 flex flex-col items-center justify-center text-center">
-                  <span class="text-[10px] font-bold text-[var(--muted-foreground)]">雙手武器</span>
-                  <span class="text-[10px] text-[var(--muted-foreground)]/70 mt-1">副手格不裝備</span>
+                <div v-else style="grid-column: 7 / 9; grid-row: 1 / 5;"
+                  class="rounded-md border border-dashed border-slate-700/70 bg-[#101520]/60 flex flex-col items-center justify-center text-center p-2">
+                  <span class="text-[10px] font-bold text-slate-500">{{ weaponSet === 2 ? '空副手' : '雙手武器' }}</span>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button v-if="gearSlots.ring2" type="button" @click="selectGear(gearSlots.ring2)"
-                    class="doll-slot min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.ring2)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">戒指 2</span>
-                    <img v-if="gearSlots.ring2.icon" :src="gearSlots.ring2.icon" :alt="gearSlots.ring2.item" referrerpolicy="no-referrer" class="w-8 h-8 object-contain" />
-                    <span class="text-[9px] text-[var(--foreground)] truncate w-full">{{ gearSlotSubtitle(gearSlots.ring2) }}</span>
-                  </button>
-                  <button v-if="gearSlots.boots" type="button" @click="selectGear(gearSlots.boots)"
-                    class="doll-slot min-h-[76px] rounded-xl border-2 bg-[var(--background)] p-1.5 flex flex-col items-center justify-between cursor-pointer text-center"
-                    :class="slotCardClasses(gearSlots.boots)">
-                    <span class="text-[9px] font-bold text-[var(--muted-foreground)]">鞋子</span>
-                    <img v-if="gearSlots.boots.icon" :src="gearSlots.boots.icon" :alt="gearSlots.boots.item" referrerpolicy="no-referrer" class="w-8 h-8 object-contain" />
-                    <span class="text-[9px] font-bold text-[var(--foreground)] truncate w-full">{{ gearSlotSubtitle(gearSlots.boots) }}</span>
-                  </button>
-                </div>
+
+                <!-- Amulet (Col 6, Row 3 => 1x1 small square) -->
+                <button v-if="gearSlots.amulet" type="button" @click="selectGear(gearSlots.amulet)" :title="'項鍊：' + gearSlots.amulet.item"
+                  style="grid-column: 6 / 7; grid-row: 3 / 4;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.amulet)">
+                  <img v-if="gearSlots.amulet.icon" :src="gearSlots.amulet.icon" :alt="gearSlots.amulet.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                </button>
+
+                <!-- Body Armour (Col 4-5, Row 3-5 => 2x3 tall) -->
+                <button v-if="gearSlots.body" type="button" @click="selectGear(gearSlots.body)" :title="'胸甲：' + gearSlots.body.item"
+                  style="grid-column: 4 / 6; grid-row: 3 / 6;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.body)">
+                  <img v-if="gearSlots.body.icon" :src="gearSlots.body.icon" :alt="gearSlots.body.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span class="absolute bottom-0.5 right-1 text-[9px] px-1 rounded bg-black/70 text-slate-300">胸甲</span>
+                </button>
+
+                <!-- Ring 1 (Col 3, Row 4 => 1x1 small square) -->
+                <button v-if="gearSlots.ring1" type="button" @click="selectGear(gearSlots.ring1)" :title="'戒指 1：' + gearSlots.ring1.item"
+                  style="grid-column: 3 / 4; grid-row: 4 / 5;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.ring1)">
+                  <img v-if="gearSlots.ring1.icon" :src="gearSlots.ring1.icon" :alt="gearSlots.ring1.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                </button>
+
+                <!-- Ring 2 (Col 6, Row 4 => 1x1 small square) -->
+                <button v-if="gearSlots.ring2" type="button" @click="selectGear(gearSlots.ring2)" :title="'戒指 2：' + gearSlots.ring2.item"
+                  style="grid-column: 6 / 7; grid-row: 4 / 5;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.ring2)">
+                  <img v-if="gearSlots.ring2.icon" :src="gearSlots.ring2.icon" :alt="gearSlots.ring2.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                </button>
+
+                <!-- Gloves (Col 2-3, Row 5-6 => 2x2 square) -->
+                <button v-if="gearSlots.gloves" type="button" @click="selectGear(gearSlots.gloves)" :title="'手套：' + gearSlots.gloves.item"
+                  style="grid-column: 2 / 4; grid-row: 5 / 7;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.gloves)">
+                  <img v-if="gearSlots.gloves.icon" :src="gearSlots.gloves.icon" :alt="gearSlots.gloves.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span v-if="gearSlots.gloves.tierTag" class="absolute top-1 left-1 text-[9px] font-bold px-1 py-0.5 rounded border leading-none" :class="tierPillClass(gearSlots.gloves.tierTag)">{{ shortTier(gearSlots.gloves.tierTag) }}</span>
+                  <span class="absolute bottom-0.5 right-1 text-[9px] px-1 rounded bg-black/70 text-slate-300">手套</span>
+                </button>
+
+                <!-- Belt (Col 4-5, Row 6 => 2x1 wide) -->
+                <button v-if="gearSlots.belt" type="button" @click="selectGear(gearSlots.belt)" :title="'腰帶：' + gearSlots.belt.item"
+                  style="grid-column: 4 / 6; grid-row: 6 / 7;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.belt)">
+                  <img v-if="gearSlots.belt.icon" :src="gearSlots.belt.icon" :alt="gearSlots.belt.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span v-if="gearSlots.belt.tierTag" class="absolute top-0.5 left-1 text-[8px] font-bold px-1 rounded border leading-tight" :class="tierPillClass(gearSlots.belt.tierTag)">{{ shortTier(gearSlots.belt.tierTag) }}</span>
+                </button>
+
+                <!-- Boots (Col 6-7, Row 5-6 => 2x2 square) -->
+                <button v-if="gearSlots.boots" type="button" @click="selectGear(gearSlots.boots)" :title="'鞋子：' + gearSlots.boots.item"
+                  style="grid-column: 6 / 8; grid-row: 5 / 7;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.boots)">
+                  <img v-if="gearSlots.boots.icon" :src="gearSlots.boots.icon" :alt="gearSlots.boots.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span class="absolute bottom-0.5 right-1 text-[9px] px-1 rounded bg-black/70 text-slate-300">鞋子</span>
+                </button>
+
+                <!-- Life Flask (Col 2, Row 7-8 => 1x2 tall) -->
+                <button v-if="gearSlots.lifeFlask" type="button" @click="selectGear(gearSlots.lifeFlask)" :title="'生命藥劑：' + gearSlots.lifeFlask.item"
+                  style="grid-column: 2 / 3; grid-row: 7 / 9;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.lifeFlask)">
+                  <img v-if="gearSlots.lifeFlask.icon" :src="gearSlots.lifeFlask.icon" :alt="gearSlots.lifeFlask.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                </button>
+
+                <!-- Charms Bar (Col 3-6, Row 7 => 3-charm horizontal strip centered) -->
+                <button v-if="gearSlots.charm" type="button" @click="selectGear(gearSlots.charm)" :title="'護符組合：' + gearSlots.charm.item"
+                  style="grid-column: 4 / 6; grid-row: 7 / 8;"
+                  class="doll-slot rounded-md border bg-[#161c28] px-1.5 py-1 flex items-center justify-center gap-1.5 cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.charm)">
+                  <img v-if="gearSlots.charm.icon" :src="gearSlots.charm.icon" :alt="gearSlots.charm.item" referrerpolicy="no-referrer" class="w-7 h-7 object-contain" />
+                  <span class="text-[10px] font-bold text-slate-300">護符</span>
+                </button>
+
+                <!-- Mana Flask (Col 7, Row 7-8 => 1x2 tall) -->
+                <button v-if="gearSlots.manaFlask" type="button" @click="selectGear(gearSlots.manaFlask)" :title="'魔力藥劑：' + gearSlots.manaFlask.item"
+                  style="grid-column: 7 / 8; grid-row: 7 / 9;"
+                  class="doll-slot rounded-md border bg-[#161c28] p-1 flex items-center justify-center cursor-pointer relative"
+                  :class="slotCardClasses(gearSlots.manaFlask)">
+                  <img v-if="gearSlots.manaFlask.icon" :src="gearSlots.manaFlask.icon" :alt="gearSlots.manaFlask.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span v-if="gearSlots.manaFlask.tierTag" class="absolute top-0.5 left-0.5 text-[8px] font-bold px-1 rounded border leading-tight" :class="tierPillClass(gearSlots.manaFlask.tierTag)">必買</span>
+                </button>
               </div>
             </div>
 
-            <!-- Bottom Row: Set II Weapon / Flask / Charms / Jewels -->
-            <div v-if="gearExtras.length" class="pt-2 border-t border-[var(--border)]">
-              <div class="text-[10px] font-bold text-[var(--muted-foreground)] mb-1.5">藥劑・護符・珠寶・武器組 II</div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <button v-for="ex in gearExtras" :key="ex.slot + ex.item" type="button" @click="selectGear(ex)"
-                  class="doll-slot rounded-xl border-2 bg-[var(--background)] p-2 flex items-center gap-2 cursor-pointer text-left"
-                  :class="slotCardClasses(ex)">
-                  <img v-if="ex.icon" :src="ex.icon" :alt="ex.item" referrerpolicy="no-referrer" class="w-9 h-9 object-contain shrink-0" />
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1">
-                      <span class="text-[10px] font-bold text-[var(--muted-foreground)]">{{ ex.slot }}</span>
-                      <span v-if="ex.tierTag" class="text-[8px] font-bold px-1 rounded" :class="tierPillClass(ex.tierTag)">{{ shortTier(ex.tierTag) }}</span>
-                    </div>
-                    <div class="text-[10px] font-bold text-[var(--foreground)] truncate">{{ gearSlotSubtitle(ex) }}</div>
+            <!-- Jewels / Extras row below Paper-Doll (just like poe.ninja) -->
+            <div v-if="gearExtras.length" class="pt-1 flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold text-[var(--muted-foreground)]">珠寶與其他：</span>
+              <button v-for="ex in gearExtras" :key="ex.slot + ex.item" type="button" @click="selectGear(ex)"
+                class="doll-slot rounded-lg border bg-[#161c28] px-2.5 py-1.5 flex items-center gap-2 cursor-pointer text-left"
+                :class="slotCardClasses(ex)">
+                <img v-if="ex.icon" :src="ex.icon" :alt="ex.item" referrerpolicy="no-referrer" class="w-7 h-7 object-contain shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] font-bold text-slate-200">{{ ex.slot }}</span>
+                    <span v-if="ex.tierTag" class="text-[8px] font-bold px-1 rounded border" :class="tierPillClass(ex.tierTag)">{{ shortTier(ex.tierTag) }}</span>
                   </div>
-                </button>
-              </div>
+                </div>
+              </button>
             </div>
           </div>
 
@@ -1348,6 +1385,7 @@
         const contentQuery = ref('');
         const gearRarity = ref('all');
         const selectedGearSlot = ref('');
+        const weaponSet = ref(1);
         const comboMode = ref('map');
         const copiedText = ref('');
         const isLight = ref(document.documentElement.classList.contains('light'));
@@ -1452,13 +1490,14 @@
           });
         });
 
-        // Map gear items into PoE Paper-Doll body slots + bottom extras
+        // Map gear items into authentic PoE 2 8x8 Paper-Doll slots + bottom extras (Jewels)
         const gearSlots = computed(() => {
           const list = activeBuild.value?.gear || [];
           const find = re => list.find(g => re.test(g.slot));
           return {
             mainhand: find(/武器（長杖）|主手武器/),
             offhand: find(/副手武器/),
+            set2: find(/武器組\s*II/),
             helm: find(/頭盔/),
             amulet: find(/項鍊/),
             body: find(/胸甲/),
@@ -1466,8 +1505,16 @@
             ring1: find(/戒指\s*1/),
             ring2: find(/戒指\s*2/),
             belt: find(/腰帶/),
-            boots: find(/鞋子/)
+            boots: find(/鞋子/),
+            lifeFlask: find(/生命藥劑/),
+            manaFlask: find(/魔力藥劑/),
+            charm: find(/護符/)
           };
+        });
+
+        const activeMainhand = computed(() => {
+          if (weaponSet.value === 2 && gearSlots.value.set2) return gearSlots.value.set2;
+          return gearSlots.value.mainhand;
         });
 
         const gearExtras = computed(() => {
@@ -1565,6 +1612,7 @@
           activeBuildId.value = id;
           gearRarity.value = 'all';
           selectedGearSlot.value = '';
+          weaponSet.value = 1;
           loadProgress(id);
           try {
             const u = new URL(window.location.href);
@@ -1603,7 +1651,7 @@
         return {
           meta, activeBuildId, buildQuery, activeTab, skillView, tierGemType, contentQuery, gearRarity, comboMode, copiedText, isLight, stageFilter, selectedGems, progress,
           stageOptions, tabs, filteredBuilds, activeBuild, activeComboSteps, activeTierRows, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
-          gearSlots, gearExtras, selectedGear, gearPhaseLabel, selectGear, gearSlotSubtitle, shortTier, tierPillClass, slotCardClasses,
+          gearSlots, activeMainhand, weaponSet, gearExtras, selectedGear, gearPhaseLabel, selectGear, gearSlotSubtitle, shortTier, tierPillClass, slotCardClasses,
           getIcon, getSelectedGem, getGemDetail, accentBadge, stageBadge, selectBuild, setTab, setStageFilter, toggleCheck, resetProgress, phaseDoneCount, toggleTheme, copyRegex
         };
       }
