@@ -69,12 +69,19 @@
     /* Authentic PoE 2 8x8 Equipment Paper-Doll Grid (matches in-game & poe.ninja proportions) */
     .poe-doll-grid {
       display: grid;
-      grid-template-columns: repeat(8, 38px);
-      grid-template-rows: repeat(8, 38px);
-      gap: 6px;
+      grid-template-columns: repeat(8, 31px);
+      grid-template-rows: repeat(8, 31px);
+      gap: 4px;
       justify-content: center;
     }
-    @media (min-width: 520px) {
+    @media (min-width: 440px) {
+      .poe-doll-grid {
+        grid-template-columns: repeat(8, 40px);
+        grid-template-rows: repeat(8, 40px);
+        gap: 6px;
+      }
+    }
+    @media (min-width: 560px) {
       .poe-doll-grid {
         grid-template-columns: repeat(8, 52px);
         grid-template-rows: repeat(8, 52px);
