@@ -1274,7 +1274,7 @@ window.POE2_BUILDS = [
         rarity: "稀有",
         tierTag: "進階強化",
         budgetAlt: "先買雙詞（穿刺幅度＋異常幅度）黃珠寶，頂配再補信念稜鏡（迴旋之刃等級）與蒼白君主",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvV2VsbG9mU291bHMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/48cf1b5a06/WellofSouls.png",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png",
         shortMods: ["8–12% 穿刺幅度", "8–12% 異常幅度", "異常傷害快 4–6%", "12–18% 暴擊傷害"],
         early: "前期免買",
         mid: "補雙詞翠綠珠寶",
