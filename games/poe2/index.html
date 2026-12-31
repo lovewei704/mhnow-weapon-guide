@@ -426,11 +426,11 @@
           </div>
           ${b.warning ? `<div class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs leading-relaxed"><strong class="tone-amber">必看提醒：</strong><span>${escapeHtml(b.warning)}</span></div>` : ''}
           ${comboHtml}
-          <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
             ${(b.stats || []).map(s => `
-              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2 text-center">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-center min-w-0">
                 <div class="text-[10px] text-[var(--muted-foreground)] truncate">${escapeHtml(s.label)}</div>
-                <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] mt-0.5">${escapeHtml(s.value)}</div>
+                <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] mt-0.5 whitespace-nowrap">${escapeHtml(s.value)}</div>
               </div>
             `).join('')}
           </div>
@@ -566,9 +566,9 @@
 
                   <!-- Visual Interactive Socket Link Chain -->
                   <div class="overflow-x-auto pb-1">
-                    <div class="flex items-center min-w-max py-1">
+                    <div class="flex items-stretch min-w-max py-1">
                       <button type="button" data-group="${escapeHtml(s.name)}" data-gem="${escapeHtml(s.name)}"
-                        class="gem-node ${isMainSelected ? 'selected' : ''} flex flex-col items-center gap-1 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] cursor-pointer w-20 shrink-0">
+                        class="gem-node ${isMainSelected ? 'selected' : ''} flex flex-col items-center justify-center gap-1 p-2 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] cursor-pointer w-[84px] min-h-[86px] shrink-0">
                         ${gemImgHtml(s.name, 'w-10 h-10')}
                         <span class="text-[10px] font-bold text-[var(--foreground)] leading-tight text-center">${escapeHtml(s.name)}</span>
                       </button>
@@ -576,14 +576,14 @@
                       ${(s.supports && s.supports.length) ? s.supports.map(sup => {
                         const supSel = selectedName === sup;
                         return `
-                          <span class="link-line"></span>
+                          <span class="link-line self-center"></span>
                           <button type="button" data-group="${escapeHtml(s.name)}" data-gem="${escapeHtml(sup)}"
-                            class="gem-node ${supSel ? 'selected' : ''} flex flex-col items-center gap-1 p-2 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer w-[76px] shrink-0">
+                            class="gem-node ${supSel ? 'selected' : ''} flex flex-col items-center justify-center gap-1 p-2 rounded-xl border border-[var(--border)] bg-[var(--background)] cursor-pointer w-[82px] min-h-[86px] shrink-0">
                             ${gemImgHtml(sup, 'w-8 h-8')}
                             <span class="text-[10px] font-semibold text-[var(--foreground)] leading-tight text-center">${escapeHtml(sup)}</span>
                           </button>
                         `;
-                      }).join('') : `<span class="ml-3 text-[11px] text-[var(--muted-foreground)]">（此技能無需插槽輔助寶石）</span>`}
+                      }).join('') : `<span class="ml-3 self-center text-[11px] text-[var(--muted-foreground)]">（此技能無需插槽輔助寶石）</span>`}
                     </div>
                   </div>
 
@@ -675,7 +675,7 @@
                       <div class="${activeStep === 'early' ? 'text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'} leading-tight mt-0.5">${escapeHtml(g.early || '-')}</div>
                     </div>
                     <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5 ${activeStep === 'mid' ? 'border-sky-500 ring-1 ring-sky-500/40' : 'border-[var(--border)]'}">
-                      <div class="font-bold tone-sky">過渡</div>
+                      <div class="font-bold tone-sky">中期／過渡</div>
                       <div class="${activeStep === 'mid' ? 'text-[var(--foreground)] font-semibold' : 'text-[var(--muted-foreground)]'} leading-tight mt-0.5">${escapeHtml(g.mid || '-')}</div>
                     </div>
                     <div class="rounded-lg bg-[var(--background)] border px-2 py-1.5 ${activeStep === 'end' ? 'border-violet-500 ring-1 ring-violet-500/40' : 'border-[var(--border)]'}">
@@ -766,7 +766,7 @@
                 <button type="button" id="tree-zoom-out" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">-</button>
                 <span id="tree-zoom-label" class="text-xs font-mono px-1.5 text-[var(--muted-foreground)] min-w-[44px] text-center">130%</span>
                 <button type="button" id="tree-zoom-in" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">+</button>
-                <button type="button" id="tree-reset" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">重置</button>
+                <button type="button" id="tree-reset" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全景 100%</button>
                 <button type="button" id="tree-fullscreen" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全螢幕</button>
                 ${b.treeUrl ? `<a href="${escapeHtml(b.treeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky hover:bg-sky-500/20 text-xs font-bold no-underline transition">poe.ninja 互動樹</a>` : ''}
               </div>
