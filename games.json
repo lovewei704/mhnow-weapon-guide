@@ -127,8 +127,8 @@
           "highlight": false
         },
         {
-          "label": "Vue 向量互動天賦樹",
-          "href": "./games/poe2/tree.html",
+          "label": "互動向量天賦樹",
+          "href": "./games/poe2/index.html?tab=ascendancy",
           "highlight": true
         }
       ]
