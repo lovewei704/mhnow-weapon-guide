@@ -44,6 +44,14 @@ window.POE2_ICONS = {
   "鬼魂之舞": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvR2hvc3REYW5jZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5ac9e78c5e/GhostDanceSkillGem.png",
   "風魔舞者": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2luZERhbmNlclNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9205945635/WindDancerSkillGem.png",
   "裂碎刺刃": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93SmFnZ2VkRWRnZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/eb8b95543d/ShadowJaggedEdgeSkillGem.png",
+  "迴旋之刃": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93QmxhZGVvZk5pZ2h0U2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eb1d9668fb/ShadowBladeofNightSkillGem.png",
+  "毒蛇打擊": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93QXNzYXVsdFNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7f97be67e4/ShadowAssaultSkillGem.png",
+  "刀鋒亂舞": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93SmFnZ2VkRWRnZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/eb8b95543d/ShadowJaggedEdgeSkillGem.png",
+  "虛空匕首": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
+  "鮮血之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
+  "瘟疫之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
+  "冷酷交易": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2l0Y2hCbGFzcGhlbXlTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/47fe56538a/WitchBlasphemySkillGem.png",
+  "排斥": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvVGVtcG9yYWxDaGFpbnNTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ff51fb7c6/TemporalChainsSkillGem.png",
 
   // Support Gems
   "無盡能量 II": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9BZGRlZEltcGV0dXNTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cebc02ce93/AddedImpetusSupportGem.png",
@@ -146,7 +154,13 @@ window.POE2_GEM_INFO = {
   "隱藏": { role: "潛行強化", desc: "延長或加強暗影斗篷的潛行收益。" },
   "頑強幽影 II": { role: "強化替死鬼", desc: "提升幽影生存力，讓替死鬼分傷更穩定。" },
   "奇襲": { role: "擊中致盲", desc: "配合潛伏者昇華「偷取視覺」降低敵人暴擊率並增傷。" },
-  "穿刺": { role: "疊加穿刺", desc: "額外累積穿刺層數，放大潛影撤離的收割傷害。" }
+  "穿刺": { role: "疊加穿刺", desc: "額外累積穿刺層數，放大潛影撤離的收割傷害。" },
+  "迴旋之刃": { role: "投射物清圖＋疊穿刺", desc: "從潛行施放時會依黑暗層數射出額外飛刀，搭分岔／彈射快速清圖並疊滿 20～30 層靈體穿刺。" },
+  "毒蛇打擊": { role: "一刀提取穿刺＋毒爆秒王", desc: "切武器組 II 雙五指短劍施放，一口氣提取目標身上所有穿刺並觸發高額中毒與神經毒素秒殺頭目。" },
+  "鮮血之捷": { role: "流血連鎖爆破", desc: "搭配午夜短匕偷襲流血與偷血／偷魔輔助，達成刷圖連鎖爆破兼顧續航。" },
+  "刀鋒亂舞": { role: "近身收尾／輔助提取", desc: "選配技能，補刀殘血菁英或協助提取穿刺（技能槽吃緊時可略過）。" },
+  "虛空匕首": { role: "遠程安全疊穿刺", desc: "打王不敢貼臉時可先從遠距離甩 1～2 發疊滿穿刺，再切毒蛇打擊一刀收割。" },
+  "冷酷交易": { role: "高階增傷精魂", desc: "保留 60 精魂大幅拉高輸出與清圖效率，後期精魂充裕時開啟。" }
 };
 
 window.POE2_BUILDS = [
@@ -885,6 +899,400 @@ window.POE2_BUILDS = [
         { step: 2, level: "Lv 25～50", title: "右上主軸延伸：偷襲暴傷與冷卻", nodes: "偷襲傷害／暴擊傷害加成、冷卻恢復率", tip: "縮短暗影斗篷冷卻，讓潛行爆發循環不斷檔。", focus: { x: -165, y: 85, scale: 2.1 } },
         { step: 3, level: "Lv 50～70", title: "下方分支：閃避與生存", nodes: "閃避值、最大能量護盾、閃避轉偏斜", tip: "補齊防禦面，降低中後期被秒殺的風險。", focus: { x: -185, y: -45, scale: 2.1 } },
         { step: 4, level: "Lv 70～100", title: "最右上外圈＋昇華輪收尾", nodes: "幽影上限、致盲效果、專業規劃 → 完美犯罪 → 偷取視覺 → 卡迪根熔爐", tip: "配合寒冬嚙蝕與替死鬼，達成終局 17k 閃避＋9.8k 偏斜。", focus: { x: -250, y: 140, scale: 2.1 } }
+      ]
+    }
+  },
+  {
+    id: "infiltrator-whirling-viper",
+    name: "潛伏者｜迴旋毒蛇（物理穿刺毒爆）",
+    shortName: "潛伏迴旋毒蛇",
+    portrait: window.POE2_ICONS["潛伏者"],
+    treeImage: "./assets/tree-infiltrator.png",
+    treeUrl: "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
+    baseClass: "暗影刺客 (Shadow)",
+    ascendancy: "潛伏者 (Infiltrator)",
+    weaponMode: "雙持匕首＋雙武器組切換",
+    damageType: "純物理／靈體穿刺／劇毒秒王",
+    difficulty: "拓荒友善（0 綁定傳奇・SSF 可通關）",
+    accent: "emerald",
+    league: "1.0 Conquerors of Wraeclast",
+    reference: {
+      character: "Whirling Viper (Screamheart)",
+      account: "Mobalytics 攻略",
+      level: 100,
+      url: "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide"
+    },
+    tags: ["0綁定傳奇", "SSF友善", "迴旋之刃", "毒蛇打擊", "靈體穿刺", "一刀秒王"],
+    summary: "完全不綁定傳奇武器就能從 1 等順推到 T15 異圖！暗影斗篷進潛行甩「迴旋之刃」疊滿 20～30 層靈體穿刺，打王切武器組 II 雙五指短劍一發「毒蛇打擊」提取穿刺引爆巨額劇毒秒殺頭目。",
+    warning: "暗影斗篷保持 Lv 1 省魔力；異圖階段記得把第 4 個昇華從「偷取視覺」洗成「專業規劃」讓潛行冷卻循環更順。",
+    beginnerGemTip: {
+      title: "1～40 等拓荒過渡怎麼切技能？（不要一開始就硬找迴旋之刃）",
+      points: [
+        "Lv 1～21：先用「匕首刺擊＋毒蛇打擊＋傳染＋虛空匕首＋暗影斗篷」，精魂開「裂碎刺刃（30 精魂）」，防具先穿高護甲裝硬扛。",
+        "Lv 22～32：解鎖「迴旋之刃」立刻轉主力清圖！Lv 26 補開「瘟疫之捷」幫擴散中毒。",
+        "Lv 33～40：拿到黑曜石匕首後把「瘟疫之捷」換成「鮮血之捷（30 精魂）」，Lv 41 進異圖前開始把護甲裝轉成「閃避＋能量護盾」並補上鬼魂之舞。"
+      ]
+    },
+    comboSteps: [
+      { skill: "暗影斗篷", label: "進潛行拿黑暗" },
+      { skill: "迴旋之刃", label: "偷襲多飛刀疊穿刺" },
+      { skill: "鮮血之捷", label: "流血連爆清群怪" },
+      { skill: "毒蛇打擊", label: "殘血菁英一刀收尾" }
+    ],
+    bossComboSteps: [
+      { skill: "日蝕", label: "開爆發增益窗" },
+      { skill: "暗影斗篷", label: "拉開進潛行" },
+      { skill: "虛空匕首", label: "遠程／迴旋疊滿穿刺" },
+      { skill: "毒蛇打擊", label: "切組 II 雙五指一刀毒爆" }
+    ],
+    scorecard: {
+      budget: "開荒 0E（SSF 可通）→ 異圖全黃裝 2D → 低血過殺 10D → 頂配魔血 80D+",
+      ratings: [
+        { label: "清圖速度", score: 5 },
+        { label: "打王爆發", score: 5 },
+        { label: "生存硬度", score: 4 },
+        { label: "新手友善", score: 5 }
+      ],
+      pros: [
+        "完全 0 綁定傳奇，靠雙組黃裝匕首就能順推劇情、異圖與巔峰頭目",
+        "20～30 層靈體穿刺＋雙五指短劍＋毒蛇打擊，打王爆發可達成一刀秒殺",
+        "生命＋閃避＋ES＋高符文保護＋偏斜＋毒物免疫，防禦層數紮實全面"
+      ],
+      cons: [
+        "非一鍵流派，打王需要熟悉「疊穿刺 → 切組 II 毒蛇打擊提取」的節奏",
+        "沒有點昇華「替死鬼」，高階圖要注意別站著硬吃大招並維持鬼魂之舞",
+        "終局若迴旋之刃單下傷害不足，會影響擊殺重置暗影斗篷冷卻的流暢度"
+      ],
+      breakpoints: [
+        { label: "四系抗性", target: "火冰電混 75%", note: "防具與頭盔後綴優先補滿三抗與混抗" },
+        { label: "精魂門檻", target: "150 精魂", note: "開滿卡爾葛之痕＋鬼魂之舞＋鮮血之捷＋冷酷交易" },
+        { label: "武器組 I 關鍵", target: "+20–30 最大穿刺", note: "午夜短匕洗出最大穿刺＋偷襲流血" },
+        { label: "武器組 II 關鍵", target: "雙五指短劍", note: "每把額外提取 1 層穿刺＋插 25% 中毒幅度符文" }
+      ],
+      weaponSwap: {
+        set1: "主手「午夜短匕（+20–30 最大穿刺＋偷襲流血）」＋副手「華麗獵刀（偷襲幸運傷＋腐化之血）」（清圖與疊穿刺）",
+        set2: "雙持「五指短劍（Cinquedea）」（每把擊中額外提取 1 層穿刺＋雙 25% 中毒幅度符文，專供毒蛇打擊秒王）"
+      },
+      vendorRegex: [
+        { label: "前期商店找「物理匕首／血抗跑速」（Screamheart 原版正則）", regex: "adds|nt sp|lee sk|ed phys|all ele|ax lif" },
+        { label: "繁中商店找「高物傷匕首／攻速／跑速」", regex: "物理傷害|攻擊速度|攻擊技能|移動速度|最大生命|抗性" }
+      ],
+      swapTrigger: {
+        title: "什麼時候從拓荒裝轉進「異圖完全體（Maps）」？",
+        conditions: [
+          "Lv 41+ 開始將防具從護甲基底汰換為「閃避＋能量護盾」並開啟鬼魂之舞",
+          "武器組 I 備妥高物傷午夜短匕（+最大穿刺）與華麗獵刀，武器組 II 備妥雙五指短劍",
+          "進異圖後把第 4 次昇華從「偷取視覺」洗點換成「專業規劃（+1 冷卻次數＋30% 冷卻恢復）」"
+        ]
+      },
+      faq: [
+        { q: "這套跟站上另一套「潛伏雙匕首（KajeanWeeb）」差在哪？", a: "KajeanWeeb 走「寒冬嚙蝕冰凍穿刺＋冰霜之捷＋替死鬼 20% 分傷」，必買核心傳奇匕首；這套 Screamheart 走「純物理靈體穿刺＋迴旋之刃清圖＋毒蛇打擊毒爆秒王」，0 綁定傳奇、SSF 拓荒更滑順。" },
+        { q: "為什麼「暗影斗篷」要刻意維持 Lv 1？", a: "暗影斗篷主要用來進潛行、位移與觸發偷襲效果，升級只會大幅增加耗魔，維持 Lv 1 就能連刷不缺魔。" },
+        { q: "武器組 II 雙五指短劍要怎麼設定才不會每次手動換？", a: "在技能面板（G）展開「毒蛇打擊」與「暗影斗篷」，勾選只在「武器組 II」使用；「迴旋之刃」與「虛空匕首」勾選只在「武器組 I」使用，放技能時系統會自動幫你瞬切武器！" },
+        { q: "沒有頂級黃裝胸甲，有沒有推薦平價傳奇過渡？", a: "作者強烈推薦穿「科斯普里的意志（Cospri's Will）」過渡！大多數玩家穿這件比普通黃甲更穩，且還能幫褻瀆詛咒穿透無咒敵人。" }
+      ]
+    },
+    gemTiers: {
+      skill: [
+        { tier: "Tier I", gem: "暗影斗篷", action: "必切（維持 Lv 1）", desc: "開局就切！搭配武器普攻「匕首刺擊」與「毒蛇打擊」起手，記得別升級暗影斗篷省魔力。" },
+        { tier: "Tier I", gem: "毒蛇打擊", action: "必切（打王秒殺核）", desc: "1 級即可切出；前期補刀＋中毒，中後期搭配雙五指短劍一次提取全部穿刺秒王（優先衝品質拉中毒幅度）。" },
+        { tier: "Tier III", gem: "虛空匕首", action: "必切（遠程疊穿刺）", desc: "前期遠程補傷，終局打王怕貼臉暴斃時可先從遠處射 1～2 發安全疊滿穿刺。" },
+        { tier: "Tier V (Lv 22)", gem: "迴旋之刃", action: "必切（核心清圖）", desc: "Lv 22 解鎖立刻轉主力！從潛行施放會依黑暗層數多射出大量飛刀，清圖與疊穿刺一次搞定。" },
+        { tier: "Tier VII", gem: "刀鋒亂舞", action: "選配（近身補刀）", desc: "Lv 41+ 可補切用來處理漏網小怪或輔助提取穿刺；若技能槽吃緊可省略。" },
+        { tier: "Tier XIII", gem: "日蝕", action: "必切（爆發增益）", desc: "終局打王前開啟，提供短時間巨額傷害與額外投射物爆發窗。" }
+      ],
+      support: [
+        { tier: "Tier I", gem: "殘暴 II", target: "連「迴旋之刃／虛空匕首」", desc: "純物理核心增傷（前期先用殘暴 I）；暗影斗篷必連「隱藏」拿額外黑暗層數。" },
+        { tier: "Tier II", gem: "分岔", target: "連「迴旋之刃」", desc: "讓迴旋之刃飛刀分裂清圖，搭配「彈射 II」刷圖涵蓋整個螢幕。" },
+        { tier: "Tier III", gem: "致命劇毒 II", target: "連「毒蛇打擊」", desc: "大幅拉高中毒幅度，搭配「切除（Excision）」與「遞增劇毒」成就一刀毒爆。" },
+        { tier: "Tier IV", gem: "冷卻時間恢復 II", target: "連「暗影斗篷／鬼魂之舞」", desc: "搭配「二次蓄力 III（Second Wind）」與「迷惑幽影（Beguiling Shades）」讓潛行循環不斷檔。" },
+        { tier: "Tier V / 終局", gem: "先祖怒嚎 II", target: "連「毒蛇打擊」", desc: "終局補齊「撤退 III（Retreat III）」、「內在怒火」、「急速苦痛 II」與「榮耀屠戮」。" }
+      ],
+      spirit: [
+        { tier: "第 1 顆 (30 精魂)", gem: "裂碎刺刃", action: "Lv 1～40 拓荒必開", desc: "前期 30 精魂先開裂碎刺刃（Lv 26 補開瘟疫之捷，Lv 33 換鮮血之捷）。" },
+        { tier: "第 2 顆 (60 精魂)", gem: "鮮血之捷", action: "Lv 33+ 清圖連爆", desc: "連增幅光環＋魔力偷取＋生命偷取＋物理專精，刷圖炸群怪兼顧回血回魔。" },
+        { tier: "第 3 顆 (90 精魂)", gem: "鬼魂之舞", action: "Lv 41+ 必開保命", desc: "轉閃避／ES 後必開！搭配冷卻時間恢復 II，被打瞬間將閃避轉回能量護盾。" },
+        { tier: "第 4 顆 (120 精魂)", gem: "卡爾葛之痕", action: "第 3 次昇華賦予", desc: "昇華「目標：卡迪根的熔爐」給予，連豐沛／和諧／共振痕跡讓符文保護溢出拉滿。" },
+        { tier: "終局 (150 精魂)", gem: "冷酷交易", action: "終局增傷補滿", desc: "精魂達 150 後開啟 60 精魂的「冷酷交易」大幅拉高刷圖與打王傷害（缺精魂可改褻瀆＋排斥）。" }
+      ]
+    },
+    stats: [
+      { label: "力量需求", value: "70+", note: "兼撐基礎生命" },
+      { label: "敏捷需求", value: "95+", note: "匕首＋閃避主屬" },
+      { label: "智慧需求", value: "45+", note: "頭盔 ES＋技能" },
+      { label: "精魂門檻", value: "150", note: "4 組光環全開" },
+      { label: "最大穿刺", value: "20～30 層", note: "午夜短匕＋手裡劍" },
+      { label: "火/冰/電/混抗", value: "75/75/75/75%", note: "裝備後綴優先補滿" },
+      { label: "防禦核心", value: "血+閃+ES+符文保護", note: "偏斜＋鬼魂之舞" },
+      { label: "異常免疫", value: "免毒＋免冰凍", note: "毒物耐受＋鞋子" },
+      { label: "核心定位", value: "0 傳奇秒王", note: "SSF 友善起手" }
+    ],
+    questRewards: [
+      { name: "第二章聖物", effect: "+30% 護符充能、+1 護符欄" },
+      { name: "第三章劇毒藥水", effect: "+25% 魔力回復率" },
+      { name: "第四章防禦獎勵", effect: "+30% 全域護甲／閃避／能量護盾（x2）" },
+      { name: "第四章抗性獎勵", effect: "火／冰／電抗各 +5%" },
+      { name: "正義女神", effect: "+30% 藥劑的生命恢復" }
+    ],
+    ascendancyOrder: [
+      { order: 1, name: "目標：瑪莉嘉羅工坊", phase: "第 1 次昇華（2 點）", effect: "施加的穿刺轉為「靈體穿刺」，提取穿刺造成的混沌範圍傷會附加神經毒素。", reason: "整套穿刺＋劇毒流派的核心引擎，必先點出。" },
+      { order: 2, name: "盛大劫案（瑪莉嘉羅的完美）", phase: "第 2 次昇華（4 點）", effect: "提供額外穿刺提取與強化收益，放大毒蛇打擊一刀爆發。", reason: "大幅拉高單體提取層數與打王傷害。" },
+      { order: 3, name: "目標：卡迪根的熔爐", phase: "第 3 次昇華（6 點）", effect: "給「卡爾葛之痕」，胸甲每 5 點閃避/護甲 +1、每 5 點 ES +2 最大符文保護。", reason: "中後期生存質變，配合重鑄手套／鞋子堆出厚實符文保護。" },
+      { order: 4, name: "偷取視覺 → 異圖洗「專業規劃」", phase: "第 4 次昇華（8 點）", effect: "拓荒期先點偷取視覺穩防禦；進異圖洗成「專業規劃（+1 冷卻次數、+30% 冷卻恢復）」。", reason: "讓暗影斗篷潛行與迴旋之刃刷圖循環完全不斷檔。" }
+    ],
+    roadmap: [
+      {
+        id: "wv-p1",
+        phase: "前期",
+        levelRange: "Lv 1～21",
+        title: "雙匕首起手・匕首刺擊＋毒蛇打擊順推第一章",
+        goal: "關掉自動裝備雙持匕首，用毒蛇打擊＋傳染＋虛空匕首穩衝 22 等。",
+        checklist: [
+          "設定關掉「自動裝備」，並在武器欄上方右鍵把武器指派給組 I 與組 II 共用。",
+          "主動技先用「匕首刺擊＋毒蛇打擊＋傳染＋虛空匕首＋暗影斗篷（維持 Lv 1）」。",
+          "第一顆 30 精魂開「裂碎刺刃」，防具先穿高護甲＋生命裝最穩。",
+          "進城用商店正則「adds|nt sp|lee sk|ed phys|all ele|ax lif」快速篩高物傷匕首與跑速鞋。"
+        ],
+        gearFocus: "匕首：高物理點傷 > 攻速；防具：護甲＋生命＋抗性。"
+      },
+      {
+        id: "wv-p2",
+        phase: "中期",
+        levelRange: "Lv 22～40",
+        title: "Lv 22 解鎖「迴旋之刃」轉主力・Lv 33 換鮮血之捷",
+        goal: "正式啟動潛行迴旋之刃刷圖，拿前 2 次昇華解鎖靈體穿刺與額外提取。",
+        checklist: [
+          "Lv 22 切出「迴旋之刃」連分岔＋彈射＋殘暴，成為清圖主力。",
+          "Lv 26 補開「瘟疫之捷」擴散中毒；Lv 33 換黑曜石匕首後改開「鮮血之捷（連偷魔＋偷血）」。",
+          "前 2 次昇華依序點：目標：瑪莉嘉羅工坊 → 盛大劫案（瑪莉嘉羅的完美）。"
+        ],
+        gearFocus: "Lv 33 換黑曜石匕首；開始留意高抗性與跑速防具。"
+      },
+      {
+        id: "wv-p3",
+        phase: "過渡",
+        levelRange: "Lv 41～75",
+        title: "護甲轉「閃避＋能量護盾」・開啟鬼魂之舞與雙武器組",
+        goal: "完成防禦面轉型並備妥組 I 午夜短匕＋組 II 雙五指短劍。",
+        checklist: [
+          "Lv 41 起將防具改穿「閃避＋ES」基底，精魂開啟「鬼魂之舞（必開）」與「冷酷交易」。",
+          "武器組 I 準備：午夜短匕（+20–30 最大穿刺＋偷襲流血）＋華麗獵刀（偷襲幸運傷＋腐化血）。",
+          "武器組 II 準備：雙持「五指短劍（Cinquedea）」，插滿 25% 中毒幅度符文，並設定毒蛇打擊綁定組 II。",
+          "平價過渡胸甲可直接買傳奇「科斯普里的意志」，省錢又好用。"
+        ],
+        gearFocus: "頭盔找高純 ES（350+）＋補抗；鞋子必帶 30% 跑速＋無法被冰凍。"
+      },
+      {
+        id: "wv-p4",
+        phase: "終局",
+        levelRange: "Lv 75～100",
+        title: "昇華洗「專業規劃」・符文保護重鑄與追夢過殺配裝",
+        goal: "達成 150 精魂、75% 全抗、高符文保護與一刀毒爆秒殺巔峰頭目。",
+        checklist: [
+          "進高階異圖後把第 4 次昇華從「偷取視覺」洗點換成「專業規劃」。",
+          "手套與鞋子做維里西姆重鑄補符文保護；胸甲找「5% 生命轉符文保護＋進潛行得順風＋閃避轉偏斜」。",
+          "項鍊塗油「危險花朵（Dangerous Blossom）」（頂配過殺改塗「骨化 Ossification」）。",
+          "想進一步秒王追夢可升級：低血版「膽小鬼的遺產（Coward's Legacy）」或頂配「貝爾蒙德之災＋魔血＋拉維安加之泉」。"
+        ],
+        gearFocus: "3 顆翠綠珠寶洗：穿刺幅度＋異常幅度＋異常傷害加速＋暴擊傷害。"
+      }
+    ],
+    skills: [
+      { name: "迴旋之刃", type: "主動清圖（組 I）", stage: "中期", spirit: 0, note: "Lv 22 主力清圖＋疊滿穿刺", supports: ["彈射 II", "分岔", "殘暴 II", "撤退 III", "內在怒火"] },
+      { name: "毒蛇打擊", type: "打王秒殺（組 II）", stage: "前期", spirit: 0, note: "綁定武器組 II・優先衝品質", supports: ["致命劇毒 II", "切除", "遞增劇毒", "急速苦痛 II", "先祖怒嚎 II"] },
+      { name: "暗影斗篷", type: "潛行位移（組 II）", stage: "前期", spirit: 0, note: "保持 Lv 1 省魔力", supports: ["隱藏", "迷惑幽影", "二次蓄力 III", "冷卻時間恢復 II", "效率 II"] },
+      { name: "日蝕", type: "爆發增益", stage: "過渡", spirit: 0, note: "Tier XIII・打王前開", supports: ["榮耀屠戮", "緩刑", "效率 II", "疾速施法 II"] },
+      { name: "虛空匕首", type: "遠程疊穿刺（組 I）", stage: "前期", spirit: 0, note: "打王遠程安全疊層（可選）", supports: ["殘暴 II", "遠射 II", "審慎", "重型投射物 II", "重量"] },
+      { name: "刀鋒亂舞", type: "近身提取（組 I）", stage: "過渡", spirit: 0, note: "補刀殘血怪（技能槽不夠可略）", supports: ["切除", "打帶跑", "耐久 II", "殘暴 II", "氣勢"] },
+      { name: "卡爾葛之痕", type: "精魂保留", stage: "過渡", spirit: 30, note: "第 3 次昇華賦予・符文保護核心", supports: ["豐沛痕跡 II", "和諧痕跡 II", "痕跡強度"] },
+      { name: "鬼魂之舞", type: "精魂保留", stage: "過渡", spirit: 30, note: "必開保命・閃避轉回 ES", supports: ["冷卻時間恢復 II"] },
+      { name: "鮮血之捷", type: "精魂保留", stage: "中期", spirit: 30, note: "Lv 33+ 刷圖連爆＋偷血偷魔", supports: ["增幅光環 II", "魔力偷取", "生命偷取 III", "物理專精", "癱瘓"] },
+      { name: "冷酷交易", type: "精魂保留", stage: "終局", spirit: 60, note: "終局增傷（缺精魂改瀆神＋排斥）", supports: [] }
+    ],
+    gear: [
+      {
+        slot: "主手武器",
+        item: "午夜短匕｜高物傷穿刺稀有匕首",
+        rarity: "稀有",
+        tierTag: "核心必備",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL0Jhc2V0eXBlcy9EYWdnZXIwNiIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ae873db225/Dagger06.png",
+        shortMods: ["+20–30 最大穿刺", "偷襲必流血", "+2 攻擊技能", "高物傷＋暴率"],
+        early: "商店高物傷匕首",
+        mid: "Lv 33 黑曜石匕首",
+        end: "午夜短匕（頂配可試貝爾蒙德之災）"
+      },
+      {
+        slot: "副手武器",
+        item: "華麗獵刀｜偷襲幸運傷稀有匕首",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL0Jhc2V0eXBlcy9EYWdnZXIwNiIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ae873db225/Dagger06.png",
+        shortMods: ["偷襲傷害幸運", "偷襲附腐化之血", "+2 攻擊技能", "高物傷＋暴率"],
+        early: "高物傷稀有匕首",
+        mid: "高物傷＋攻速匕",
+        end: "華麗獵刀（專家模式可改盾牌）"
+      },
+      {
+        slot: "武器組 II",
+        item: "五指短劍 (主手)｜額外提取穿刺",
+        rarity: "稀有",
+        tierTag: "核心必備",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvQmVsbXVuZHNCYW5lIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80d83e8296/BelmundsBane.png",
+        shortMods: ["擊中額外提取 1 穿刺", "+31–45% 異常幅度", "+20–28% 攻速", "雙插 25% 中毒幅度符文"],
+        early: "前期共用組 I",
+        mid: "撿到五指短劍就留",
+        end: "雙持五指短劍秒王專用"
+      },
+      {
+        slot: "武器組 II 副手",
+        item: "五指短劍 (副手)｜額外提取穿刺",
+        rarity: "稀有",
+        tierTag: "核心必備",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvQmVsbXVuZHNCYW5lIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80d83e8296/BelmundsBane.png",
+        shortMods: ["擊中額外提取 1 穿刺", "+31–45% 異常幅度", "+20–28% 攻速", "雙插 25% 中毒幅度符文"],
+        early: "前期共用組 I",
+        mid: "湊齊雙五指短劍",
+        end: "與主手五指成對爆發"
+      },
+      {
+        slot: "頭盔",
+        item: "翠玉頭冠｜高純 ES 補抗頭",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvRGV2b3Rpb25IZWxtIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f3d5c05b7/DevotionHelm.png",
+        shortMods: ["368–426 純 ES", "暴擊率", "最大生命", "後綴優先補滿三抗"],
+        early: "護甲 + 生命 + 抗性",
+        mid: "轉高 ES + 生命",
+        end: "高 ES + 暴率 + 全抗"
+      },
+      {
+        slot: "胸甲",
+        item: "清算者外套｜EV/ES 符文保護順風甲",
+        rarity: "稀有",
+        budgetAlt: "平價傳奇首選：科斯普里的意志（Cospri's Will）",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleDAzIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cc5ba22973/BodyDex03.png",
+        shortMods: ["5% 生命轉符文保護", "進潛行得 1 層順風", "12–14% 閃避轉偏斜", "高 EV/ES 基底"],
+        early: "高護甲 + 生命",
+        mid: "科斯普里的意志過渡",
+        end: "高 EV/ES 符文保護＋順風＋偏斜"
+      },
+      {
+        slot: "手套",
+        item: "牢固裹手｜異常幅度＋點傷攻速",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc0RleEludDA0IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f43ef07a0c/GlovesDexInt04.png",
+        shortMods: ["基底 20% 異常幅度", "物理點傷", "攻速＋暴率＋生命", "維里西姆重鑄加符文保護"],
+        early: "攻速 + 生命",
+        mid: "物理點傷 + 抗性",
+        end: "高異常幅度＋重鑄（頂配可換 Sine Aequo）"
+      },
+      {
+        slot: "鞋子",
+        item: "匕足輕鞋｜30% 跑速＋無法被冰凍",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXhJbnQwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f36ea8ace2/BootsDexInt03.png",
+        shortMods: ["30% 移動速度", "無法被冰凍", "最大生命", "維里西姆重鑄加符文保護"],
+        early: "15%+ 跑速鞋",
+        mid: "25%+ 跑速 + 抗性",
+        end: "30% 跑速免冰凍（頂配可換 Duskblight）"
+      },
+      {
+        slot: "項鍊",
+        item: "烈日護身符｜高精魂＋投射物等級",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQW1iZXJBbXVsZXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b2698b19ad/AmberAmulet.png",
+        shortMods: ["高 +精魂（湊 150）", "+2–3 投射物技能", "暴率／暴傷＋生命", "塗油：危險花朵"],
+        early: "生命 + 抗性 + 屬性",
+        mid: "+精魂 + 投射物等級",
+        end: "雙精魂 +3 投射物（頂配塗油骨化）"
+      },
+      {
+        slot: "戒指 1",
+        item: "三相戒指｜物理點傷＋全抗＋攻速",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1J1YnlSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f0e6f99c1/RubyRing.png",
+        shortMods: ["攻擊物理點傷", "最大生命", "全屬性＋攻速", "補齊三抗"],
+        early: "生命 + 抗性",
+        mid: "物點傷 + 補缺抗",
+        end: "高物點傷 + 攻速 + 全抗"
+      },
+      {
+        slot: "戒指 2",
+        item: "紫晶戒指｜物理點傷＋混沌抗性",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1RvcGF6UmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/83315d9397/TopazRing.png",
+        shortMods: ["基底混沌抗性", "攻擊物理點傷", "最大生命＋全屬性", "補齊剩餘抗性"],
+        early: "生命 + 抗性",
+        mid: "混抗 + 物理點傷",
+        end: "高混抗 + 雙攻擊詞"
+      },
+      {
+        slot: "腰帶",
+        item: "重革腰帶｜高生命＋力量＋多護符欄",
+        rarity: "稀有",
+        tierTag: "進階可換傳奇",
+        budgetAlt: "全黃裝即可畢業；低血過殺換「膽小鬼的遺產」、頂配換「魔血」",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NYWdlYmxvb2QiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/79ac3ce7d3/Mageblood.png",
+        shortMods: ["1–3 護符欄", "最大生命＋力量", "補齊三抗／混抗", "低血版換膽小鬼遺產"],
+        early: "生命 + 抗性腰帶",
+        mid: "生命 + 力量 + 2 護符欄",
+        end: "高抗 3 護符欄（過殺版換低血／魔血）"
+      },
+      {
+        slot: "生命藥劑",
+        item: "巨型生命藥劑（高恢復量）",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
+        shortMods: ["高即時／持續恢復", "降低充能消耗", "防猝死關鍵"],
+        early: "隨時換最高階紅水",
+        mid: "洗高恢復量／瞬回",
+        end: "高階恢復生命藥劑"
+      },
+      {
+        slot: "魔力藥劑",
+        item: "拉維安加之泉（或巨型魔力藥劑）",
+        rarity: "傳奇",
+        tierTag: "高性價比推薦",
+        budgetAlt: "一般高恢復量魔力藥劑（配鮮血之捷魔力偷取即可）",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9MYXZpYW5nYXNTcGlyaXQiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/ef79cd6b0d/LaviangasSpirit.png",
+        shortMods: ["常駐自動回魔", "免手動按藍水", "解決高階技耗魔"],
+        early: "一般最高階藍水",
+        mid: "靠鮮血之捷偷魔",
+        end: "有閒錢換拉維安加之泉"
+      },
+      {
+        slot: "護符組合",
+        item: "黃金護符 / 止血護符 / 堅石護符",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVGhhd2luZ1VuaXF1ZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/310b095659/ThawingUniqueCharm.png",
+        shortMods: ["解流血＋防暈眩", "提升物品稀有度", "終局換傳奇護符"],
+        early: "撿到止血／堅石就裝",
+        mid: "三槽解異常＋稀有度",
+        end: "過殺版換英雄之血／烏托邦／萌芽希望"
+      },
+      {
+        slot: "核心珠寶（3 顆翠綠）",
+        item: "稀有翠綠珠寶（穿刺＋異常幅度＋暴傷）",
+        rarity: "稀有",
+        tierTag: "進階強化",
+        budgetAlt: "先買雙詞（穿刺幅度＋異常幅度）黃珠寶，頂配再補信念稜鏡（迴旋之刃等級）與蒼白君主",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvV2VsbG9mU291bHMiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/48cf1b5a06/WellofSouls.png",
+        shortMods: ["8–12% 穿刺幅度", "8–12% 異常幅度", "異常傷害快 4–6%", "12–18% 暴擊傷害"],
+        early: "前期免買",
+        mid: "補雙詞翠綠珠寶",
+        end: "3 顆四詞翠綠（頂配加信念稜鏡／蒼白君主）"
+      }
+    ],
+    passiveHighlights: {
+      keystones: ["無綁定關鍵天賦（走生命＋閃避＋ES＋高符文保護＋偏斜＋毒物免疫，非 CI）"],
+      clusters: [
+        "穿刺劇毒核心：潰爛傷口（每層穿刺 +1% 中毒幅度）、疊加毒素／構築毒素（+2 中毒上限）、低容忍（對未中毒 +60% 中毒幅度）、致殘毒素。",
+        "投射物與偷襲：分裂射擊（+1 分岔投射物）、鋒銳風暴（20% 雙倍匕首投射物）、凋零之刃（偷襲上凋零）、殺手本能。",
+        "生存與免疫：幽靈結界、欺詐面具、閃避轉偏斜大點、毒物耐受（免疫中毒）。"
+      ],
+      order: [
+        { step: 1, level: "Lv 1～25", title: "暗影起點 (SIX) 出發：匕首與基礎毒素", nodes: "匕首基礎傷害、偷襲、前期中毒與穿刺節點", tip: "從右上暗影起點出發，先把揮刀手感與基礎毒傷拉起來。", focus: { x: -40, y: 25, scale: 2.0 } },
+        { step: 2, level: "Lv 25～50", title: "穿刺上限與劇毒疊加核心圈", nodes: "潰爛傷口、疊加毒素、構築毒素、低容忍、嗜血毒素", tip: "配合第 1～2 次昇華「瑪莉嘉羅工坊」，讓毒蛇打擊爆發成型。", focus: { x: -160, y: 90, scale: 2.1 } },
+        { step: 3, level: "Lv 50～75", title: "投射物分岔與閃避／ES／偏斜轉型", nodes: "分裂射擊、鋒銳風暴、幽靈結界、欺詐面具、偏斜大點", tip: "Lv 41+ 換穿閃避／ES 裝後補齊防禦與迴旋之刃投射物清圖。", focus: { x: -185, y: -45, scale: 2.1 } },
+        { step: 4, level: "Lv 75～100", title: "毒物免疫與昇華洗「專業規劃」收尾", nodes: "毒物耐受、殺手本能、高暴傷大點；昇華第 4 點洗專業規劃", tip: "達成免疫中毒與穩定潛行冷卻循環，挑戰 T15 異圖與巔峰頭目。", focus: { x: -240, y: 130, scale: 2.1 } }
       ]
     }
   }

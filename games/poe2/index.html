@@ -517,12 +517,13 @@
                 </button>
 
                 <!-- Off Hand Weapon (Col 7-8, Row 1-4 => 2x4 tall) -->
-                <button v-if="weaponSet === 1 && gearSlots.offhand" type="button" @click="selectGear(gearSlots.offhand)" :title="'副手：' + gearSlots.offhand.item"
+                <button v-if="activeOffhand" type="button" @click="selectGear(activeOffhand)" :title="activeOffhand.slot + '：' + activeOffhand.item"
                   style="grid-column: 7 / 9; grid-row: 1 / 5;"
                   class="doll-slot rounded-md border bg-[#161c28] p-1.5 flex items-center justify-center cursor-pointer relative"
-                  :class="slotCardClasses(gearSlots.offhand)">
-                  <img v-if="gearSlots.offhand.icon" :src="gearSlots.offhand.icon" :alt="gearSlots.offhand.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
-                  <span class="absolute bottom-1 right-1 text-[9px] font-semibold px-1 rounded bg-black/70 text-slate-300">副手</span>
+                  :class="slotCardClasses(activeOffhand)">
+                  <img v-if="activeOffhand.icon" :src="activeOffhand.icon" :alt="activeOffhand.item" referrerpolicy="no-referrer" class="w-full h-full object-contain" />
+                  <span v-if="activeOffhand.tierTag" class="absolute top-1 left-1 text-[9px] font-bold px-1 py-0.5 rounded border leading-none" :class="tierPillClass(activeOffhand.tierTag)">{{ shortTier(activeOffhand.tierTag) }}</span>
+                  <span class="absolute bottom-1 right-1 text-[9px] font-semibold px-1 rounded bg-black/70 text-slate-300">{{ weaponSet === 2 ? '組 II 副' : '副手' }}</span>
                 </button>
                 <div v-else style="grid-column: 7 / 9; grid-row: 1 / 5;"
                   class="rounded-md border border-dashed border-slate-700/70 bg-[#101520]/60 flex flex-col items-center justify-center text-center p-2">
@@ -808,7 +809,7 @@
     </main>
   </div>
 
-  <script src="./builds-data.js"></script>
+  <script src="./builds-data.js?v=20270101"></script>
   <script>
     const { createApp, ref, reactive, computed, watch, onMounted, nextTick } = Vue;
 
@@ -1503,8 +1504,9 @@
           const find = re => list.find(g => re.test(g.slot));
           return {
             mainhand: find(/武器（長杖）|主手武器/),
-            offhand: find(/副手武器/),
-            set2: find(/武器組\s*II/),
+            offhand: find(/^副手武器$/),
+            set2: find(/^武器組\s*II$/),
+            set2Offhand: find(/武器組\s*II\s*副手/),
             helm: find(/頭盔/),
             amulet: find(/項鍊/),
             body: find(/胸甲/),
@@ -1522,6 +1524,11 @@
         const activeMainhand = computed(() => {
           if (weaponSet.value === 2 && gearSlots.value.set2) return gearSlots.value.set2;
           return gearSlots.value.mainhand;
+        });
+
+        const activeOffhand = computed(() => {
+          if (weaponSet.value === 2) return gearSlots.value.set2Offhand || null;
+          return gearSlots.value.offhand || null;
         });
 
         const gearExtras = computed(() => {
@@ -1658,7 +1665,7 @@
         return {
           meta, activeBuildId, buildQuery, activeTab, skillView, tierGemType, contentQuery, gearRarity, comboMode, copiedText, isLight, stageFilter, selectedGems, progress,
           stageOptions, tabs, filteredBuilds, activeBuild, activeComboSteps, activeTierRows, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
-          gearSlots, activeMainhand, weaponSet, gearExtras, selectedGear, gearPhaseLabel, selectGear, gearSlotSubtitle, shortTier, tierPillClass, slotCardClasses,
+          gearSlots, activeMainhand, activeOffhand, weaponSet, gearExtras, selectedGear, gearPhaseLabel, selectGear, gearSlotSubtitle, shortTier, tierPillClass, slotCardClasses,
           getIcon, getSelectedGem, getGemDetail, accentBadge, stageBadge, selectBuild, setTab, setStageFilter, toggleCheck, resetProgress, phaseDoneCount, toggleTheme, copyRegex
         };
       }
