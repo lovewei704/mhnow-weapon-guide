@@ -726,8 +726,8 @@
           ctx.lineWidth = Math.max(0.8, cam.value.scale * 26);
           ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
           ctx.beginPath();
-          for (const [a, b] of baseData.edges) {
-            const na = baseData.nodes[a], nb = baseData.nodes[b];
+          for (const [a, b] of baseData.value.edges) {
+            const na = baseData.value.nodes[a], nb = baseData.value.nodes[b];
             if (!na || !nb) continue;
             if (ascFilter ? (na.a !== ascFilter || nb.a !== ascFilter) : (na.a || nb.a)) continue;
             const pa = w2s(na.x, na.y, w, h), pb = w2s(nb.x, nb.y, w, h);
@@ -737,10 +737,10 @@
           ctx.stroke();
 
           // 2. Draw allocated edges brightly (PoE glow style)
-          for (const [a, b] of baseData.edges) {
+          for (const [a, b] of baseData.value.edges) {
             const ma = alloc[a], mb = alloc[b];
             if (!ma || !mb) continue;
-            const na = baseData.nodes[a], nb = baseData.nodes[b];
+            const na = baseData.value.nodes[a], nb = baseData.value.nodes[b];
             if (!na || !nb) continue;
             if (ascFilter ? (na.a !== ascFilter || nb.a !== ascFilter) : (na.a || nb.a)) continue;
             const pa = w2s(na.x, na.y, w, h), pb = w2s(nb.x, nb.y, w, h);
@@ -752,8 +752,8 @@
 
           // 3. Draw nodes with OFFICIAL GGG SPRITE ICONS + FRAMES
           const useSprites = cam.value.scale > 0.032 && sprites.activeImg && sprites.disImg;
-          for (const id of Object.keys(baseData.nodes)) {
-            const n = baseData.nodes[id];
+          for (const id of Object.keys(baseData.value.nodes)) {
+            const n = baseData.value.nodes[id];
             if (ascFilter ? n.a !== ascFilter : !!n.a) continue;
             const p = w2s(n.x, n.y, w, h);
             if (p.x < -60 || p.x > w + 60 || p.y < -60 || p.y > h + 60) continue;
