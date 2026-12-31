@@ -530,11 +530,25 @@
         }
 
         const tipHtml = b.beginnerGemTip ? `
-          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 sm:p-4 space-y-1.5">
+          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 sm:p-4 space-y-2.5">
             <div class="text-xs sm:text-sm font-bold tone-emerald">${escapeHtml(b.beginnerGemTip.title)}</div>
             <ul class="space-y-1 text-xs text-[var(--foreground)] leading-relaxed pl-4 list-disc m-0">
               ${(b.beginnerGemTip.points || []).map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
             </ul>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-[11px]">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
+                <div class="font-bold tone-sky">1. 未切割「技能寶石」</div>
+                <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 優先把既有核心技<strong class="text-[var(--foreground)]">升級</strong>；切新技能後按 <strong class="text-[var(--foreground)]">G</strong> 裝上並綁快捷鍵。</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
+                <div class="font-bold tone-emerald">2. 未切割「輔助寶石」</div>
+                <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 左側先點主技能，右側選亮起的輔助；找不到點右上<strong class="text-[var(--foreground)]">全部有效</strong>。</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
+                <div class="font-bold tone-violet">3. 未切割「精魂寶石」</div>
+                <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 切常駐光環後，記得按 <strong class="text-[var(--foreground)]">G</strong> 手動打開右鍵啟用開關。</div>
+              </div>
+            </div>
           </div>
         ` : '';
 
