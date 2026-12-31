@@ -291,31 +291,78 @@
         </div>
       </div>
 
-      <!-- TAB 1: Interactive Skill Link Diagram -->
-      <section v-show="activeTab === 'skills'" class="space-y-3">
-        <div v-if="activeBuild.beginnerGemTip" class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 sm:p-4 space-y-2.5">
-          <div class="text-xs sm:text-sm font-bold tone-emerald">{{ activeBuild.beginnerGemTip.title }}</div>
-          <ul class="space-y-1 text-xs text-[var(--foreground)] leading-relaxed pl-4 list-disc m-0">
-            <li v-for="(pt, idx) in activeBuild.beginnerGemTip.points" :key="idx">{{ pt }}</li>
-          </ul>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 text-[11px]">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
-              <div class="font-bold tone-sky">1. 未切割「技能寶石」</div>
-              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 優先把既有核心技<strong class="text-[var(--foreground)]">升級</strong>；切新技能後按 <strong class="text-[var(--foreground)]">G</strong> 裝上並綁快捷鍵。</div>
+      <!-- TAB 1: Tier-by-Tier Unlock Guide + Interactive Skill Link Diagram -->
+      <section v-show="activeTab === 'skills'" class="space-y-3.5">
+        <!-- Mode Switcher: Tier Unlock Order vs Full Link Diagram -->
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" @click="skillView = 'tiers'"
+              :class="skillView === 'tiers' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">依 Tier 解鎖順序（從低到高抄）</button>
+            <button type="button" @click="skillView = 'links'"
+              :class="skillView === 'links' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">完整互動技能連線圖（{{ filteredSkills.length }} 組）</button>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)]">剛開局看左邊「依 Tier 解鎖順序」最清楚！</span>
+        </div>
+
+        <!-- VIEW A: Tier-by-Tier Unlock Order (Skill / Support / Spirit) -->
+        <div v-if="skillView === 'tiers' && activeBuild.gemTiers" class="space-y-3.5">
+          <!-- 3-Step Quick How-To Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+            <div class="rounded-xl border border-sky-500/35 bg-sky-500/5 px-3 py-2 space-y-0.5">
+              <div class="font-bold tone-sky">1. 撿到「未切割技能寶石」</div>
+              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 沒新核心技就優先<strong class="text-[var(--foreground)]">升級既有技能</strong>；切新技後按 <strong class="text-[var(--foreground)]">G</strong> 裝上並綁快捷鍵。</div>
             </div>
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
-              <div class="font-bold tone-emerald">2. 未切割「輔助寶石」</div>
-              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 左側先點主技能，右側選亮起的輔助；找不到點右上<strong class="text-[var(--foreground)]">全部有效</strong>。</div>
+            <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/5 px-3 py-2 space-y-0.5">
+              <div class="font-bold tone-emerald">2. 撿到「未切割輔助寶石」</div>
+              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 左側先選主技能，右側切亮起的；找不到點右上<strong class="text-[var(--foreground)]">全部有效</strong>。</div>
             </div>
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2 space-y-0.5">
-              <div class="font-bold tone-violet">3. 未切割「精魂寶石」</div>
-              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 切常駐光環後，記得按 <strong class="text-[var(--foreground)]">G</strong> 手動打開右鍵啟用開關。</div>
+            <div class="rounded-xl border border-violet-500/35 bg-violet-500/5 px-3 py-2 space-y-0.5">
+              <div class="font-bold tone-violet">3. 撿到「未切割精魂寶石」</div>
+              <div class="text-[var(--muted-foreground)] leading-snug">背包<strong class="text-[var(--foreground)]">右鍵</strong> → 切常駐光環後，記得按 <strong class="text-[var(--foreground)]">G</strong> 手動<strong class="text-[var(--foreground)]">右鍵啟用開關</strong>。</div>
             </div>
+          </div>
+
+          <!-- Gem Type Sub-Tabs (Skill / Support / Spirit) -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" @click="tierGemType = 'skill'"
+              :class="tierGemType === 'skill' ? 'bg-sky-500/20 border-sky-500 tone-sky' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">技能寶石（Tier I → XIII）</button>
+            <button type="button" @click="tierGemType = 'support'"
+              :class="tierGemType === 'support' ? 'bg-emerald-500/20 border-emerald-500 tone-emerald' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">輔助寶石（Tier I → V）</button>
+            <button type="button" @click="tierGemType = 'spirit'"
+              :class="tierGemType === 'spirit' ? 'bg-violet-500/20 border-violet-500 tone-violet' : 'bg-[var(--card)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'"
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer transition">精魂寶石（第 1 顆 → 終局）</button>
+          </div>
+
+          <!-- Tier Timeline Cards -->
+          <div class="space-y-2.5">
+            <article v-for="(row, idx) in activeTierRows" :key="tierGemType + idx"
+              class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 flex items-start gap-3.5">
+              <div class="w-12 h-12 rounded-xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center shrink-0 p-1">
+                <img v-if="getIcon(row.gem)" :src="getIcon(row.gem)" :alt="row.gem" referrerpolicy="no-referrer" class="w-9 h-9 object-contain" />
+                <span v-else class="text-[11px] font-bold text-[var(--muted-foreground)]">{{ row.gem.slice(0, 2) }}</span>
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border"
+                    :class="tierGemType === 'skill' ? 'border-sky-500/45 bg-sky-500/10 tone-sky' : tierGemType === 'support' ? 'border-emerald-500/45 bg-emerald-500/10 tone-emerald' : 'border-violet-500/45 bg-violet-500/10 tone-violet'">{{ row.tier }}</span>
+                  <span class="text-sm font-bold text-[var(--foreground)]">{{ row.gem }}</span>
+                  <span v-if="row.action" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--foreground)]">{{ row.action }}</span>
+                  <span v-if="row.target" class="text-[11px] font-bold px-2 py-0.5 rounded-md border border-amber-500/40 bg-amber-500/10 tone-amber">{{ row.target }}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed m-0">{{ row.desc }}</p>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div v-if="!filteredSkills.length" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的技能寶石。</div>
-        <article v-for="s in filteredSkills" :key="s.name" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <!-- VIEW B: Full Interactive Skill Link Diagram -->
+        <div v-show="skillView === 'links'" class="space-y-3">
+          <div v-if="!filteredSkills.length" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 text-xs text-[var(--muted-foreground)]">找不到符合條件的技能寶石。</div>
+          <article v-for="s in filteredSkills" :key="s.name" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-bold text-sm sm:text-base text-[var(--foreground)]">{{ s.name }}</span>
@@ -365,6 +412,7 @@
             </div>
           </div>
         </article>
+        </div>
       </section>
 
       <!-- TAB 2: PoE-Style Interactive Paper-Doll Gear Diagram + Slot Inspector -->
@@ -1295,6 +1343,8 @@
         const activeBuildId = ref(builds.some(b => b.id === initBuild) ? initBuild : (builds[0]?.id || ''));
         const buildQuery = ref('');
         const activeTab = ref(['skills', 'gear', 'roadmap', 'ascendancy', 'faq'].includes(initTab) ? initTab : 'skills');
+        const skillView = ref('tiers'); // 'tiers' | 'links'
+        const tierGemType = ref('skill'); // 'skill' | 'support' | 'spirit'
         const contentQuery = ref('');
         const gearRarity = ref('all');
         const selectedGearSlot = ref('');
@@ -1384,6 +1434,13 @@
             if (!q) return true;
             return [s.name, s.type, s.stage, s.note, ...(s.supports || [])].join(' ').toLowerCase().includes(q);
           });
+        });
+
+        const activeTierRows = computed(() => {
+          const list = activeBuild.value?.gemTiers?.[tierGemType.value] || [];
+          const q = contentQuery.value.trim().toLowerCase();
+          if (!q) return list;
+          return list.filter(r => [r.tier, r.gem, r.action, r.target, r.desc].join(' ').toLowerCase().includes(q));
         });
 
         const filteredGear = computed(() => {
@@ -1544,8 +1601,8 @@
         }
 
         return {
-          meta, activeBuildId, buildQuery, activeTab, contentQuery, gearRarity, comboMode, copiedText, isLight, stageFilter, selectedGems, progress,
-          stageOptions, tabs, filteredBuilds, activeBuild, activeComboSteps, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
+          meta, activeBuildId, buildQuery, activeTab, skillView, tierGemType, contentQuery, gearRarity, comboMode, copiedText, isLight, stageFilter, selectedGems, progress,
+          stageOptions, tabs, filteredBuilds, activeBuild, activeComboSteps, activeTierRows, progressStats, gearHighlight, filteredSkills, filteredGear, filteredRoadmap,
           gearSlots, gearExtras, selectedGear, gearPhaseLabel, selectGear, gearSlotSubtitle, shortTier, tierPillClass, slotCardClasses,
           getIcon, getSelectedGem, getGemDetail, accentBadge, stageBadge, selectBuild, setTab, setStageFilter, toggleCheck, resetProgress, phaseDoneCount, toggleTheme, copyRegex
         };
