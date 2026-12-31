@@ -773,16 +773,16 @@
                 ${b.portrait ? `<img src="${escapeHtml(b.portrait)}" alt="${escapeHtml(b.ascendancy)}" referrerpolicy="no-referrer" class="w-10 h-10 rounded-xl object-cover border border-[var(--border)]" />` : ''}
                 <div>
                   <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${escapeHtml(b.ascendancy)}｜可互動縮放天賦樹</h3>
-                  <div class="text-[11px] text-[var(--muted-foreground)]">滾輪或按鈕放大縮小、按住滑鼠／手指可拖曳平移；點下方步驟會自動對焦對應區域！</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)]">靜態路線總覽（點下方步驟可切換說明）；想看<strong class="text-[var(--foreground)]">單一節點名稱與數值</strong>請直接點右側按鈕開啟向量互動樹！</div>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <button type="button" id="tree-zoom-out" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">-</button>
-                <span id="tree-zoom-label" class="text-xs font-mono px-1.5 text-[var(--muted-foreground)] min-w-[44px] text-center">130%</span>
+                <span id="tree-zoom-label" class="text-xs font-mono px-1.5 text-[var(--muted-foreground)] min-w-[44px] text-center">100%</span>
                 <button type="button" id="tree-zoom-in" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">+</button>
                 <button type="button" id="tree-reset" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全景 100%</button>
                 <button type="button" id="tree-fullscreen" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs font-bold text-[var(--foreground)] cursor-pointer">全螢幕</button>
-                ${b.treeUrl ? `<a href="${escapeHtml(b.treeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-lg border border-sky-500/40 bg-sky-500/10 tone-sky hover:bg-sky-500/20 text-xs font-bold no-underline transition">poe.ninja 互動樹</a>` : ''}
+                ${b.treeUrl ? `<a href="${escapeHtml(b.treeUrl)}" target="_blank" rel="noopener" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-bold no-underline transition">開啟 poe.ninja 高解析互動天賦樹 ↗</a>` : ''}
               </div>
             </div>
 
@@ -861,11 +861,11 @@
         const stage = document.getElementById('tree-stage');
         const zoomLabel = document.getElementById('tree-zoom-label');
         if (vp && stage) {
-          let tx = 0, ty = 0, scale = 1.3;
+          let tx = 0, ty = 0, scale = 1.0;
           let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
 
           function applyTransform(animate) {
-            scale = Math.max(1, Math.min(4, scale));
+            scale = Math.max(1, Math.min(2.5, scale));
             stage.style.transition = animate ? 'transform 260ms ease' : 'none';
             stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
             if (zoomLabel) zoomLabel.textContent = Math.round(scale * 100) + '%';
@@ -917,9 +917,9 @@
             btn.addEventListener('click', () => {
               const s = orderSteps[Number(btn.dataset.treeStep)];
               if (!s || !s.focus) return;
-              tx = s.focus.x;
-              ty = s.focus.y;
-              scale = s.focus.scale;
+              scale = Math.min(1.45, s.focus.scale);
+              tx = Math.round(s.focus.x * 0.45);
+              ty = Math.round(s.focus.y * 0.45);
               applyTransform(true);
               el.querySelectorAll('.tree-step-btn').forEach(x => x.classList.remove('border-[var(--primary)]', 'ring-1', 'ring-sky-500/40'));
               btn.classList.add('border-[var(--primary)]', 'ring-1', 'ring-sky-500/40');
