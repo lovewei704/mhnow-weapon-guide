@@ -64,13 +64,6 @@ window.POE2_ICONS = {
   "虛空匕首": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
   "鮮血之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
   "瘟疫之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
-    "寒冰彈": { role: "CoA 觸發器＋清圖主力", desc: "搭左手「蛇穴（Snakepit）」戒指讓飛彈分岔引爆，並靠藍焰護腕的冰轉點燃快速充能元素異常狀態時施放。" },
-  "元素要害": { role: "武器組 II 破抗詛咒", desc: "綁定武器組 II 鳴響長杖施放，吃滿副武器組詛咒效果與範圍天賦，大幅拉高打王輸出。" },
-  "力量印記": { role: "武器組 II 爆發法陣", desc: "由武器組 II 鳴響長杖（Chiming Staff）賦予，打王前先鋪法陣疊滿增傷層數。" },
-  "時空裂隙": { role: "4 秒回滿魔力核心", desc: "昇華「沙中足跡」賦予，連冷卻恢復 II 後冷卻壓到 4 秒內，打王魔力見底直接倒轉回滿魔！" },
-  "壓倒性存在": { role: "降低敵人異常門檻", desc: "保留 30 精魂大幅降低周圍敵人的冰凍／點燃門檻，讓 CoA 彗星觸發頻率飆升。" },
-  "冰霜飛鏢": { role: "拓荒單體爆發", desc: "劇情期配烈焰之牆打出高單體傷害，進異圖轉 CoA 後可替換掉。" },
-  "活體炸彈": { role: "CoA 副觸發增傷", desc: "插在元素異常狀態時施放中與彗星連動，補足觸發與爆發傷害。" },
   "冷酷交易": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2l0Y2hCbGFzcGhlbXlTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/47fe56538a/WitchBlasphemySkillGem.png",
   "排斥": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvVGVtcG9yYWxDaGFpbnNTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ff51fb7c6/TemporalChainsSkillGem.png",
 
@@ -181,6 +174,13 @@ window.POE2_GEM_INFO = {
   "鮮血之捷": { role: "流血連鎖爆破", desc: "搭配午夜短匕偷襲流血與偷血／偷魔輔助，達成刷圖連鎖爆破兼顧續航。" },
   "刀鋒亂舞": { role: "近身收尾／輔助提取", desc: "選配技能，補刀殘血菁英或協助提取穿刺（技能槽吃緊時可略過）。" },
   "虛空匕首": { role: "遠程安全疊穿刺", desc: "打王不敢貼臉時可先從遠距離甩 1～2 發疊滿穿刺，再切毒蛇打擊一刀收割。" },
+  "寒冰彈": { role: "CoA 觸發器＋清圖主力", desc: "搭左手「蛇穴（Snakepit）」戒指讓飛彈分岔引爆，並靠藍焰護腕的冰轉點燃快速充能元素異常狀態時施放。" },
+  "元素要害": { role: "武器組 II 破抗詛咒", desc: "綁定武器組 II 鳴響長杖施放，吃滿副武器組詛咒效果與範圍天賦，大幅拉高打王輸出。" },
+  "力量印記": { role: "武器組 II 爆發法陣", desc: "由武器組 II 鳴響長杖（Chiming Staff）賦予，打王前先鋪法陣疊滿增傷層數。" },
+  "時空裂隙": { role: "4 秒回滿魔力核心", desc: "昇華「沙中足跡」賦予，連冷卻恢復 II 後冷卻壓到 4 秒內，打王魔力見底直接倒轉回滿魔！" },
+  "壓倒性存在": { role: "降低敵人異常門檻", desc: "保留 30 精魂大幅降低周圍敵人的冰凍／點燃門檻，讓 CoA 彗星觸發頻率飆升。" },
+  "冰霜飛鏢": { role: "拓荒單體爆發", desc: "劇情期配烈焰之牆打出高單體傷害，進異圖轉 CoA 後可替換掉。" },
+  "活體炸彈": { role: "CoA 副觸發增傷", desc: "插在元素異常狀態時施放中與彗星連動，補足觸發與爆發傷害。" },
   "冷酷交易": { role: "高階增傷精魂", desc: "保留 60 精魂大幅拉高輸出與清圖效率，後期精魂充裕時開啟。" }
 };
 
