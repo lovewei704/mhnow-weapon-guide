@@ -103,23 +103,18 @@
       "entry": "./games/poe2/index.html",
       "accent": "emerald",
       "icon": "./games/poe2/assets/poe2-favicon.ico",
-      "description": "台港澳服繁中用語，支援多流派擴充架構。收錄 1～100 等分段升級路線、本地進度勾選、依 Tier 寶石順序、8×8 真實裝備圖、內嵌向量天賦樹與即時搜尋（收錄時空冰杖 CI、潛伏冰凍穿刺、潛伏迴旋毒蛇）。",
+      "description": "台港澳服繁中用語，支援多流派擴充架構。收錄 1.0 Mobalytics 精選雙流派（時空幻術師 CoA 彗星、潛伏者迴旋毒蛇），含 1～100 等分段路線、依 Tier 寶石順序、8×8 真實裝備圖與內嵌向量天賦樹。",
       "tags": [
         "1.0 對應",
-        "1～100等路線",
-        "3 套流派",
+        "Mobalytics 精選",
+        "8×8 真實裝備圖",
         "互動向量天賦樹"
       ],
       "quickLinks": [
         {
-          "label": "時空幻術師 冰杖CI",
-          "href": "./games/poe2/index.html?build=chronomancer-cold-staff",
+          "label": "時空幻術師 CoA彗星",
+          "href": "./games/poe2/index.html?build=chronomancer-coa-comet",
           "highlight": true
-        },
-        {
-          "label": "潛伏者 冰凍穿刺",
-          "href": "./games/poe2/index.html?build=infiltrator-dual-dagger",
-          "highlight": false
         },
         {
           "label": "潛伏者 迴旋毒蛇",

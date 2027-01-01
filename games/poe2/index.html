@@ -122,7 +122,7 @@
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">流亡黯道 2｜多流派 1～100 等互動攻略庫</h1>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">官方實圖・可點擊互動連線圖・視覺化配裝過渡・頁面內直接縮放的向量天賦樹。</p>
           </div>
-          <input v-model="buildQuery" type="search" placeholder="篩選流派（時空、冰杖、CI、匕首）..."
+          <input v-model="buildQuery" type="search" placeholder="篩選流派（時空、彗星、匕首、毒蛇）..."
             class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]" />
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -809,7 +809,7 @@
     </main>
   </div>
 
-  <script src="./builds-data.js?v=20270101b"></script>
+  <script src="./builds-data.js?v=20270101c"></script>
   <script>
     const { createApp, ref, reactive, computed, watch, onMounted, nextTick } = Vue;
 
@@ -1328,7 +1328,7 @@
           try {
             const [bRes, tRes, zRes, smRes, sdmRes, fmRes, bgmRes, sImg, sdImg, fImg, bgImg, sorcBg, shadBg] = await Promise.all([
               fetch('./assets/base-tree.json'),
-              fetch('./assets/build-trees.json'),
+              fetch('./assets/build-trees.json?v=20270101c'),
               fetch('./assets/zh-tw-dict.json'),
               fetch('./assets/sprites/skills.json'),
               fetch('./assets/sprites/skills-disabled.json'),

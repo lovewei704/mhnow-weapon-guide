@@ -6,7 +6,7 @@
  */
 window.POE2_META = {
   version: "1.0 Conquerors of Wraeclast",
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-01",
   terminology: "台港澳服繁體中文"
 };
 
@@ -43,6 +43,20 @@ window.POE2_ICONS = {
   "日蝕": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93RWNsaXBzZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/e732cefa57/ShadowEclipseSkillGem.png",
   "鬼魂之舞": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvR2hvc3REYW5jZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/5ac9e78c5e/GhostDanceSkillGem.png",
   "風魔舞者": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2luZERhbmNlclNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/9205945635/WindDancerSkillGem.png",
+  // PaintMasterPoE 1.0 CoA Comet Chronomancer skills
+  "寒冰彈": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSWNlTm92YVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/c22987ca6d/IceNovaSkillGem.png",
+  "元素要害": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2l0Y2hCbGFzcGhlbXlTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/47fe56538a/WitchBlasphemySkillGem.png",
+  "力量印記": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvRXhwZWRpdGlvblJlbW5hbnRzb2ZLYWxndXVyR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/0fd5528bd7/ExpeditionRemnantsofKalguurGem.png",
+  "時空裂隙": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvVGVtcG9yYWxDaGFpbnNTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ff51fb7c6/TemporalChainsSkillGem.png",
+  "壓倒性存在": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2lwaG9uRWxlbWVudHNTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/1c7b480be8/SiphonElementsSkillGem.png",
+  "冰霜飛鏢": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQ29sZFNuYXBTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3e5c8edb59/ColdSnapSkillGem.png",
+  "烈焰之牆": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvRnJvc3RXYWxsU2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b63bdf07e5/FrostWallSkillGem.png",
+  "活體炸彈": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvRnJvc3RCb21iU2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/454c4ecc07/FrostBombSkillGem.png",
+  "冰霜烈焰": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvRnJvc3RCb21iU2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/454c4ecc07/FrostBombSkillGem.png",
+  "冰之心": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
+  "能量保留": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9BZGRlZEltcGV0dXNTdXBwb3J0R2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cebc02ce93/AddedImpetusSupportGem.png",
+  "崛起風暴": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9JbnNwaXJhdGlvblN1cHBvcnRHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/744943c6f1/InspirationSupportGem.png",
+  "大氣魔力": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvTmV3U3VwcG9ydC9BcmNhbmVTdXJnZVN1cHBvcnRHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/f380844d3d/ArcaneSurgeSupportGem.png",
   "裂碎刺刃": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93SmFnZ2VkRWRnZVNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/eb8b95543d/ShadowJaggedEdgeSkillGem.png",
   "迴旋之刃": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93QmxhZGVvZk5pZ2h0U2tpbGxHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/eb1d9668fb/ShadowBladeofNightSkillGem.png",
   "毒蛇打擊": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvU2hhZG93QXNzYXVsdFNraWxsR2VtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/7f97be67e4/ShadowAssaultSkillGem.png",
@@ -50,6 +64,13 @@ window.POE2_ICONS = {
   "虛空匕首": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvQmxhbmtHZW0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/250ec3ed08/BlankGem.png",
   "鮮血之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
   "瘟疫之捷": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvSGVyYWxkb2ZJY2VTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4da6fadc12/HeraldofIceSkillGem.png",
+    "寒冰彈": { role: "CoA 觸發器＋清圖主力", desc: "搭左手「蛇穴（Snakepit）」戒指讓飛彈分岔引爆，並靠藍焰護腕的冰轉點燃快速充能元素異常狀態時施放。" },
+  "元素要害": { role: "武器組 II 破抗詛咒", desc: "綁定武器組 II 鳴響長杖施放，吃滿副武器組詛咒效果與範圍天賦，大幅拉高打王輸出。" },
+  "力量印記": { role: "武器組 II 爆發法陣", desc: "由武器組 II 鳴響長杖（Chiming Staff）賦予，打王前先鋪法陣疊滿增傷層數。" },
+  "時空裂隙": { role: "4 秒回滿魔力核心", desc: "昇華「沙中足跡」賦予，連冷卻恢復 II 後冷卻壓到 4 秒內，打王魔力見底直接倒轉回滿魔！" },
+  "壓倒性存在": { role: "降低敵人異常門檻", desc: "保留 30 精魂大幅降低周圍敵人的冰凍／點燃門檻，讓 CoA 彗星觸發頻率飆升。" },
+  "冰霜飛鏢": { role: "拓荒單體爆發", desc: "劇情期配烈焰之牆打出高單體傷害，進異圖轉 CoA 後可替換掉。" },
+  "活體炸彈": { role: "CoA 副觸發增傷", desc: "插在元素異常狀態時施放中與彗星連動，補足觸發與爆發傷害。" },
   "冷酷交易": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvV2l0Y2hCbGFzcGhlbXlTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/47fe56538a/WitchBlasphemySkillGem.png",
   "排斥": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvR2Vtcy9OZXcvVGVtcG9yYWxDaGFpbnNTa2lsbEdlbSIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/4ff51fb7c6/TemporalChainsSkillGem.png",
 
@@ -165,740 +186,382 @@ window.POE2_GEM_INFO = {
 
 window.POE2_BUILDS = [
   {
-    id: "chronomancer-cold-staff",
-    name: "時空幻術師｜冰系長杖 CI",
-    shortName: "時空冰杖 CI",
+    id: "chronomancer-coa-comet",
+    name: "時空幻術師｜異常觸發彗星（CoA Comet）",
+    shortName: "時空 CoA 彗星",
     portrait: window.POE2_ICONS["時空幻術師"],
     treeImage: "./assets/tree-chronomancer.png",
-    treeUrl: "https://poe.ninja/zh-tw/poe2/builds/conquerorsofwraeclast/character/DonutChrist-3551/%D0%93%D1%80%D1%8F%D0%B7%D0%BD%D1%83%D0%BB%D1%8C%D0%BA%D0%B0%D0%9F%D0%BB%D1%8E%D1%81%D0%92%D0%BE%D0%BD%D1%8E%D1%87%D0%BA%D0%B0/passive-tree",
+    treeUrl: "https://mobalytics.gg/poe-2/builds/cold-cast-on-crit-archmage-paintmaster",
     baseClass: "女術士 (Sorceress)",
     ascendancy: "時空幻術師 (Chronomancer)",
-    weaponMode: "雙手法杖 (Staff)",
-    damageType: "冰冷法術／觸發",
-    difficulty: "入門友善（轉 CI 需中期裝）",
+    weaponMode: "雙手咆哮長杖（組 II 鳴響長杖）",
+    damageType: "冰冷法術／異常觸發彗星",
+    difficulty: "拓荒友善（3D 內啟動・1.0 驗證）",
     accent: "sky",
-    league: "Conquerors of Wraeclast",
+    league: "1.0 Conquerors of Wraeclast",
     reference: {
-      character: "ГрязнулькаПлюсВонючка",
-      account: "DonutChrist#3551",
-      level: 98,
-      url: "https://poe.ninja/zh-tw/poe2/builds/conquerorsofwraeclast/character/DonutChrist-3551/%D0%93%D1%80%D1%8F%D0%B7%D0%BD%D1%83%D0%BB%D1%8C%D0%BA%D0%B0%D0%9F%D0%BB%D1%8E%D1%81%D0%92%D0%BE%D0%BD%D1%8E%D1%87%D0%BA%D0%B0#i=2&search=class%3DChronomancer%26traits%3D!Chaos%252CCold%26weaponmode%3DStaff%26max-life%3D1"
+      character: "CoA Comet Chronomancer (PaintMasterPoE)",
+      account: "Mobalytics 1.0 驗證攻略",
+      level: 100,
+      url: "https://mobalytics.gg/poe-2/builds/cold-cast-on-crit-archmage-paintmaster"
     },
-    tags: ["冰冷", "法杖", "異靈之體 CI", "異常觸發", "彗星", "控場"],
-    summary: "前期用「冰霜新星＋寒霜爆＋冰牆」輕鬆控場推圖；終局轉「異靈之體（1 血高護盾）＋異常自動砸彗星＋雙減速」。",
-    warning: "前期千萬不要點「異靈之體（CI）」！護盾不夠厚點了會變 1 血紙片人。先用「生命＋能量護盾」過渡，進輿圖裝成型再洗點。",
+    tags: ["1.0 驗證", "異常觸發彗星", "藍焰護腕", "蛇穴左手戒", "時空裂隙回魔", "3D啟動"],
+    summary: "1.0 熱門時空幻術師法術流！核心利用「藍焰護腕」讓冰冷擊中同時累積點燃＋冰凍能量，以「寒冰彈（左手蛇穴分岔）＋冰牆」瘋狂觸發「元素異常狀態時施放 → 彗星」，並靠昇華「時空裂隙＋大氣魔力」實現打王無限魔力。",
+    warning: "蛇穴戒指（Snakepit）一定要戴在「左手戒指欄」才會觸發投射物分岔！另外 1.0 賽季「受創回復（Recoup）」版已轉移至巫妖，本套走「血＋高 ES（7k～8.2k）＋迷蹤形態 30% 延遲減傷」，非 1 血 CI。",
     beginnerGemTip: {
-      title: "新手切輔助石找不到攻略寫的「II 階輔助」？",
+      title: "拓荒期（Lv 1～65）還沒有 CoA 彗星怎麼練？",
       points: [
-        "尾數帶「II」的輔助寶石屬於較高階未切割輔助石，前期先拿低階版本（或建議項目裡的同類型輔助）過渡即可。",
-        "如果「建議項目」分頁沒看到需要的寶石，記得點畫面右上角的「全部有效」或左下角「所有寶石」找。",
-        "前期冰系法師優先拿：增加施法速度／範圍／冰傷／魔力回復的輔助即可順順推進。"
+        "劇情期不要硬開元素異常狀態時施放！清圖用「冰霜新星＋迸裂（拿冰冷灌注放大範圍）」搭寒霜爆；打王用「冰霜飛鏢＋烈焰之牆」或手動「彗星＋迸裂」。",
+        "剛進異圖（60 精魂）先開「虹吸元素（30）＋壓倒性存在（30）」，等湊到 160 精魂與藍焰護腕＋左手蛇穴，再正式切換「元素異常狀態時施放（100）＋彗星」完全體。",
+        "小技巧：把多顆 Lv 1 彗星衝 20% 品質後直接用瓦爾寶珠賭「+1 等級」，賭到再拿高階未切割技能石升級！"
       ]
     },
     comboSteps: [
-      { skill: "寒霜爆", label: "先丟降冰抗" },
-      { skill: "冰牆", label: "卡怪擋投射物" },
-      { skill: "冰霜新星", label: "清圖＋冰凍" },
-      { skill: "彗星", label: "異常自動觸發轟炸" }
+      { skill: "寒冰彈", label: "左手蛇穴分岔" },
+      { skill: "冰牆", label: "疊爆異常能量" },
+      { skill: "元素異常狀態時施放", label: "自動砸彗星" },
+      { skill: "迸裂", label: "每8秒按維持風暴" }
     ],
     bossComboSteps: [
-      { skill: "寒霜爆", label: "王腳下先降冰抗" },
-      { skill: "冰牆", label: "圍王引爆疊異常" },
-      { skill: "迸裂", label: "收割冰凍產痕跡" },
-      { skill: "彗星", label: "連續觸發單體爆發" }
+      { skill: "力量印記", label: "切組 II 鋪增傷陣" },
+      { skill: "元素要害", label: "組 II 雙詛咒破抗" },
+      { skill: "寒霜爆", label: "上冰冷曝曬" },
+      { skill: "寒冰彈", label: "搭冰牆狂砸彗星＋時空裂隙回魔" }
     ],
     scorecard: {
-      budget: "開荒 0E → 啟動 15E → 轉 CI 3D → 畢業 40D+",
-      ratings: [
-        { label: "清圖速度", score: 4 },
-        { label: "打王爆發", score: 5 },
-        { label: "生存硬度", score: 5 },
-        { label: "新手友善", score: 4 }
-      ],
-      pros: [
-        "冰凍＋時空減速雙控場，拓荒跟高階圖容錯率極高",
-        "終局 CI 直接免疫混沌與流血，不怕毒地板秒殺",
-        "異常觸發彗星視覺爽度高、單體與群怪通吃"
-      ],
-      cons: [
-        "精魂需求高（終局 186），過渡期胸甲與項鍊要特別挑",
-        "護盾未達標前絕不能硬點 CI，轉型有明確門檻",
-        "法術迴響與觸發初期較吃魔力回復"
-      ],
-      breakpoints: [
-        { label: "三元素抗性", target: "75% 滿抗", note: "第三章起必達，免得被秒" },
-        { label: "精魂門檻", target: "150～186", note: "胸甲＋項鍊湊出異常觸發＋瀆神" },
-        { label: "轉 CI 護盾線", target: "ES 3,000+", note: "未達標前維持生命＋ES 過渡" },
-        { label: "武器優先", target: "+法術等級", note: "比純 % 法傷提升更有感" }
-      ],
-      weaponSwap: {
-        set1: "主手極寒長杖（+法術等級、冰凍裂片、主力輸出）",
-        set2: "無需副套武器（單長杖全自動循環，操作簡單）"
-      },
-      vendorRegex: [
-        { label: "前期商店找「好長杖」", regex: "法術技能|冰冷|施法速度|法術傷害" },
-        { label: "前期商店找「跑速鞋／防具」", regex: "移動速度|能量護盾|最大生命|抗性" }
-      ],
-      swapTrigger: {
-        title: "什麼時候才能轉「異靈之體 (CI) ＋ 異常觸發彗星」？",
-        conditions: [
-          "全身純能量護盾（頭／衣／鞋）到位，脫離血量後總 ES 至少達 2,800～3,000+",
-          "精魂上限達 150+（能同時開「元素異常狀態時施放」＋回魔或減速光環）",
-          "魔力回復穩住（拿到「拉維安加之泉」或天賦＋魔力痕跡不會放兩招就乾）"
-        ]
-      },
-      faq: [
-        { q: "為什麼前期放幾招冰霜新星就沒魔？", a: "先開「魔力痕跡」（第一顆精魂寶石），冰霜新星連「秘能波動」，章節支線選「明晰之劇毒藥水（+25% 魔力回復）」，中期買到拉維安加之泉就徹底解放。" },
-        { q: "為什麼我打王一直暴斃？", a: "先檢查 3 件事：① 火冰電三抗有沒有 75%？② 是不是護盾還沒 3,000 就偷點了「異靈之體 (CI)」？③ 第一、二次昇華務必先拿「巔峰時刻（減速 20%）」與「迷蹤形態（延遲結算防秒殺）」。" },
-        { q: "買不起信仰棱鏡／蒼白君主／水井之心怎麼辦？", a: "這三顆都是終局追夢珠寶，完全不是啟動必需品！過渡期插 1～5E 的「+最大能量護盾＋範圍效果」稀有藍寶石就能順刷高階圖。" },
-        { q: "絲克瑪試煉（榮譽值）好難過怎麼辦？", a: "冰牆直接放在通道口擋遠程怪＋巔峰時刻 20% 減速＋冰霜新星控場，幾乎不會掉榮譽值；打王前先貼寒霜爆再繞圈丟冰牆即可。" }
-      ]
-    },
-    gemTiers: {
-      skill: [
-        { tier: "Tier I", gem: "寒霜爆", action: "必切（開局破冰抗）", desc: "打菁英與王先放一顆，大幅降低敵人冰冷抗性並補爆發；冰凍裂片靠冰系長杖自帶免費放。" },
-        { tier: "Tier I～III", gem: "冰霜新星", action: "必切（主力清圖）", desc: "解鎖後立刻當主力清怪技能，搭配冰凍控場非常安全；Tier II 沒新技能就直接拿來升級它。" },
-        { tier: "Tier III～V", gem: "冰牆", action: "必切（卡怪擋招）", desc: "擋遠程投射物、把王卡住，打破還會爆開補傷害，拓荒與試煉神技。" },
-        { tier: "Tier V～VII", gem: "迸裂", action: "補切（收割＋產痕跡）", desc: "收尾受冰冷影響的目標並產生痕跡；其餘高階技能石持續升級冰霜新星／寒霜爆。" },
-        { tier: "Tier XI～XIII", gem: "彗星", action: "終局核心（插觸發器）", desc: "拿到後先留著升級，等精魂達 150+ 再插進「元素異常狀態時施放」自動砸下。" }
-      ],
-      support: [
-        { tier: "Tier I", gem: "秘能波動", target: "連「冰霜新星」", desc: "前期第一顆首選！同時給施法速度與魔力回復，解決法師缺魔痛點。" },
-        { tier: "Tier I～II", gem: "短引線 II", target: "連「寒霜爆」", desc: "先切低階短引線，縮短寒霜爆引爆延遲，清圖不再乾等。" },
-        { tier: "Tier II～III", gem: "細思施法", target: "連「冰霜新星／冰牆」", desc: "直接拉高法術傷害倍率；找不到記得點右上角「全部有效」。" },
-        { tier: "Tier III", gem: "冷卻時間恢復 II", target: "連「寒霜爆／冰牆」", desc: "先拿低階冷卻恢復與「過剩 I」，大幅加快寒霜爆與冰牆循環。" },
-        { tier: "Tier IV", gem: "增幅光環 II", target: "連「冰霜新星」", desc: "搭配「法術迴響」、「豐沛痕跡／和諧痕跡」，把清圖範圍跟回魔循環拉滿。" },
-        { tier: "Tier V / 終局", gem: "冰冷專精", target: "連「冰霜新星／觸發器」", desc: "補「冰冷專精 (+1 等)」、「秘能爆發」、「無盡能量 II」、「效率 II」完成終局六連。" }
-      ],
-      spirit: [
-        { tier: "第 1 顆 (30 精魂)", gem: "魔力痕跡", action: "必先開（續航）", desc: "前期最缺魔，先開這顆並按 G 右鍵啟用，撿場上痕跡穩定回魔。" },
-        { tier: "第 2 顆 (60 精魂)", gem: "虹吸元素", action: "中期補開", desc: "搭配痕跡輔助強化元素循環。" },
-        { tier: "第 3 顆 (90 精魂)", gem: "卡爾葛之痕", action: "中期補開", desc: "放大常駐痕跡效益。" },
-        { tier: "過渡 (150 精魂)", gem: "瀆神", action: "連「時空鎖鏈」", desc: "占用 60 精魂，把時空鎖鏈變成全場減速光環，安全度直接封頂。" },
-        { tier: "終局 (186 精魂)", gem: "元素異常狀態時施放", action: "連「彗星」", desc: "基礎保留 100 精魂（項鍊賦予或切寶石），搭配「爆炸轉化」完成終局自動轟炸。" }
-      ]
-    },
-    stats: [
-      { label: "生命", value: "1", note: "CI 異靈之體" },
-      { label: "能量護盾", value: "4,380", note: "充能 547/秒" },
-      { label: "符文保護", value: "845", note: "符鍛防具底" },
-      { label: "魔力", value: "865", note: "回復 72/秒" },
-      { label: "精魂", value: "186", note: "光環＋觸發" },
-      { label: "火/冰/電/混抗", value: "75/77/76/100%", note: "混抗免疫" },
-      { label: "力/敏/智", value: "22/58/157", note: "主撐智慧" },
-      { label: "跑速 / 稀有度", value: "135% / 45%", note: "球 3/3/3" },
-      { label: "有效生命池", value: "18k EHP", note: "混傷無限" }
-    ],
-    questRewards: [
-      { name: "太陽部落聖物", effect: "+30% 護符持續時間、+1 護符欄" },
-      { name: "明晰之劇毒藥水", effect: "+25% 魔力回復率" },
-      { name: "萊基亞塔的教誨", effect: "護甲 15% 套元素、ES 充能加快 12%" },
-      { name: "三抗刺青", effect: "火／冰／電抗性各 +5%" },
-      { name: "正義女神", effect: "+30% 藥劑的魔力恢復" }
-    ],
-    ascendancyOrder: [
-      { order: 1, name: "巔峰時刻", phase: "第 1 次昇華（2 點）", effect: "存在範圍內的敵人減緩 20%。", reason: "前期拓荒超安全，閃王招容錯率暴增。" },
-      { order: 2, name: "迷蹤形態", phase: "第 2 次昇華（4 點）", effect: "承受 30% 更少傷害，4 秒後再承受剩餘 30%。", reason: "把重擊拆開結算，大幅防止被秒殺。" },
-      { order: 3, name: "循環往復", phase: "第 3 次昇華（6 點）", effect: "法術 20% 機率迴響／重複施放。", reason: "中後期輸出與冰凍頻率直接起飛。" },
-      { order: 4, name: "流沙沙漏", phase: "第 4 次昇華（8 點）", effect: "賦予技能「時間之沙」。", reason: "完整解鎖終局冷卻與爆發循環。" }
-    ],
-    roadmap: [
-      {
-        id: "cs-p1",
-        phase: "前期",
-        levelRange: "Lv 1～35",
-        title: "冰系長杖開荒・先求控場與不斷魔",
-        goal: "穩推第一～二章，用冰霜新星＋寒霜爆＋冰牆建立安全清圖節奏，別碰 CI。",
-        checklist: [
-          "裝備內建「冰凍裂片」的冰系長杖，前期遠程免費補刀。",
-          "優先切齊：冰霜新星、寒霜爆、冰牆。",
-          "輔助先連：增幅光環、秘能波動、細思施法、霜咬、冷卻時間恢復。",
-          "拿到精魂寶石，第一顆先開「魔力痕跡」解決缺魔。",
-          "天賦先走「法術／冰冷傷 → 能量護盾 → 魔力回復」。",
-          "每次回城逛商店找「+法術等級長杖」與「跑速鞋」。",
-          "高階通貨（C / E）全部先存起來不要亂砸。"
-        ],
-        gearFocus: "長杖：+法術等級 > 法傷 > 施速；防具：生命 > 抗性 > ES。"
-      },
-      {
-        id: "cs-p2",
-        phase: "中期",
-        levelRange: "Lv 35～65",
-        title: "昇華成型・三抗拉滿與痕跡循環",
-        goal: "完成第 1～3 次昇華，火冰電抗性撐滿 75%。",
-        checklist: [
-          "昇華依序：巔峰時刻 → 迷蹤形態 → 循環往復。",
-          "補上「迸裂」協助清場與產痕跡。",
-          "精魂足夠時補開「虹吸元素」與「卡爾葛之痕」。",
-          "天賦點出「無盡暴雪 (+1 冰冷技能)」、「毀壞」、「秘術痕跡」。",
-          "支線永久獎勵拿滿（護符欄、回魔、三抗刺青）。"
-        ],
-        gearFocus: "頭／衣／鞋開始改挑高 ES 底；項鍊找「+精魂」。"
-      },
-      {
-        id: "cs-p3",
-        phase: "過渡",
-        levelRange: "Lv 65～85",
-        title: "初入輿圖・啟動「異常觸發彗星」與轉 CI",
-        goal: "湊齊精魂（150～186）與高 ES 裝，正式切換成目標流派骨架。",
-        checklist: [
-          "開起「元素異常狀態時施放 + 彗星」與「瀆神 + 時空鎖鏈」。",
-          "入手過渡暗金：「拉維安加之泉」＋「馬雷葛蘿的血染手套」。",
-          "確認全身 ES 夠厚後，再洗點開啟「異靈之體 (CI)」。",
-          "天賦補齊「堅忍屏障、強化屏障、純淨能量」與 ES 暈眩門檻。"
-        ],
-        gearFocus: "換高階極寒長杖；鞋子務必找「無法被冰凍」。"
-      },
-      {
-        id: "cs-p4",
-        phase: "終局",
-        levelRange: "Lv 85～100",
-        title: "完全體畢業・極限拉高技能等級",
-        goal: "對標參考角色 Lv 98：技能 30+ 等、ES 4,300+、連環彗星轟炸。",
-        checklist: [
-          "長杖目標 +5 冰冷法術等級＋鑲嵌 +1 全部法術符文。",
-          "虛無護身符：+44 精魂、+4 全部法術、自帶異常觸發、塗油「統御」。",
-          "畢業珠寶：蒼白君主的號令、信仰棱鏡 (冰霜新星 +2)、水井之心。",
-          "完成第 4 次昇華「流沙沙漏」。"
-        ],
-        gearFocus: "護符齊全（斧頭之隕＋貝伊拉的悲痛）、手套插「柯戈的邪眼」。"
-      }
-    ],
-    skills: [
-      { name: "冰霜新星", type: "主動法術", stage: "前期", spirit: 0, note: "Lv 35・主力清圖與冰凍", supports: ["秘能波動", "霜咬 II", "細思施法", "增幅光環 II", "冰冷專精"] },
-      { name: "寒霜爆", type: "主動法術", stage: "前期", spirit: 0, note: "Lv 30・破冰抗＋爆發", supports: ["法術迴響", "過剩 I", "短引線 II", "冷卻時間恢復 II", "冰凍"] },
-      { name: "冰牆", type: "主動法術", stage: "前期", spirit: 0, note: "Lv 32・卡怪擋招＋引爆", supports: ["細思施法", "秘能爆發", "法術迴響", "審慎", "冷卻時間恢復 II"] },
-      { name: "冰凍裂片", type: "武器賦予", stage: "前期", spirit: 0, note: "極寒長杖自帶遠程補刀", supports: [] },
-      { name: "魔力痕跡", type: "精魂保留", stage: "前期", spirit: 30, note: "前期不斷魔首選", supports: ["豐沛痕跡 II", "和諧痕跡 II", "痕跡強度"] },
-      { name: "迸裂", type: "主動法術", stage: "中期", spirit: 0, note: "Lv 30・引爆並產痕跡", supports: ["和諧痕跡 II", "豐沛痕跡 II", "增幅光環 II", "細思施法"] },
-      { name: "虹吸元素", type: "精魂保留", stage: "中期", spirit: 30, note: "強化元素痕跡循環", supports: ["豐沛痕跡 II", "冰冷專精", "和諧痕跡 II"] },
-      { name: "卡爾葛之痕", type: "精魂保留", stage: "中期", spirit: 30, note: "放大痕跡增益", supports: ["和諧痕跡 II", "豐沛痕跡 II", "痕跡強度"] },
-      { name: "爆炸轉化", type: "精魂觸發", stage: "過渡", spirit: 30, note: "自動觸發額外爆炸", supports: ["莫里根的洞察", "仲裁者的燃灼", "增幅光環 II", "秘能爆發"] },
-      { name: "瀆神", type: "精魂光環", stage: "過渡", spirit: 60, note: "時空鎖鏈光環化", supports: ["時空鎖鏈", "儀式詛咒", "緩速強度", "增幅光環 II"] },
-      { name: "元素異常狀態時施放", type: "項鍊觸發", stage: "終局", spirit: 100, note: "核心觸發連環彗星", supports: ["彗星", "無盡能量 II", "秘能爆發", "維里西姆強化", "效率 II"] },
-      { name: "閃電淨化", type: "腰帶賦予", stage: "終局", spirit: 0, note: "補穩電抗", supports: [] }
-    ],
-    gear: [
-      {
-        slot: "武器（長杖）",
-        item: "劇痛 禁域｜極寒長杖",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvQmFzZXR5cGVzL1N0YWZmMDIiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/39b0c10007/Staff02.png",
-        shortMods: ["+6 法術總等級", "73% 更多法傷", "額外 58% 電傷", "+44% 施速"],
-        early: "商店撿 +法術等級",
-        mid: "高法傷 + 施速長杖",
-        end: "+5 冰冷 +1 全部符文"
-      },
-      {
-        slot: "頭盔",
-        item: "精魂 護冠｜符鍛瑪格思頭冠",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRJbnQxMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/97fc173895/HelmetInt11.png",
-        shortMods: ["ES 404", "保護 160", "+27% 暴擊率", "電抗37 / 冰抗40"],
-        early: "生命 + 抗性",
-        mid: "ES 200+ + 抗性",
-        end: "高 ES + 保護 + 暴率"
-      },
-      {
-        slot: "胸甲",
-        item: "遺忘 護障｜符鍛惡毒長袍",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keUludDAzIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72f888e8c2/BodyInt03.png",
-        shortMods: ["ES 416", "保護 464", "+42 精魂", "火/電/冰抗"],
-        early: "生命 + 三抗",
-        mid: "ES + +精魂",
-        end: "高 ES + 保護 + 42 精魂"
-      },
-      {
-        slot: "手套",
-        item: "馬雷葛蘿的血染手套",
-        rarity: "傳奇",
-        tierTag: "進階推薦",
-        budgetAlt: "抗性＋生命＋ES 稀有手套",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9NYWxpZ2Fyb3NWaXJ0dW9zaXR5IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/08f6808733/MaligarosVirtuosity.png",
-        shortMods: ["暴傷固定 250%", "冰穿 12%", "+30% 暴擊率", "柯戈的邪眼"],
-        early: "抗性 + 生命 ES 手",
-        mid: "補暴率或直接買",
-        end: "傳奇本體 + 邪眼"
-      },
-      {
-        slot: "鞋子",
-        item: "毀滅 風喚｜符鍛絲克瑪便鞋",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNJbnQwNiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0fe23f857a/BootsInt06.png",
-        shortMods: ["+40% 跑速", "ES 218 / 保護 221", "無法被冰凍", "火32 / 電26"],
-        early: "15%+ 跑速鞋",
-        mid: "25%+ 跑速 + 抗性",
-        end: "40% 跑速 + 免冰凍"
-      },
-      {
-        slot: "項鍊",
-        item: "暴風 護鏈｜虛無護身符",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQWJzZW50QW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f9543d85e/AbsentAmulet.png",
-        shortMods: ["+4 全部法術", "+44 精魂", "+33% 暴率", "塗油：統御"],
-        early: "生命 + 抗性 + 智",
-        mid: "+精魂 + 法術等級",
-        end: "自帶異常觸發虛無鍊"
-      },
-      {
-        slot: "戒指 1",
-        item: "巨獸 之旋｜裂痕戒指",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0JyZWFjaFJpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cffe574bd0/BreachRing.png",
-        shortMods: ["+35% 法傷", "+23% 施速", "+32% 法術暴率", "+25 智慧"],
-        early: "抗性 + 生命",
-        mid: "施速 + 魔力 + 抗",
-        end: "40% 品質裂痕戒"
-      },
-      {
-        slot: "戒指 2",
-        item: "命運 魂掌｜珍珠戒指",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1BlYXJsUmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5d008028ac/PearlRing.png",
-        shortMods: ["+174 魔力", "+34% 法傷", "+15% 魔耗效用", "火26 / 冰24"],
-        early: "抗性 + 魔力回復",
-        mid: "魔力 + 施速 + 抗",
-        end: "範圍 + 魔耗效用"
-      },
-      {
-        slot: "腰帶",
-        item: "冷酷 護腰環｜重革腰帶",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwOSIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3299e86495/Belt09.png",
-        shortMods: ["閃電淨化光環", "2 護符欄", "+49% 藥劑法傷", "火17 / 冰39"],
-        early: "生命 + 抗性",
-        mid: "抗性 + 2 護符欄",
-        end: "閃電淨化 + 冷卻恢復"
-      },
-      {
-        slot: "生命藥劑",
-        item: "終極生命藥劑（高恢復量）",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
-        shortMods: ["3秒回 1,824", "+68% 恢復量", "+62% 充能"],
-        early: "隨時換最高階紅水",
-        mid: "洗高恢復量／瞬回",
-        end: "終極生命藥劑"
-      },
-      {
-        slot: "魔力藥劑",
-        item: "拉維安加之泉",
-        rarity: "傳奇",
-        tierTag: "高性價比必買",
-        budgetAlt: "高階回復魔力藥劑＋魔力痕跡",
-        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9MYXZpYW5nYXNTcGlyaXQiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/ef79cd6b0d/LaviangasSpirit.png",
-        shortMods: ["常駐回魔", "每2秒回51", "免手動喝"],
-        early: "一般最高階藍水",
-        mid: "有錢優先入手",
-        end: "搭天界調劑天賦"
-      },
-      {
-        slot: "護符組合",
-        item: "斧頭之隕 / 黃金 / 貝伊拉的悲痛",
-        rarity: "傳奇",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvU2lsdmVyVW5pcXVlQ2hhcm0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b1ede8589d/SilverUniqueCharm.png",
-        shortMods: ["免緩速＋猛攻", "免點燃地面", "+15% 稀有度"],
-        early: "撿到免異常就裝",
-        mid: "補斧頭之隕",
-        end: "三槽全傳奇護符"
-      },
-      {
-        slot: "核心珠寶",
-        item: "信仰棱鏡 / 蒼白君主 / 水井之心",
-        rarity: "傳奇",
-        tierTag: "終局追夢選配",
-        budgetAlt: "1～5E 稀有藍寶石（+ES／範圍）",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png",
-        shortMods: ["冰霜新星 +2", "冰冷技能 +1", "無視敵冰抗", "+18% ES 藍寶"],
-        early: "隨便放 ES/抗性",
-        mid: "ES + 範圍藍寶石",
-        end: "三顆傳奇畢業珠寶"
-      }
-    ],
-    passiveHighlights: {
-      keystones: ["異靈之體 (Chaos Inoculation)：最大生命 1、免疫混沌與流血（終局 ES 夠高再點！）"],
-      clusters: [
-        "護盾核心：堅忍屏障 (+50% ES)、強化屏障 (+25% ES)、純淨能量 (+30% ES)，合計 +286% 最大 ES。",
-        "冰冷輸出：無盡暴雪 (+1 冰冷技能)、冰凍上限、強化灌注、毀壞 (+35% 範圍傷)、暴擊超載。",
-        "觸發續航：活力 (+40% 觸發傷)、高效銘文 (+20% 保留效用)、秘術痕跡、時間專精 (+16% 冷卻恢復)。"
-      ],
-      order: [
-        { step: 1, level: "Lv 1～25", title: "起點往正上方走：法術傷與回魔", nodes: "原始力量 → 魔力回復／消耗效用", tip: "前期先拿穩定輸出跟不斷魔，讓冰霜新星順放。", focus: { x: 0, y: 120, scale: 2.1 } },
-        { step: 2, level: "Lv 25～50", title: "繼續往上與左分岐：冰冷與範圍", nodes: "無盡暴雪 (+1 冰冷技能)、毀壞 (+35% 範圍傷)", tip: "拉大冰霜新星與寒霜爆的清圖範圍與傷害。", focus: { x: 25, y: 210, scale: 2.2 } },
-        { step: 3, level: "Lv 50～70", title: "右上延伸：冰凍灌注與暴擊", nodes: "冰凍上限、強化灌注、暴擊超載", tip: "準備進入異圖前把暴擊與異常頻率撐起來。", focus: { x: -130, y: 195, scale: 2.2 } },
-        { step: 4, level: "Lv 70～85", title: "頂部與左側：能量護盾與保留", nodes: "堅忍屏障、強化屏障、純淨能量、高效銘文", tip: "全身高 ES 裝準備好之後，再點關鍵天賦「異靈之體 (CI)」。", focus: { x: 10, y: 255, scale: 2.1 } },
-        { step: 5, level: "Lv 85～100", title: "中央昇華輪與觸發收尾", nodes: "巔峰時刻 → 迷蹤形態 → 循環往復 → 流沙沙漏／活力", tip: "搭配精魂觸發「彗星」，完成終局循環。", focus: { x: 0, y: -10, scale: 2.6 } }
-      ]
-    }
-  },
-  {
-    id: "infiltrator-dual-dagger",
-    name: "潛伏者｜雙持匕首 冰凍穿刺",
-    shortName: "潛伏雙匕首",
-    portrait: window.POE2_ICONS["潛伏者"],
-    treeImage: "./assets/tree-infiltrator.png",
-    treeUrl: "https://poe.ninja/zh-tw/poe2/builds/conquerorsofwraeclast/character/Kajean-2088/KajeanWeeb/passive-tree",
-    baseClass: "暗影刺客 (Shadow)",
-    ascendancy: "潛伏者 (Infiltrator)",
-    weaponMode: "雙持匕首 (Dual Dagger)",
-    damageType: "物理／冰冷／穿刺／偷襲",
-    difficulty: "操作型（連招＋閃躲）",
-    accent: "emerald",
-    league: "Conquerors of Wraeclast",
-    reference: {
-      character: "KajeanWeeb",
-      account: "Kajean#2088",
-      level: 99,
-      url: "https://poe.ninja/zh-tw/poe2/builds/conquerorsofwraeclast/character/Kajean-2088/KajeanWeeb#i=4&search=class%3DInfiltrator%26weaponmode%3DDual%2BDagger"
-    },
-    tags: ["雙持匕首", "偷襲", "穿刺", "冰凍", "高閃避", "偏斜"],
-    summary: "暗影斗篷進潛行觸發偷襲爆發，主手「寒冬嚙蝕」必冰凍疊穿刺，再用潛影撤離收割與冰霜之捷連爆。",
-    warning: "參考角色含「魔血 (Mageblood)」、「蒼白君主」等頂級裝備，請照階段過渡切勿硬湊。",
-    beginnerGemTip: {
-      title: "新手切輔助石找不到「疾速攻擊 II／近身戰 II」？",
-      points: [
-        "這兩顆分別要到高階（近身戰 I 為 Tier III、疾速攻擊 II 為 Tier IV、近身戰 II 為 Tier V）才會亮起來，剛開局只有 Tier I 看不到是正常的。",
-        "Tier I 輔助石（匕首刺擊）建議先從「建議項目」切：弱點感知 或 穿刺利刃 I（也能先選野性殘暴 I 過渡）。",
-        "如果「建議項目」沒看到攻略寫的寶石，記得點畫面右上角的「全部有效」或左下角「所有寶石」分頁搜尋。"
-      ]
-    },
-    comboSteps: [
-      { skill: "暗影斗篷", label: "進潛行" },
-      { skill: "匕首刺擊", label: "偷襲必冰凍" },
-      { skill: "夜刃", label: "自動觸發補傷" },
-      { skill: "潛影撤離", label: "提取穿刺收割" }
-    ],
-    bossComboSteps: [
-      { skill: "蝠翼薄霧", label: "切武器組 II 疊穿刺" },
-      { skill: "暗影斗篷", label: "進潛行等爆發窗" },
-      { skill: "匕首刺擊", label: "偷襲必冰凍 5 層穿刺" },
-      { skill: "潛影撤離", label: "一次提取收割＋禁療" }
-    ],
-    scorecard: {
-      budget: "開荒 0E → 核心匕首 20E → 進階 8D → 魔血畢業 80D+",
+      budget: "開荒 1～5E（Lv66 秒三試煉）→ CoA 啟動 3D 內 → 畢業 10D → 高配追夢 50D+",
       ratings: [
         { label: "清圖速度", score: 5 },
         { label: "打王爆發", score: 5 },
         { label: "生存硬度", score: 4 },
-        { label: "新手友善", score: 3 }
+        { label: "新手友善", score: 5 }
       ],
       pros: [
-        "171% 高跑速＋暗影斗篷擊殺重置，刷圖節奏極快極帥",
-        "閃避 64%＋偏斜 54%＋替死鬼 20% 分傷，機體意外地硬",
-        "寒冬嚙蝕「偷襲必冰凍＋5 層穿刺」機制連動爆發力驚人"
+        "3D 內低造價就能啟動 1.0 異常觸發彗星，Lv 66 穿 1～5E 裝即可 10 秒過第 3 次絲克瑪試煉",
+        "時空裂隙（<4 秒冷卻）＋虹吸元素「大氣魔力」達成打王永動回魔，完全不怕空魔卡彈",
+        "血＋7k～8.2k ES＋昇華「迷蹤形態（先減傷 30%、4 秒後再結算）」容錯率極高，還有雙自製長杖教學"
       ],
       cons: [
-        "近戰操作流，站著硬吃王招容易暴斃，需練翻滾與節奏",
-        "進終局前需存錢買核心主手傳奇「寒冬嚙蝕」啟動質變",
-        "參考角色含魔血 (Mageblood) 等天價追夢裝，過渡裝要分清"
+        "啟動完全體需湊齊 160 精魂（胸甲＋項鍊補精魂）與兩件核心傳奇「藍焰護腕＋蛇穴戒指」",
+        "蛇穴戒指必須戴左手欄，且需要每 8 秒補按一次「迸裂」維持崛起風暴增傷 Buff",
+        "非 1 血 CI 配置，裝備與天賦需兼顧生命、ES 與混沌抗性（手插雙混沌抗靈魂核心）"
       ],
       breakpoints: [
-        { label: "四系抗性", target: "火冰電混 75%", note: "近戰貼臉必備，混抗中期開始補" },
-        { label: "精魂門檻", target: "150 精魂", note: "開滿冰霜之捷＋鬼魂之舞＋風魔舞者" },
-        { label: "核心啟動裝", target: "寒冬嚙蝕", note: "沒買到前先用高物傷雙匕首過渡" },
-        { label: "胸甲關鍵詞", target: "閃避轉偏斜", note: "生存面從脆皮變硬漢的分水嶺" }
+        { label: "精魂門檻", target: "160 精魂", note: "異常觸發 100＋虹吸元素 30＋壓倒性存在 30" },
+        { label: "核心傳奇", target: "藍焰護腕＋左手蛇穴", note: "藍焰冰轉點燃充能、蛇穴戴左手分岔寒冰彈" },
+        { label: "魔力永動", target: "擊殺回2%魔＋時空裂隙", note: "清圖靠珠寶擊殺回魔、打王靠時空裂隙＋大氣魔力" },
+        { label: "四系抗性", target: "火冰電混 75%", note: "藍焰護腕雙插塔卡提靈魂核心補 26% 混抗" }
       ],
       weaponSwap: {
-        set1: "主手「寒冬嚙蝕」＋副手高 DPS 稀有匕首（刷圖清怪＋偷襲冰凍）",
-        set2: "「貝爾蒙德之災」（打王切換放蝠翼薄霧疊穿刺、提取回血並禁療）"
+        set1: "「咆哮長杖（Roaring Staff，自帶釋放）」＋3～5 冰冷法術等級、更多法傷、額外元素傷、施速與法暴（也可改法杖＋法器）",
+        set2: "「鳴響長杖（Chiming Staff，自帶力量印記）」＋3 全部法術等級、詛咒幅度，專配組 II 詛咒天賦放元素要害與力量印記"
       },
       vendorRegex: [
-        { label: "前期商店找「高傷匕首」", regex: "物理傷害|攻擊速度|暴擊|攻擊技能" },
-        { label: "前期商店找「跑速鞋／閃避裝」", regex: "移動速度|閃避|最大生命|抗性" }
+        { label: "前期商店找「+法術等級／施速長杖」", regex: "冰冷法術|法術技能|施放速度|法術傷害|法術暴擊" },
+        { label: "前期商店找「高 ES／跑速／抗性防具」", regex: "移動速度|能量護盾|最大生命|抗性|精魂" }
       ],
       swapTrigger: {
-        title: "什麼時候才轉「寒冬嚙蝕冰凍穿刺」完全體？",
+        title: "什麼時候從「冰霜新星拓荒」轉進「CoA 異常觸發彗星」？",
         conditions: [
-          "已買到主手傳奇「寒冬嚙蝕（Winter's Bite）」，且副手有一把高物理 DPS 匕首",
-          "已切出 Tier VII「潛影撤離」並開啟「冰霜之捷」",
-          "完成第 2 次昇華拿到「完美犯罪（替死鬼分傷）」，三抗達 75%"
+          "入手兩件核心傳奇：「藍焰護腕（Blueflame Bracers）」與「蛇穴戒指（戴左手欄）」",
+          "胸甲（+38～46 精魂）＋項鍊（+43～50 精魂）湊滿至少 130～160 精魂",
+          "珠寶洗出「擊殺回復 2% 最大魔力」，且虹吸元素已連上「大氣魔力（Atmospheric Mana）」"
         ]
       },
       faq: [
-        { q: "剛開局切輔助石，為什麼找不到攻略寫的「疾速攻擊 II / 近身戰 II」？", a: "因為你現在手上的是 Tier I 輔助石！近身戰 I 要 Tier III、疾速攻擊 II 要 Tier IV、近身戰 II 要 Tier V 才會亮。前期先點「建議項目」裡的『弱點感知』或『穿刺利刃 I』，或切右上角『全部有效』找其他輔助。" },
-        { q: "買不起「魔血 (Mageblood)」跟「蒼白君主」能玩嗎？", a: "完全可以！魔血只是終局夢想裝，95% 的強度來自『寒冬嚙蝕＋高閃避偏斜胸甲＋昇華替死鬼』。腰帶用 5E 買一條「高生命＋雙抗＋2 護符欄」黃裝就非常夠打高階圖。" },
-        { q: "近戰貼臉打王一直死怎麼辦？", a: "不要貪刀硬站！流程是：暗影斗篷進潛行 → 偷襲打一套 → 立刻翻滾拉開等冷卻，同時確認「鬼魂之舞」與「風魔舞者」有按 G 開起來。" },
-        { q: "為什麼開局不能自動雙持兩把匕首？", a: "PoE 2 預設會開啟自動裝備單手。進設定 → 遊戲玩法，把「自動裝備（Auto-Equip）」關掉，撿到第二把匕首手動拉進副手格即可。" }
+        { q: "為什麼「蛇穴戒指（Snakepit）」一定要戴在左手欄？", a: "蛇穴戒指的傳奇詞綴依左右手位置不同：戴在左手戒指欄才會賦予「法術投射物分岔（Fork）」，讓寒冰彈撞怪分裂成雙發並原地引爆，清圖與疊異常能量翻倍！若初期仍用冰霜新星清圖則可先戴稀有暴擊戒。" },
+        { q: "打王一直缺魔放不出彗星怎麼辦？", a: "確認兩件事：(1) 昇華點出「沙中足跡」拿到「時空裂隙」並連上「冷卻時間恢復 II」把冷卻壓到 4 秒內，魔力快見底就按倒轉回滿；(2)「虹吸元素」務必連上「大氣魔力（Atmospheric Mana）」，讓你進入低魔狀態後 4 秒內仍能照常觸發法術，搭時空裂隙就是無限魔力。" },
+        { q: "為什麼這套用「藍焰護腕（Blueflame Bracers）」？", a: "藍焰護腕不只把火焰轉冰冷，1.0 關鍵在於讓「冰冷擊中也能累積易燃與點燃幅度」，等於每一發寒冰彈同時幫「元素異常狀態時施放（CoA）」充冰凍＋點燃雙重能量，讓彗星像下雨一樣砸下來！" },
+        { q: "長杖太貴買不起，有低預算自製法嗎？", a: "作者提供超省自製法：買物品等級 64 左右的魔法長杖（帶 +3 冰冷法術＋施速或暴率）→ 砸強效巫術精髓拿更多法傷 → 顎骨揭示額外傷／施速／暴率 → 補兩顆崇高石，1～3D 內就能做出異圖神杖！" }
       ]
     },
     gemTiers: {
       skill: [
-        { tier: "Tier I", gem: "暗影斗篷", action: "必切（核心潛行）", desc: "進潛行觸發偷襲爆發、殺小怪重置冷卻。多的 Tier I 可切「毒蛇打擊」過渡；「匕首刺擊」是武器自帶普攻免切。" },
-        { tier: "Tier II", gem: "暗影斗篷", action: "直接升級既有技", desc: "2 級沒有新核心技！直接把「暗影斗篷」（或過渡的毒蛇打擊）升到 2 級最省事。" },
-        { tier: "Tier III", gem: "夜刃", action: "必切（觸發補傷）", desc: "一掉 3 級未切割技能石立刻切這顆，補上潛行連招的範圍傷害。" },
-        { tier: "Tier V", gem: "夜刃", action: "升級核心技能", desc: "5 級優先把暗影斗篷與夜刃等級往上拉，維持清圖與打王手感。" },
-        { tier: "Tier VII", gem: "潛影撤離", action: "必切（穿刺收割）", desc: "一掉 7 級技能石立刻切！收割穿刺層數打出巨額單體爆發。" },
-        { tier: "Tier XIII", gem: "日蝕", action: "必切（終局增益）", desc: "終局 13 級補齊「日蝕」，搭配武器組 II 的「蝠翼薄霧」完成完全體。" }
+        { tier: "Tier I", gem: "寒霜爆", action: "必切（破抗曝曬）", desc: "1 等就有！前期搭冰霜新星，終局連強力曝曬＋過剩 II＋法術迴響幫打王大降冰抗。" },
+        { tier: "Tier III", gem: "冰霜新星", action: "拓荒主力清圖", desc: "劇情期與剛進異圖的主力清圖技，搭配「迸裂」吃冰冷灌注範圍超大。" },
+        { tier: "Tier V", gem: "冰牆", action: "必切（卡怪＋疊能）", desc: "搭法術傾瀉與增幅光環 II，不只擋怪保護自己，擊碎冰柱還能快速充能 CoA。" },
+        { tier: "Tier V", gem: "寒冰彈", action: "轉 CoA 核心觸發", desc: "拿到左手「蛇穴」戒指後正式接手清圖與 CoA 觸發器（前期可用冰霜飛鏢打王）。" },
+        { tier: "Tier VII", gem: "迸裂", action: "必切（灌注＋風暴）", desc: "拓荒引爆冰凍怪拿灌注；轉 CoA 後每 8 秒按一次維持「崛起風暴（Rising Tempest）」增傷。" },
+        { tier: "Tier XIII", gem: "彗星", action: "終局核心爆發", desc: "前期可手動施放打王；湊齊 160 精魂後插進「元素異常狀態時施放」全自動狂砸！" }
       ],
       support: [
-        { tier: "Tier I", gem: "弱點感知", target: "連「匕首刺擊」", desc: "剛開局在「建議項目」亮著就直接選「弱點感知」或「穿刺利刃 I」（備選野性殘暴 I）；暗影斗篷切右上「全部有效」找「隱藏」。" },
-        { tier: "Tier II", gem: "霜咬 II", target: "連「匕首刺擊／夜刃」", desc: "2 階先拿低階過渡輸出輔助，或切「全部有效」補續航／偷取類過渡。" },
-        { tier: "Tier III", gem: "近身戰 II", target: "連「匕首刺擊／潛影撤離」", desc: "3 階解鎖「近身戰 I」立刻裝上，貼臉近戰大幅增傷；暗影斗篷補「頑強幽影」。" },
-        { tier: "Tier IV", gem: "疾速攻擊 II", target: "連「匕首刺擊／暗影斗篷」", desc: "4 階解鎖「疾速攻擊 II」與「先祖怒嚎 I」，攻速與打擊手感明顯質變！" },
-        { tier: "Tier V / 終局", gem: "深度冰凍", target: "連「匕首刺擊」", desc: "5 階換上「近身戰 II」、「深度冰凍」（配寒冬嚙蝕），以及終局宗族輔助（裂痕領主／烏爾尼多／瑞佛）。" }
+        { tier: "Tier I", gem: "細思施法", target: "連「冰霜新星／冰牆／迸裂」", desc: "前期最直接的高倍率法傷輔助；寒霜爆先連「強力曝曬」與「過剩 I」。" },
+        { tier: "Tier II", gem: "增幅光環 II", target: "連「冰牆／寒霜爆／元素要害」", desc: "全面擴大冰牆、寒霜爆與詛咒覆蓋範圍，清圖與打王體感大增。" },
+        { tier: "Tier III", gem: "冷卻時間恢復 II", target: "連「時空裂隙／冰牆／寒霜爆」", desc: "必備！把時空裂隙冷卻壓到 4 秒內是打王無限魔力的關鍵。" },
+        { tier: "Tier IV", gem: "無盡能量 II", target: "連「元素異常狀態時施放」", desc: "搭配「能量保留（Energy Retention）」與「崛起風暴」，大幅拉高彗星觸發頻率。" },
+        { tier: "Tier V / 終局", gem: "法術迴響", target: "連「迸裂／寒霜爆」", desc: "終局寒冰彈補齊宗族輔助（維倫塔推進／席歐內鍛造／詭計碎片；平替用狂野碎片 II＋投射物加速 III＋審慎）。" }
       ],
       spirit: [
-        { tier: "第 1 顆 (30 精魂)", gem: "冰霜之捷", action: "必先開（清圖爆破）", desc: "第一顆精魂石先開冰霜之捷（按 G 右鍵啟用），擊殺冰凍怪連爆清圖快一倍。" },
-        { tier: "第 2 顆 (60 精魂)", gem: "風魔舞者", action: "前期防禦反擊", desc: "搭「奇襲（致盲）＋穿刺」，被打自動反擊還幫上致盲，配合昇華超穩。" },
-        { tier: "第 3 顆 (90 精魂)", gem: "鬼魂之舞", action: "中期必開（回 ES）", desc: "高閃避流派保命神技，被擊中時直接把閃避值轉成能量護盾瞬間補血。" },
-        { tier: "第 4 顆 (120 精魂)", gem: "魔力痕跡", action: "中期續航", desc: "解決中後期技能等級拉高後的耗魔問題。" },
-        { tier: "終局 (150 精魂)", gem: "裂碎刺刃", action: "終局補滿", desc: "加上第 2、第 4 次昇華自帶的「替死鬼」與「卡爾葛之痕」，塞滿全部精魂光環。" }
+        { tier: "第 1 顆 (30 精魂)", gem: "虹吸元素", action: "必先開（回魔＋灌注）", desc: "連豐沛痕跡 II＋和諧痕跡 II＋「大氣魔力（Atmospheric Mana）」＋痕跡強度，達成打王不斷魔。" },
+        { tier: "第 2 顆 (60 精魂)", gem: "魔力痕跡", action: "拓荒期 30 精魂過渡", desc: "劇情期先開魔力痕跡解決缺魔；進異圖後改換「壓倒性存在（30 精魂）」大幅提高異常觸發率。" },
+        { tier: "第 3 顆 (160 精魂)", gem: "元素異常狀態時施放", action: "終局核心（100 精魂）", desc: "內插「彗星＋活體炸彈＋無盡能量 II＋能量保留＋崛起風暴」，湊滿 160 精魂正式起飛！" },
+        { tier: "高配選配", gem: "瀆神", action: "精魂充裕時選配", desc: "若精魂極高可搭「時空鎖鏈」與天賦「末日低語（雙詛咒）」進一步控場。" }
       ]
     },
     stats: [
-      { label: "生命", value: "2,538", note: "替死鬼分傷 20%" },
-      { label: "ES / 符文保護", value: "600 / 174", note: "鬼魂之舞回充" },
-      { label: "魔力", value: "634", note: "回復 36/秒" },
-      { label: "精魂", value: "150", note: "光環＋觸發" },
-      { label: "閃避 / 偏斜", value: "17.1k / 9.8k", note: "64% / 54%" },
-      { label: "火/冰/電/混抗", value: "75/77/75/75%", note: "四抗全滿" },
-      { label: "力/敏/智", value: "55/124/89", note: "主敏捷＋智" },
-      { label: "跑速 / 稀有度", value: "171% / 15%", note: "球 3/3/3" },
-      { label: "有效生命池", value: "27k EHP", note: "生存極紮實" }
+      { label: "生命", value: "1,571～1,641", note: "血＋高 ES 混合" },
+      { label: "能量護盾", value: "6,920～8,233", note: "高 ES 防具＋珠寶" },
+      { label: "魔力", value: "1,083～1,089", note: "時空裂隙無限續航" },
+      { label: "精魂門檻", value: "160", note: "CoA100+虹吸30+壓倒30" },
+      { label: "有效生命池", value: "26.5k～29.8k", note: "迷蹤形態 30% 延遲" },
+      { label: "火/冰/電/混抗", value: "75/75/75/75%", note: "藍焰手雙插混抗核" },
+      { label: "力/敏/智需求", value: "20/30/135+", note: "主智慧撐 ES 與技" },
+      { label: "啟動預算", value: "3D 內啟動", note: "Lv66 秒過三試煉" },
+      { label: "關鍵天賦", value: "末日低語", note: "雙詛咒（非 CI）" }
     ],
     questRewards: [
-      { name: "太陽部落聖物", effect: "+30% 護符持續時間、+1 護符欄" },
-      { name: "明晰之劇毒藥水", effect: "+25% 魔力回復率" },
-      { name: "岡姆的教誨", effect: "+30% 護甲／閃避／能量護盾" },
-      { name: "三屬性刺青", effect: "力／敏／智各 +5" },
-      { name: "正義女神", effect: "+30% 藥劑的生命恢復" }
+      { name: "第二章泰坦谷獎章", effect: "+30% 護符充能獲得 或 +1 護符欄" },
+      { name: "第三章劇毒藥水", effect: "+25% 暈眩門檻" },
+      { name: "第四章大白鯊／部落醫藥", effect: "+30% 全域護甲／閃避／能量護盾（x2）" },
+      { name: "第四章死者大廳三試煉", effect: "火／冰／電抗各 +5%" },
+      { name: "第四章正義女神", effect: "+30% 藥劑的生命恢復" }
     ],
     ascendancyOrder: [
-      { order: 1, name: "專業規劃", phase: "第 1 次昇華（2 點）", effect: "冷卻技能 +1 次使用次數、+30% 冷卻恢復率。", reason: "大幅改善暗影斗篷潛行循環。" },
-      { order: 2, name: "完美犯罪", phase: "第 2 次昇華（4 點）", effect: "給「替死鬼」，20% 擊中傷害由幽影先扛。", reason: "中期打王容錯率暴增。" },
-      { order: 3, name: "偷取視覺", phase: "第 3 次昇華（6 點）", effect: "致盲敵人暴率降低 30%，範圍內有致盲敵獲得增益。", reason: "防禦與增傷同步質變。" },
-      { order: 4, name: "目標：卡迪根的熔爐", phase: "第 4 次昇華（8 點）", effect: "給「卡爾葛之痕」、強化符文保護與保留。", reason: "終局精魂光環完整塞滿。" }
+      { order: 1, name: "流沙沙漏（Quicksand Hourglass）", phase: "第 1 次昇華（2 點）", effect: "賦予「時間之沙」，週期性提供高額施法速度與範圍加成。", reason: "拓荒前期推圖手感與範圍直接起飛。" },
+      { order: 2, name: "沙中足跡（Footprints in the Sand）", phase: "第 2 次昇華（4 點）", effect: "賦予核心技「時空裂隙（Temporal Rift）」，倒轉回 4 秒前的位置、生命與魔力。", reason: "搭配冷卻恢復 II 與大氣魔力，徹底解決打王耗魔問題！" },
+      { order: 3, name: "循環往復（Now and Again）", phase: "第 3 次昇華（6 點）", effect: "傾瀉法術有 20% 機率迴響、可重複法術有 20% 機率額外重複一次。", reason: "大幅放大冰牆、寒霜爆與法術爆發上限。" },
+      { order: 4, name: "迷蹤形態（Phased Form）", phase: "第 4 次昇華（8 點）", effect: "承受傷害立即降低 30%，並在 4 秒後再結算該次擊中的 30% 傷害。", reason: "終局防猝死神技，搭配高 ES 回復幾乎不會被王一招秒殺。" }
     ],
     roadmap: [
       {
-        id: "id-p1",
+        id: "coa-p1",
         phase: "前期",
         levelRange: "Lv 1～35",
-        title: "雙持匕首開局・建立潛行偷襲節奏",
-        goal: "關掉自動裝備手動雙持，用暗影斗篷＋匕首刺擊打順連招。",
+        title: "冰霜新星＋迸裂開荒・優先補抗性與生命",
+        goal: "先用「冰霜新星＋迸裂＋寒霜爆」清圖，「冰霜飛鏢＋烈焰之牆」打王。",
         checklist: [
-          "設定關掉「自動裝備」，手動把匕首裝到雙手。",
-          "快捷鍵放「暗影斗篷」＋「匕首刺擊」。",
-          "Tier I 輔助石先切「建議項目」裡的：弱點感知（偷襲增傷）或 穿刺利刃 I；想找其他輔助記得點右上角「全部有效」。",
-          "拿到 Tier III～V 輔助石後，再依序補切：近身戰 I（III）、疾速攻擊 II（IV）、近身戰 II（V）。",
-          "精魂寶石第一顆優先開「冰霜之捷」或「風魔舞者」。",
-          "高階通貨（C / E）先存著別亂砸。"
+          "劇情裝備優先順序：三抗 > 生命 > ES（前期不用硬撐純 ES）。",
+          "清圖用「冰霜新星」配「迸裂」拿冰冷灌注，菁英丟「寒霜爆」破抗。",
+          "打王用武器組 II 放「烈焰之牆」再丟「冰霜飛鏢」，前期 60 精魂開「虹吸元素＋魔力痕跡」。",
+          "第 1 次昇華先點「流沙沙漏」拉高施速與範圍。"
         ],
-        gearFocus: "匕首：物理點傷 > 攻速 > 暴擊；防具：生命 > 抗性 > 閃避。"
+        gearFocus: "長杖找 +1～3 冰冷法術等級＋施速；鞋子必帶 15%+ 跑速。"
       },
       {
-        id: "id-p2",
+        id: "coa-p2",
         phase: "中期",
         levelRange: "Lv 35～65",
-        title: "補齊夜刃與潛影撤離・昇華循環成形",
-        goal: "Tier III 切夜刃、Tier VII 切潛影撤離，拿齊前 3 次昇華。",
+        title: "拿下時空裂隙・過渡手動彗星秒殺三試煉",
+        goal: "完成第 2、3 次昇華，Lv 66 穿 1～5E 裝輕鬆過第 3 次絲克瑪試煉。",
         checklist: [
-          "昇華依序：專業規劃 → 完美犯罪 → 偷取視覺。",
-          "精魂光環補齊：冰霜之捷、鬼魂之舞、風魔舞者、魔力痕跡。",
-          "確保火／冰／電三抗接近 75%。"
+          "第 2 次昇華點「沙中足跡（時空裂隙）」並立刻連上「冷卻時間恢復 II」。",
+          "第 3 次昇華點「循環往復」，此時可用手動「彗星＋寒霜爆＋冰牆」輕鬆融化試煉王。",
+          "開始存錢準備兩件核心傳奇：「藍焰護腕」與「蛇穴戒指」。"
         ],
-        gearFocus: "持續汰換高物理 DPS 匕首與 20%+ 跑速鞋。"
+        gearFocus: "武器組 II 準備一把「鳴響長杖（自帶力量印記）」洗出詛咒幅度。"
       },
       {
-        id: "id-p3",
+        id: "coa-p3",
         phase: "過渡",
         levelRange: "Lv 65～85",
-        title: "買入「寒冬嚙蝕」啟動冰凍穿刺核心",
-        goal: "主手換上傳奇匕首，正式啟動必冰凍疊穿刺機制。",
+        title: "買齊藍焰護腕＋左手蛇穴・啟動 160 精魂 CoA 彗星",
+        goal: "湊齊 160 精魂與擊殺回魔珠寶，正式轉為全自動異常觸發彗星！",
         checklist: [
-          "第一件必買：寒冬嚙蝕（偷襲必冰凍＋穿刺 5 次）。",
-          "副手找高物理＋冰傷＋暴擊、+2 攻擊技能匕首。",
-          "衣服找高閃避＋閃避轉偏斜值＋高生命。"
+          "裝備「藍焰護腕（雙插塔卡提靈魂核心補混抗）」與「蛇穴戒指（務必戴左手欄！）」。",
+          "胸甲（+38～46 精魂）＋項鍊（+43～50 精魂）湊滿 160 精魂，開啟 CoA 彗星（100）＋虹吸元素（30）＋壓倒性存在（30）。",
+          "藍寶石珠寶洗出「擊殺回復 2% 最大魔力」，虹吸元素連上「大氣魔力」。",
+          "項鍊塗油「冰之韻律（Rhythm of Ice）」，護符裝「萌芽希望（解凍立刻啟動 ES 充能）」。"
         ],
-        gearFocus: "項鍊補 +精魂 (目標 150) 與塗油「掠奪」。"
+        gearFocus: "自製 +3～4 冰冷法術咆哮長杖；全身防具轉高純 ES 基底（目標 6,500+ ES）。"
       },
       {
-        id: "id-p4",
+        id: "coa-p4",
         phase: "終局",
         levelRange: "Lv 85～100",
-        title: "完成第 4 次昇華與終局神裝拼圖",
-        goal: "對標參考角色 Lv 99：閃避 17k、偏斜 9.8k、四抗 75%+。",
+        title: "第 4 次昇華迷蹤形態・高配血印與傳奇珠寶收尾",
+        goal: "對標 PaintMasterPoE 終局（7k～8.2k ES、29k EHP、四抗 75%）。",
         checklist: [
-          "完成第 4 次昇華「目標：卡迪根的熔爐」。",
-          "頭盔換「光榮死者」，武器組 II 備「貝爾蒙德之災」。",
-          "最後再碰高價裝（魔血、蒼白君主、水井之心、嗓音）。"
+          "完成第 4 次昇華「迷蹤形態（30% 延遲減傷）」。",
+          "買入魔力藥劑「拉維安加之泉」與傳奇珠寶「水井之心（2% 擊殺回魔＋額外火電傷＋跑速）」。",
+          "高配升級：胸甲上血印「冰之心（Heart of Ice）」或 5～10% 生命轉 ES；補「妄想症（Megalomaniac）」與 +5 冰冷咆哮長杖。",
+          "腰帶抗性夠的話終局可追夢「魔血（Mageblood）」或「獵首（Headhunter）」。"
         ],
-        gearFocus: "護符三槽：斧頭之隕、儀式通道、萌芽希望。"
+        gearFocus: "彗星用 Lv1 20Q 瓦爾賭 +1 等級；寒冰彈補齊宗族輔助拉滿觸發率。"
       }
     ],
     skills: [
-      { name: "匕首刺擊", type: "主動攻擊", stage: "前期", spirit: 0, note: "武器自帶普攻・Lv 26", supports: ["疾速攻擊 II", "近身戰 II", "深度冰凍", "霜咬 II", "裂痕領主的裂隙"] },
-      { name: "暗影斗篷", type: "主動攻擊", stage: "前期", spirit: 0, note: "Tier I 核心潛行・Lv 23", supports: ["隱藏", "頑強幽影 II", "疾速攻擊 II", "烏特雷的儀式", "噬亡者"] },
-      { name: "冰霜之捷", type: "精魂保留", stage: "前期", spirit: 30, note: "清圖冰爆核心", supports: ["增幅光環 II", "元素武裝 II", "元素專注", "混沌同調", "托沃的寧靜"] },
-      { name: "風魔舞者", type: "精魂觸發", stage: "前期", spirit: 30, note: "閃避反擊＋致盲穿刺", supports: ["奇襲", "癱瘓", "穿刺"] },
-      { name: "夜刃", type: "觸發攻擊", stage: "中期", spirit: 0, note: "Tier III・Lv 27", supports: ["增幅光環 II", "近身戰 II", "霜咬 II", "氣勢", "先祖怒嚎 II"] },
-      { name: "潛影撤離", type: "主動攻擊", stage: "中期", spirit: 0, note: "Tier VII 提取爆發・Lv 25", supports: ["近身戰 II", "烏爾尼多的擁抱", "瑞佛的狂暴", "沃拉娜的圍攻", "先祖怒嚎 II"] },
-      { name: "鬼魂之舞", type: "精魂保留", stage: "中期", spirit: 30, note: "高閃避瞬間回 ES", supports: ["冷卻時間恢復 II", "食人 II", "達拉的渴望"] },
-      { name: "魔力痕跡", type: "精魂保留", stage: "中期", spirit: 30, note: "維持魔力循環", supports: ["豐沛痕跡 II", "和諧痕跡 II", "痕跡強度"] },
-      { name: "日蝕", type: "主動增益", stage: "過渡", spirit: 0, note: "Tier XIII・Lv 20", supports: ["榮耀屠戮", "疾速施法 II", "機動性", "效率 II"] },
-      { name: "蝠翼薄霧", type: "武器組 II", stage: "過渡", spirit: 0, note: "貝爾蒙德之災自帶", supports: ["燃焰暴擊", "疾速攻擊 II", "增幅光環 II", "延長持續時間 II", "弱點感知"] },
-      { name: "裂碎刺刃", type: "精魂保留", stage: "過渡", spirit: 30, note: "Lv 23・額外物理增益", supports: ["延長持續時間 II", "烏特雷的徵兆"] },
-      { name: "替死鬼", type: "昇華賦予", stage: "終局", spirit: 0, note: "完美犯罪賦予", supports: ["冷卻時間恢復 II", "頑強幽影 II"] }
+      { name: "元素異常狀態時施放", type: "終局核心（100精魂）", stage: "過渡", spirit: 100, note: "240 能量自動砸彗星・雙武器組啟用", supports: ["彗星", "無盡能量 II", "能量保留", "活體炸彈", "崛起風暴"] },
+      { name: "寒冰彈", type: "主力觸發（組 I）", stage: "過渡", spirit: 0, note: "配左手蛇穴分岔（平替：狂野碎片 II＋投射物加速 III＋審慎）", supports: ["維倫塔推進", "席歐內鍛造", "變換疾速施法", "詭計碎片", "崛起風暴"] },
+      { name: "冰牆", type: "控場疊能（組 I）", stage: "前期", spirit: 0, note: "卡怪＋擊碎幫 CoA 充能", supports: ["法術傾瀉", "增幅光環 II", "冷卻時間恢復 II", "崛起風暴", "細思施法"] },
+      { name: "寒霜爆", type: "破抗曝曬（組 I）", stage: "前期", spirit: 0, note: "打菁英與王先手降冰抗", supports: ["增幅光環 II", "過剩 II", "冷卻時間恢復 II", "強力曝曬", "法術迴響"] },
+      { name: "迸裂", type: "維持風暴（組 I）", stage: "前期", spirit: 0, note: "拓荒吃冰灌注；終局每 8 秒按維持崛起風暴", supports: ["崛起風暴", "法術迴響", "元素專注", "細思施法", "審慎"] },
+      { name: "冰霜新星", type: "拓荒清圖（組 I）", stage: "前期", spirit: 0, note: "Lv 1～65 拓荒主力（不愛寒冰彈也可終局續用）", supports: ["細思施法", "增幅光環 II", "冰凍", "崛起風暴", "審慎"] },
+      { name: "元素要害", type: "破抗詛咒（組 II）", stage: "中期", spirit: 0, note: "綁定武器組 II 吃滿詛咒天賦", supports: ["強化詛咒", "增幅光環 II", "火焰專精", "延長持續時間 II", "詛咒地面"] },
+      { name: "力量印記", type: "爆發法陣（組 II）", stage: "中期", spirit: 0, note: "武器組 II 鳴響長杖自帶", supports: ["增幅光環 II", "延長持續時間 II", "疾速施法 II", "效率 II", "冷卻時間恢復 II"] },
+      { name: "虹吸元素", type: "精魂保留（30精魂）", stage: "前期", spirit: 30, note: "大氣魔力＝打王不斷魔關鍵", supports: ["和諧痕跡 II", "豐沛痕跡 II", "大氣魔力", "痕跡強度"] },
+      { name: "壓倒性存在", type: "精魂保留（30精魂）", stage: "過渡", spirit: 30, note: "降低敵人冰凍／點燃門檻", supports: [] },
+      { name: "時空裂隙", type: "昇華賦予", stage: "中期", spirit: 0, note: "沙中足跡賦予・冷卻 <4 秒回滿魔", supports: ["冷卻時間恢復 II"] }
     ],
     gear: [
       {
-        slot: "主手武器",
-        item: "寒冬嚙蝕｜符鍛玻璃利片",
-        rarity: "傳奇",
-        tierTag: "核心必買",
-        budgetAlt: "未買到前用高物理 DPS 稀有匕首",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvTmV2ZXJtZWx0IiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/a5a4d70a8e/Nevermelt.png",
-        shortMods: ["偷襲必冰凍", "穿刺 5 次", "冰傷算穿刺", "+8% 技速符文"],
-        early: "高物傷稀有匕首",
-        mid: "高物傷＋攻速匕",
-        end: "寒冬嚙蝕（必買）"
-      },
-      {
-        slot: "副手武器",
-        item: "苦痛 利牙｜華麗獵刀",
+        slot: "武器（長杖）",
+        item: "咆哮長杖（Roaring Staff）｜+4～5 冰冷法術",
         rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL0Jhc2V0eXBlcy9EYWdnZXIwNiIsInciOjEsImgiOjMsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/ae873db225/Dagger06.png",
-        shortMods: ["439 DPS", "+2 攻擊技能", "偷襲幸運傷", "腐化之血"],
-        early: "高物傷稀有匕首",
-        mid: "物傷 + 冰傷 + 暴",
-        end: "高 DPS +2 攻擊匕"
+        tierTag: "核心必備",
+        budgetAlt: "低預算用魔法底 +3 冰冷長杖＋強效巫術精髓自製（也可改法杖＋法器）",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvQmFzZXR5cGVzL1N0YWZmMDIiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/39b0c10007/Staff02.png",
+        shortMods: ["+4～5 冰冷法術等級", "+1 全部法術符文", "67–76% 更多法傷", "額外元素傷＋施速＋暴率"],
+        early: "商店 +1～3 冰冷長杖",
+        mid: "+3 冰冷自製長杖",
+        end: "+5 冰冷＋智慧符文咆哮長杖"
       },
       {
         slot: "武器組 II",
-        item: "貝爾蒙德之災｜羽翼匕首",
-        rarity: "傳奇",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9PbmVIYW5kV2VhcG9ucy9EYWdnZXJzL1VuaXF1ZXMvQmVsbXVuZHNCYW5lIiwidyI6MSwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/80d83e8296/BelmundsBane.png",
-        shortMods: ["賦予蝠翼薄霧", "對王 +50% 傷", "提取回血禁療"],
-        early: "前期不用準備",
-        mid: "可跳過",
-        end: "打王切換神器"
+        item: "鳴響長杖（Chiming Staff）｜力量印記＋詛咒",
+        rarity: "稀有",
+        tierTag: "進階推薦",
+        budgetAlt: "買帶詛咒幅度的鳴響長杖，用完美巫術精髓點出 +3 法術等級",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvV2VhcG9ucy9Ud29IYW5kV2VhcG9ucy9TdGF2ZXMvQmFzZXR5cGVzL1N0YWZmMDIiLCJ3IjoxLCJoIjo0LCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/39b0c10007/Staff02.png",
+        shortMods: ["自帶力量印記", "+3 全部法術等級", "19–25% 詛咒幅度", "施速＋雙魔力符文"],
+        early: "前期可不用切",
+        mid: "撿到鳴響長杖就放組 II",
+        end: "+3 法術＋高詛咒幅度鳴響長杖"
       },
       {
         slot: "頭盔",
-        item: "光榮死者｜緊閉之盔",
-        rarity: "傳奇",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL1VuaXF1ZXMvRGV2b3Rpb25IZWxtIiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/1f3d5c05b7/DevotionHelm.png",
-        shortMods: ["+10% 跑速", "+145 生命", "+15% 混抗", "暴擊破甲 737"],
+        item: "卡瑪桑頭冠｜高純 ES（480+）補抗頭",
+        rarity: "稀有",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9IZWxtZXRzL0Jhc2V0eXBlcy9IZWxtZXRJbnQxMSIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/97fc173895/HelmetInt11.png",
+        shortMods: ["450+ 純 ES", "混沌／元素抗性", "最大魔力＋智慧", "插強效鋼鐵符文"],
         early: "生命 + 抗性頭",
-        mid: "閃避 + 生命 + 抗",
-        end: "光榮死者"
+        mid: "ES 250+ + 抗性",
+        end: "480+ ES + 混抗 + 魔力"
       },
       {
         slot: "胸甲",
-        item: "災變 神袍｜迅疾潛獵者外套",
+        item: "聖禮長袍｜700+ 純 ES＋精魂甲",
         rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keURleDAzIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/cc5ba22973/BodyDex03.png",
-        shortMods: ["閃避 2,253", "+248 生命", "23% 轉偏斜", "火43 / 冰43"],
-        early: "生命 + 抗性",
-        mid: "高閃避 + 生命",
-        end: "2000+ 閃避轉偏斜"
+        tierTag: "核心必備",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb2R5QXJtb3Vycy9CYXNldHlwZXMvQm9keUludDAzIiwidyI6MiwiaCI6Mywic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/72f888e8c2/BodyInt03.png",
+        shortMods: ["700+ 純 ES", "+38～46 精魂（關鍵）", "元素抗性", "高配上血印「冰之心」"],
+        early: "生命 + 三抗",
+        mid: "高 ES + 38+ 精魂",
+        end: "720+ ES + 精魂 + 冰之心血印"
       },
       {
         slot: "手套",
-        item: "精魂 溫存｜符鍛牢固裹手",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvQmFzZXR5cGVzL0dsb3Zlc0RleEludDA0IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/f43ef07a0c/GlovesDexInt04.png",
-        shortMods: ["+151 生命", "冰/電點傷", "+32% 暴率", "冰32 / 電42"],
-        early: "攻速 + 生命",
-        mid: "點傷 + 抗性",
-        end: "高血 + 暴率 + 雙抗"
+        item: "藍焰護腕（Blueflame Bracers）｜冰轉點燃核",
+        rarity: "傳奇",
+        tierTag: "核心必買",
+        budgetAlt: "必買核心！價格親民，進異圖前務必入手並雙插塔卡提靈魂核心補 26% 混抗",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9HbG92ZXMvVW5pcXVlcy9NYWxpZ2Fyb3NWaXJ0dW9zaXR5IiwidyI6MiwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/08f6808733/MaligarosVirtuosity.png",
+        shortMods: ["100% 火傷轉冰冷", "冰傷同時疊易燃點燃", "雙插塔卡提補 26% 混抗", "自帶冰霜烈焰"],
+        early: "抗性 + 生命手套",
+        mid: "進異圖前必買藍焰護腕",
+        end: "雙洞混抗核心（高配加暴擊斬殺血印）"
       },
       {
         slot: "鞋子",
-        item: "惡行 盟誓｜速行輕鞋",
+        item: "絲克瑪便鞋｜30% 跑速＋高 ES＋免冰緩",
         rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNEZXhJbnQwMyIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/f36ea8ace2/BootsDexInt03.png",
-        shortMods: ["+40% 跑速", "+147 生命", "21% 轉偏斜", "火/冰雙抗"],
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQXJtb3Vycy9Cb290cy9CYXNldHlwZXMvQm9vdHNJbnQwNiIsInciOjIsImgiOjIsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/0fe23f857a/BootsInt06.png",
+        shortMods: ["25–30% 移動速度", "高 ES 基底", "混沌／元素抗性", "高配補免疫冰緩"],
         early: "15%+ 跑速鞋",
-        mid: "25%+ 跑速 + 抗",
-        end: "40% 跑速轉偏斜"
+        mid: "25%+ 跑速 + ES + 抗",
+        end: "30% 跑速 + 高 ES + 混抗"
       },
       {
         slot: "項鍊",
-        item: "幽懼 頸飾｜琥珀護身符",
+        item: "青金／琥珀護身符｜+2～3 法術＋高精魂",
         rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQW1iZXJBbXVsZXQiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b2698b19ad/AmberAmulet.png",
-        shortMods: ["+4 近戰技能", "+50 精魂", "+155 生命", "塗油：掠奪"],
-        early: "生命 + 抗性",
-        mid: "+精魂 + 技能等級",
-        end: "50 精魂 +4 近戰"
+        tierTag: "核心必備",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9CYXNldHlwZXMvQWJzZW50QW11bGV0IiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f9543d85e/AbsentAmulet.png",
+        shortMods: ["+2～3 全部法術等級", "+43～50 精魂", "%最大 ES＋魔回＋施速", "塗油：冰之韻律"],
+        early: "生命 + 抗性 + 屬性",
+        mid: "+精魂 + 法術等級",
+        end: "+3 法術 + 50 精魂 + 塗油冰之韻律"
       },
       {
         slot: "戒指 1",
-        item: "魔像 之輪｜紅玉戒指",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1J1YnlSaW5nIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/4f0e6f99c1/RubyRing.png",
-        shortMods: ["+123 生命", "冰/電點傷", "+33 智慧", "+39% 混抗"],
-        early: "生命 + 抗性",
-        mid: "點傷 + 抗性",
-        end: "高混抗 + 點傷"
+        item: "蛇穴（Snakepit）｜務必戴左手欄！",
+        rarity: "傳奇",
+        tierTag: "核心必買",
+        budgetAlt: "轉寒冰彈 CoA 必買；若前期仍用冰霜新星清圖可先戴稀有暴擊／裂痕戒",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1BlYXJsUmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/5d008028ac/PearlRing.png",
+        shortMods: ["戴左手：法術投射物分岔", "施放速度", "法術傷害", "寒冰彈引爆觸發核"],
+        early: "抗性 + 魔力稀有戒",
+        mid: "轉寒冰彈前必買戴左手",
+        end: "高 roll 蛇穴（高配加保留血印）"
       },
       {
         slot: "戒指 2",
-        item: "日象 之旋｜黃玉戒指",
+        item: "三相戒指｜最大魔力＋魔回＋三抗",
         rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL1RvcGF6UmluZyIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/83315d9397/TopazRing.png",
-        shortMods: ["+114 生命", "物/電點傷", "+76% 電抗", "+26% 混抗"],
-        early: "生命 + 抗性",
-        mid: "點傷 + 補缺抗",
-        end: "雙點傷 + 高混抗"
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvUmluZ3MvQmFzZXR5cGVzL0JyZWFjaFJpbmciLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/cffe574bd0/BreachRing.png",
+        shortMods: ["+最大魔力 / %魔力", "魔力回復率", "大量元素抗性", "補缺的智慧／敏捷"],
+        early: "生命 + 雙抗戒",
+        mid: "魔力 + 魔回 + 抗性",
+        end: "高魔力 + 全抗三相戒"
       },
       {
         slot: "腰帶",
-        item: "魔血｜實用腰帶",
-        rarity: "傳奇",
-        tierTag: "終局追夢選配",
-        budgetAlt: "高生命＋雙抗＋2 護符欄稀有腰帶",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NYWdlYmxvb2QiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/79ac3ce7d3/Mageblood.png",
-        shortMods: ["2 護符欄", "20% 藥劑瞬回", "四遺物放大"],
+        item: "亞麻腰帶｜高抗性放大＋最大魔力",
+        rarity: "稀有",
+        tierTag: "追夢可換魔血",
+        budgetAlt: "高抗性放大黃腰帶就非常夠用；終局頂配可追夢「魔血」或「獵首」",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvQmFzZXR5cGVzL0JlbHQwOSIsInciOjIsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/3299e86495/Belt09.png",
+        shortMods: ["20–30% 抗性詞綴放大", "三系高抗性", "最大魔力＋力量", "頂配換魔血／獵首"],
         early: "生命 + 抗性腰帶",
-        mid: "抗性 + 2 護符欄",
-        end: "終局夢想神裝"
+        mid: "高魔力 + 三抗腰帶",
+        end: "抗性放大腰帶（或魔血／獵首）"
       },
       {
         slot: "生命藥劑",
-        item: "終極生命藥劑（高恢復量）",
+        item: "卓越生命藥劑（高回復率＋每秒充能）",
         rarity: "稀有",
         icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTGlmZTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/8ed5f669f0/FlaskLife09.png",
-        shortMods: ["3秒回 1,877", "+70% 恢復量", "-23% 充能消耗"],
+        shortMods: ["提高恢復速率", "每秒自動獲得充能", "應急保命"],
         early: "隨時換最高階紅水",
-        mid: "洗高恢復量／減消耗",
-        end: "終極生命藥劑"
+        mid: "洗高回復率＋自動充能",
+        end: "卓越生命藥劑"
       },
       {
         slot: "魔力藥劑",
-        item: "終極魔力藥劑（高恢復量）",
-        rarity: "稀有",
-        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvQmFzZXR5cGVzL0ZsYXNrTWFuYTA5IiwidyI6MSwiaCI6Miwic2NhbGUiOjEsInJlYWxtIjoicG9lMiIsImxldmVsIjoxfV0/ff9d3e75d9/FlaskMana09.png",
-        shortMods: ["3秒回 618", "+66% 恢復量", "-28% 充能消耗"],
-        early: "隨時換最高階藍水",
-        mid: "洗高恢復量／減消耗",
-        end: "終極魔力藥劑"
+        item: "拉維安加之泉（Lavianga's Spirits）",
+        rarity: "傳奇",
+        tierTag: "高性價比推薦",
+        budgetAlt: "前期用終極魔力藥劑＋時空裂隙即可，有預算再換拉維安加之泉解放雙手",
+        icon: "https://web.poecdn.com/gen/image/WzksMTQseyJmIjoiMkRJdGVtcy9GbGFza3MvVW5pcXVlcy9MYXZpYW5nYXNTcGlyaXQiLCJ3IjoxLCJoIjoyLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIiwibGV2ZWwiOjF9XQ/ef79cd6b0d/LaviangasSpirit.png",
+        shortMods: ["常駐自動回魔", "免手動按藍水", "搭時空裂隙永動"],
+        early: "一般最高階藍水",
+        mid: "終極魔力藥劑",
+        end: "拉維安加之泉"
       },
       {
         slot: "護符組合",
-        item: "斧頭之隕 / 儀式通道 / 萌芽希望",
+        item: "萌芽希望 / 阿拉卡力的贈禮 / 英雄之血",
         rarity: "傳奇",
-        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvVGhhd2luZ1VuaXF1ZUNoYXJtIiwidyI6MSwiaCI6MSwic2NhbGUiOjEsInJlYWxtIjoicG9lMiJ9XQ/310b095659/ThawingUniqueCharm.png",
-        shortMods: ["免緩速＋猛攻", "解凍啟動 ES", "貓靈＋掉寶"],
-        early: "解緩速/解凍先裝",
-        mid: "補斧頭之隕",
-        end: "三槽全傳奇護符"
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ2hhcm1zL1VuaXF1ZXMvU2lsdmVyVW5pcXVlQ2hhcm0iLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/b1ede8589d/SilverUniqueCharm.png",
+        shortMods: ["解凍立刻啟動 ES 充能", "生命／魔力恢復連動", "解流血鋪奉獻地面"],
+        early: "解凍護符＋貝伊拉悲痛",
+        mid: "必補萌芽希望",
+        end: "萌芽希望＋阿拉卡力＋英雄之血"
+      },
+      {
+        slot: "核心珠寶（藍寶石＋水井之心）",
+        item: "稀有藍寶石（2% 擊殺回魔＋%ES）＋水井之心",
+        rarity: "傳奇",
+        tierTag: "核心必備",
+        budgetAlt: "先買 1 顆帶「擊殺回復 2% 最大魔力＋%ES」的稀有藍寶石就能爽刷圖，終局再補水井之心／妄想症／信念稜鏡",
+        icon: "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvSmV3ZWxzL1VuaXF1ZXMvUHJpc21PZkJlbGllZiIsInciOjEsImgiOjEsInNjYWxlIjoxLCJyZWFsbSI6InBvZTIifV0/2b712e8d07/PrismOfBelief.png",
+        shortMods: ["擊殺回復 2% 最大魔力", "%最大 ES＋充能加速", "水井之心額外火電傷", "妄想症補充能／異常大點"],
+        early: "前期隨便放抗性／ES",
+        mid: "必備 2% 擊殺回魔藍寶石",
+        end: "水井之心＋妄想症＋信念稜鏡（寒冰彈/彗星）"
       }
     ],
     passiveHighlights: {
-      keystones: ["無配置關鍵天賦（依靠雙閃避＋偏斜＋ES＋替死鬼穩定生存）"],
+      keystones: ["末日低語（Whispers of Doom）：可多施加一個詛咒（本套走血＋7k～8.2k ES，不點 CI / MoM / EB）"],
       clusters: [
-        "輸出核心：+148% 偷襲傷害、+125% 暴傷加成、+110% 攻擊傷、對稀有／傳奇 +50% 傷。",
-        "閃避防禦：+87% 閃避、+72% ES、胸甲閃避轉 ES、閃避 8% 轉偏斜、敵擊中 25% 不幸。",
-        "循環控制：+53% 冷卻恢復率、幽影上限 +2、+115% 致盲效果。"
+        "異常觸發核心：充能（Energise）、祈願效率（Invocated Efficiency）、異常執法者、爆裂增幅與暴擊超載。",
+        "冰冷與灌注：無盡暴雪、冰川化、無法逃脫之寒、強化灌注、過度曝曬、火／冰／電三重迴響。",
+        "ES 防禦與組 II 詛咒：堅忍屏障、阻尼護盾、純淨能量；武器組 II 專點詛咒大師、縈繞低語、掌控領域與時空掌控。"
       ],
       order: [
-        { step: 1, level: "Lv 1～25", title: "中右起點往右上主幹：匕首與攻速", nodes: "匕首／雙持攻擊傷害、攻擊速度、偷襲增傷", tip: "先衝基礎傷害與揮刀手感，讓暗影斗篷＋匕首刺擊順暢。", focus: { x: -40, y: 25, scale: 2.0 } },
-        { step: 2, level: "Lv 25～50", title: "右上主軸延伸：偷襲暴傷與冷卻", nodes: "偷襲傷害／暴擊傷害加成、冷卻恢復率", tip: "縮短暗影斗篷冷卻，讓潛行爆發循環不斷檔。", focus: { x: -165, y: 85, scale: 2.1 } },
-        { step: 3, level: "Lv 50～70", title: "下方分支：閃避與生存", nodes: "閃避值、最大能量護盾、閃避轉偏斜", tip: "補齊防禦面，降低中後期被秒殺的風險。", focus: { x: -185, y: -45, scale: 2.1 } },
-        { step: 4, level: "Lv 70～100", title: "最右上外圈＋昇華輪收尾", nodes: "幽影上限、致盲效果、專業規劃 → 完美犯罪 → 偷取視覺 → 卡迪根熔爐", tip: "配合寒冬嚙蝕與替死鬼，達成終局 17k 閃避＋9.8k 偏斜。", focus: { x: -250, y: 140, scale: 2.1 } }
+        { step: 1, level: "Lv 1～35", title: "頂部起點出發：法傷、冰冷迴響與冰凍", nodes: "原始力量、冰冷迴響、冰川化、元素之力", tip: "從正上方女術士起點出發，先把冰霜新星與寒霜爆的清圖傷害撐起。", focus: { x: 0, y: 80, scale: 2.0 } },
+        { step: 2, level: "Lv 35～65", title: "強化灌注、曝曬與純淨能量 ES 基底", nodes: "強化灌注、過度曝曬、堅忍屏障、純淨能量", tip: "進入異圖前把能量護盾基底與曝曬減抗補齊。", focus: { x: -90, y: 165, scale: 2.1 } },
+        { step: 3, level: "Lv 65～85", title: "CoA 異常觸發、暴擊與組 II 雙詛咒區", nodes: "異常執法者、暴擊超載、末日低語、詛咒大師", tip: "買到藍焰護腕與左手蛇穴後，補齊觸發效率與組 II 詛咒天賦。", focus: { x: 80, y: 195, scale: 2.1 } },
+        { step: 4, level: "Lv 85～100", title: "外圈收尾＋昇華四點迷蹤形態", nodes: "充能、祈願效率、流沙沙漏 → 沙中足跡 → 循環往復 → 迷蹤形態", tip: "完成 138 節點高配 CoA 天賦樹，達成無限魔力彗星雨。", focus: { x: 0, y: 10, scale: 2.4 } }
       ]
     }
   },
@@ -986,7 +649,7 @@ window.POE2_BUILDS = [
         ]
       },
       faq: [
-        { q: "這套跟站上另一套「潛伏雙匕首（KajeanWeeb）」差在哪？", a: "KajeanWeeb 走「寒冬嚙蝕冰凍穿刺＋冰霜之捷＋替死鬼 20% 分傷」，必買核心傳奇匕首；這套 Screamheart 走「純物理靈體穿刺＋迴旋之刃清圖＋毒蛇打擊毒爆秒王」，0 綁定傳奇、SSF 拓荒更滑順。" },
+        { q: "這套 SSF 0 傳奇開荒最大的優勢是什麼？", a: "完全不需要存錢等特定傳奇武器就能從 1 等順刷到 T15 異圖！前期靠商店高物傷匕首＋迴旋之刃清圖，中後期湊齊組 I 午夜短匕與組 II 雙五指短劍即可一刀毒爆秒王。" },
         { q: "為什麼「暗影斗篷」要刻意維持 Lv 1？", a: "暗影斗篷主要用來進潛行、位移與觸發偷襲效果，升級只會大幅增加耗魔，維持 Lv 1 就能連刷不缺魔。" },
         { q: "武器組 II 雙五指短劍要怎麼設定才不會每次手動換？", a: "在技能面板（G）展開「毒蛇打擊」與「暗影斗篷」，勾選只在「武器組 II」使用；「迴旋之刃」與「虛空匕首」勾選只在「武器組 I」使用，放技能時系統會自動幫你瞬切武器！" },
         { q: "沒有頂級黃裝胸甲，有沒有推薦平價傳奇過渡？", a: "作者強烈推薦穿「科斯普里的意志（Cospri's Will）」過渡！大多數玩家穿這件比普通黃甲更穩，且還能幫褻瀆詛咒穿透無咒敵人。" }
